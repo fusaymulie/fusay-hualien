@@ -54,11 +54,11 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .mapsec h2 small{font-size:14px;color:var(--acc);font-weight:400;margin-left:10px;letter-spacing:0}
 .mapsec .mh a{font-size:14px;color:var(--acc);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 .mapframe{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft);height:min(70vh,560px)}
-.mapframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapframe iframe{position:absolute;left:0;right:0;top:-62px;width:100%;height:calc(100% + 62px);border:0}
 .mapwait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--acc);font-size:15px;padding:20px}
 </style>
 <section class="w mapsec" id="map" aria-label="Fusay 地圖">
-  <div class="mh"><h2>Fusay 地圖<small>70 個地點，依分區上色</small></h2><a id="mapopen" href="#" target="_blank" rel="noopener" hidden>在 Google 地圖開啟 ↗</a></div>
+  <div class="mh"><h2>Fusay 地圖<small>70 個地點，顏色對應下方分區</small></h2><a id="mapopen" href="#" target="_blank" rel="noopener" hidden>在 Google 地圖開啟 ↗</a></div>
   <div class="mapframe" id="mapframe"><div class="mapwait">地圖準備中</div></div>
 </section>
 <script>
@@ -95,6 +95,8 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .list{padding:8px 0 40px}
 .area{padding-top:44px;scroll-margin-top:110px}
 .ah{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--acc);padding-bottom:10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}
+.dot.big{width:14px;height:14px;margin-right:10px;vertical-align:1px}
 .ah h2{margin:0;font-size:26px;font-weight:500;letter-spacing:.04em}
 .ah h2 small{font-size:14px;color:var(--acc);font-weight:300;margin-left:10px;letter-spacing:0}
 .ah a{font-size:14px;color:var(--acc);text-decoration:none;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
@@ -131,7 +133,7 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 <script>
 {
 // [區, 特輯名]
-const AREAS=[["花蓮市","花蓮市特輯"],["新城",""],["吉安","吉安特輯"],["壽豐","壽豐特輯"],["鳳林",""],["光復","光復特輯"],["豐濱","豐濱特輯（持續更新）"],["瑞穗",""],["玉里",""],["台東長濱","長濱特輯"]];
+const AREAS=[["光復","光復特輯"],["花蓮市","花蓮市特輯"],["新城",""],["吉安","吉安特輯"],["壽豐","壽豐特輯"],["鳳林",""],["豐濱","豐濱特輯（持續更新）"],["瑞穗",""],["玉里",""],["台東長濱","長濱特輯"]];
 // [區, 集數, 名稱, 類型, 推薦, 地址／備註, reel, Google 搜尋字, 營業時間（Google 2026/12/11）, IG]
 const D=[
 ["花蓮市","Ep1","蓮香苡麵店","麵店","麻醬麵超推","花蓮市南京街270號","DewQtuesv35","蓮香苡麵店 花蓮市南京街270號","週一二三五 11:30–13:30、17:00–20:00（週六 11:00 起）｜週四、日休",""],
@@ -205,6 +207,8 @@ const D=[
 ["台東長濱","","小藍點香草麵包","麵包店","自種香草手作麵包，配一整片海","長濱鄉竹湖村台11線50號（90.5K）","C-fIgPhPfj1","小藍點香草麵包 Tiny Blue Bakery 長濱","開到賣完",""],
 ["台東長濱","","懶人院咖啡","咖啡廳","手沖咖啡、手作甜點，樹下吹風看書","長濱鄉寧埔村17號","DMpxRh6PbJ7","懶人院咖啡 Lazy Please 長濱","12:00–17:30｜週二三休","lazy_please"],
 ];
+// 與 Google 我的地圖圖釘相同的分區顏色
+const COL={"光復":"#097138","花蓮市":"#880E4F","新城":"#A52714","吉安":"#E65100","壽豐":"#673AB7","鳳林":"#7CB342","豐濱":"#FFD600","瑞穗":"#0288D1","玉里":"#3949AB","台東長濱":"#01579B"};
 const G=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 const route=items=>{const qs=items.map(d=>d[7]);const dest=qs[qs.length-1],wp=qs.slice(0,-1);
   return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(dest)+(wp.length?"&waypoints="+encodeURIComponent(wp.join("|")):"")};
@@ -217,7 +221,7 @@ let mode="all";const $=s=>document.querySelector(s);
 // 台11線：由北往南
 const T11=["穎！咖啡 In cafe","屋銤海鮮","原來有點甜","磯崎慢旅","貓公部落釀酒體驗","酒釀地瓜球","原菓子","里艾廚房 LIAY Kitchen"].map(n=>D.find(d=>d[2]===n));
 const TOURS=[["里艾廚房 LIAY Kitchen","豐濱","靜浦部落 月光餐桌"],["磯崎慢旅","豐濱","磯崎慢旅"],["大竹子走部落 燻食餐桌","新城","大竹子走部落 燻食餐桌"],["吉安黃豆之旅三部曲","吉安","吉安黃豆之旅三部曲"],["馬立雲部落 療癒草藥手作","瑞穗","馬立雲部落 療癒草藥手作"]].map(([n,a,o])=>[D.find(d=>d[2]===n),a,o]);
-$("#idx").innerHTML=`<a href="#map">地圖</a><a href="#route-11">台11線</a><a href="#tours">遊程</a>`+AREAS.map(([a])=>`<a href="#${slug[a]}">${a}</a>`).join("");
+$("#idx").innerHTML=`<a href="#map">地圖</a><a href="#route-11">台11線</a><a href="#tours">遊程</a>`+AREAS.map(([a])=>`<a href="#${slug[a]}"><i class="dot" style="background:${COL[a]}"></i>${a}</a>`).join("");
 // Fusay 給的特輯標題（店名前）
 const TT={"蓮香苡麵店":"Fusay小時候的回憶","小小兔子廚房":"森林系火鍋超多在地野菜","車頭虱目魚":"花蓮站前虱目魚","阿邱食堂":"花蓮巷弄內隱藏版私宅料理","吉煲":"預約制港式火鍋","宅度假":"露營系餐酒館","Gaston & Gaby":"魯邦酸種麵包","settle down":"花蓮質感精釀啤酒吧","台南虱目魚":"解酒宵夜選這間","原住民族野菜學校":"美崙山原住民下午茶","花蓮美術館":"海邊的美術館","Radio Car":"隱藏版爵士咖啡廳","梅蘢鎮":"無菜單海陸燒烤","鮨璟":"無菜單板前","豆茶寮":"日式老宅甜點店","時光1939":"日式老宅蔬食早午餐","主優日式料理":"巷弄內的家庭日料","黎明紅茶":"Fusay小時候的回憶",
 "食山海":"在地食材老宅餐廳","一品醇醬油":"職人醬油導覽體驗","玩藝樹 Bark Art":"手敲樹皮","阿美煮":"隱藏版烤魚桶仔雞",
@@ -247,7 +251,7 @@ function draw(){
     if(!eps.length&&!more.length)continue;any=true;
     const chunks=[];for(let i=0;i<all.length;i+=10)chunks.push(all.slice(i,i+10));
     const links=chunks.map((c,i)=>`<a href="${route(c)}" target="_blank" rel="noopener">${chunks.length>1?`Google 地圖 ${i*10+1}–${i*10+c.length} ↗`:"在 Google 地圖看這區 ↗"}</a>`).join("");
-    html+=`<section class="area" id="${slug[a]}"><div class="ah"><h2>${a}<small>${all.length} 間</small></h2><span class="rl">${links}</span></div>`+
+    html+=`<section class="area" id="${slug[a]}"><div class="ah" style="border-bottom-color:${COL[a]}"><h2><i class="dot big" style="background:${COL[a]}"></i>${a}<small>${all.length} 間</small></h2><span class="rl">${links}</span></div>`+
       (eps.length?`<p class="sp">${esc(sp)}</p>`+eps.map(d=>row(d)).join(""):"")+
       (more.length?(eps.length?`<p class="sp">更多推薦</p>`:(sp?`<p class="sp">${esc(sp)}</p>`:""))+more.map(d=>row(d)).join(""):"")+`</section>`;
   }
