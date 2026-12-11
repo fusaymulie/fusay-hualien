@@ -43,22 +43,28 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .note{margin-top:22px;font-size:14px;color:var(--sub)}
 .intro{margin:32px 0 0;font-size:17px;line-height:2;color:var(--ink);font-weight:300}
 .intro p{margin:0}
+.intro+.intro{margin-top:1.4em}
 .sig{margin-top:22px;font-size:14px;color:var(--ink)}
 .sig a{color:var(--acc);text-decoration:none}
 </style>
 <header class="w hero">
-  <p class="tag">在地花蓮人・光復 Fata’an 部落阿美族</p>
+  <p class="tag">在地花蓮阿美族</p>
   <h1><b>Fusay</b> 嚴選<br>花東好吃好玩懶人包</h1>
   <a class="follow" href="https://www.instagram.com/fusaymulie/" target="_blank" rel="noopener">追蹤 @fusaymulie</a>
   <p class="more">追蹤我，花東隱藏版好吃好玩一次不錯過</p>
   <div class="intro">
-    <p>嗨，我是專門在花東找好吃好玩的 Fusay。</p>
-    <p>這幾年陸續累積了一些自己很喜歡的餐廳跟景點，</p>
-    <p>都是我自己非常喜歡的，也想分享給你們。</p>
-    <p>邀請你們來花蓮玩。</p>
+    <p>Hi 我是專門在花東找好吃好玩的 Fusay</p>
+    <p>這幾年陸續累積了一些自己很喜歡的餐廳跟景點</p>
+    <p>都是我自己非常喜歡的、愛吃的</p>
+    <p>也想分享給你們</p>
+    <p>邀請你們來花蓮玩</p>
+  </div>
+  <div class="intro">
+    <p>只介紹我喜歡的、愛吃的</p>
+    <p>口味很主觀 你不喜歡也沒關係哈哈</p>
+    <p>我喜歡就好</p>
   </div>
   <div id="igprof"></div>
-  <p class="note">備註：只介紹我喜歡的、我愛吃的，如果你不喜歡也沒關係哈哈</p>
 </header>
 
 <style>
@@ -85,10 +91,12 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 <style>
 .bar{position:sticky;top:0;z-index:5;background:#fffffff2;backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .bar .w{display:flex;flex-direction:column;gap:6px;padding-top:10px;padding-bottom:10px}
-.idx{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.idx{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;position:relative}
 .idx::-webkit-scrollbar{display:none}
 .idx a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;color:var(--ink);border-radius:99px;min-height:40px;display:flex;align-items:center}
 .idx a:hover,.idx a:focus-visible{color:var(--acc);background:var(--soft)}
+.idx a[aria-current],.idx a[aria-current]:hover,.idx a[aria-current]:focus-visible{color:#fff;background:var(--acc);font-weight:500}
+.idx a[aria-current] .dot{box-shadow:0 0 0 2px #fff}
 .sub{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--ink)}
 .seg{display:flex;gap:2px}
 .seg button{border:0;background:none;padding:6px 12px;border-radius:99px;color:var(--ink);min-height:36px}
@@ -279,7 +287,12 @@ let mode="all";const $=s=>document.querySelector(s);
 // 台11線：由北往南
 const T11=["穎！咖啡 In cafe","屋銤海鮮","原來有點甜","磯崎慢旅","貓公部落釀酒體驗","酒釀地瓜球","原菓子","里艾廚房 LIAY Kitchen"].map(n=>D.find(d=>d[2]===n));
 const TOURS=[["里艾廚房 LIAY Kitchen","豐濱","靜浦部落 月光餐桌"],["磯崎慢旅","豐濱","磯崎慢旅"],["大竹子走部落 燻食餐桌","新城","大竹子走部落 燻食餐桌"],["吉安黃豆之旅三部曲","吉安","吉安黃豆之旅三部曲"],["馬立雲部落 療癒草藥手作","瑞穗","馬立雲部落 療癒草藥手作"],["台東長濱三天兩夜","台東","台東長濱三天兩夜怎麼玩"],["蓋亞那工作坊 Kaiana","台東","台東崁頂部落 月光餐桌"],["重安部落","台東","台東重安部落 海派野溪玩家"],["你沒玩過的豐濱","豐濱","你沒玩過的豐濱"],["壽豐三天兩夜","壽豐","壽豐三天兩夜怎麼玩"]].map(([n,a,o])=>[D.find(d=>d[2]===n),a,o]);
-$("#idx").innerHTML=`<a href="#map">地圖</a><a href="#route-11">台11線</a><a href="#tours">遊程</a>`+AREAS.map(([a])=>`<a href="#${slug[a]}"><i class="dot" style="background:${COL[a]}"></i>${dn(a)}</a>`).join("");
+// 分頁：光復、花蓮市區、吉安、台11線、遊程推薦，其他照原本順序
+const FIRST=["光復","花蓮市","吉安"];
+const TABS=[...FIRST.map(a=>[slug[a],a]),["route-11",""],["tours",""],...AREAS.map(x=>x[0]).filter(a=>!FIRST.includes(a)).map(a=>[slug[a],a])];
+const TK=TABS.map(x=>x[0]),ALIAS={"changbin":"taitung-coast"};
+let tab=TK[0];
+$("#idx").innerHTML=TABS.map(([k,a])=>`<a href="#${k}" data-tab="${k}">${a?`<i class="dot" style="background:${COL[a]}"></i>${dn(a)}`:(k==="route-11"?"台11線":"遊程推薦")}</a>`).join("");
 // Fusay 給的特輯標題（店名前）
 const TT={"蓮香苡麵店":"Fusay小時候的回憶","小小兔子廚房":"森林系火鍋超多在地野菜","車頭虱目魚":"花蓮站前虱目魚","阿邱食堂":"花蓮巷弄內隱藏版私宅料理","吉煲":"預約制港式火鍋","宅度假":"露營系餐酒館","Gaston & Gaby":"魯邦酸種麵包","settle down":"花蓮質感精釀啤酒吧","台南虱目魚":"解酒宵夜選這間","原住民族野菜學校":"美崙山原住民下午茶","花蓮美術館":"海邊的美術館","Radio Car":"隱藏版爵士咖啡廳","梅蘢鎮":"無菜單海陸燒烤","鮨璟":"無菜單板前","豆茶寮":"日式老宅甜點店","時光1939":"日式老宅蔬食早午餐","主優日式料理":"巷弄內的家庭日料","黎明紅茶":"Fusay小時候的回憶",
 "食山海":"在地食材老宅餐廳","一品醇醬油":"職人醬油導覽體驗","玩藝樹 Bark Art":"手敲樹皮","阿美煮":"隱藏版烤魚桶仔雞",
@@ -289,37 +302,49 @@ const TT={"蓮香苡麵店":"Fusay小時候的回憶","小小兔子廚房":"森�
 const NOTE={"六六菇菇麵":"已搬家到花蓮縣吉安鄉中華路二段175號"};
 const SHOW={"螢饗・螢火蟲婚禮":"螢饗","河上餐桌・部落流水席":"縱谷線工作室","settle down":"Settle Down","里艾廚房 LIAY Kitchen":"里艾廚房","玩藝樹 Bark Art":"玩藝樹","一品醇醬油":"一品醇","主優日式料理":"主優","酒釀地瓜球":"丘丘欸地瓜球","蓋亞那工作坊 Kaiana":"台東崁頂部落 月光餐桌","重安部落":"台東重安部落 海派野溪玩家","台東長濱三天兩夜":"台東長濱三天兩夜怎麼玩"};
 const row=(d,lab,over)=>{const v=!!V[id(d)];const t=over?"":(TT[d[2]]||""),nm=over||SHOW[d[2]]||d[2];
-  const reel=EMBED?(NOEMBED.has(d[6])?`<a class="reel rl0" href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener"><span>觀看Fusay<br>影片介紹🎬</span></a>`:`<div class="reel"><iframe loading="lazy" title="${esc(nm)} Reels" src="https://www.instagram.com/reel/${d[6]}/embed/" scrolling="no" allowtransparency="true" tabindex="-1"></iframe><a class="reel-go" href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener" aria-label="在 Instagram 觀看${esc(nm)}影片"></a></div>`):"";
-  return `<article class="it${v?" done":""}${EMBED?" wr":""}${lab==null?" nl":""}">${lab!=null?`<span class="n">${lab}</span>`:""}<div>
+  const reel=(!EMBED||NOEMBED.has(d[6]))?`<a class="reel rl0" href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener"><span>觀看Fusay<br>影片介紹🎬</span></a>`:`<div class="reel"><iframe loading="lazy" title="${esc(nm)} Reels" src="https://www.instagram.com/reel/${d[6]}/embed/" scrolling="no" allowtransparency="true" tabindex="-1"></iframe><a class="reel-go" href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener" aria-label="在 Instagram 觀看${esc(nm)}影片"></a></div>`;
+  return `<article class="it${v?" done":""} wr${lab==null?" nl":""}">${lab!=null?`<span class="n">${lab}</span>`:""}<div>
   <h3>${t?`<span class="tl">${esc(t)}</span> `:""}${esc(nm)}</h3>
   ${d[8]?`<p class="h"><span>營業</span>${esc(d[8])}</p>`:""}
   <p class="h"><span>推薦</span>${esc(d[4])}</p>
   ${NOTE[d[2]]?`<p class="mv">${esc(NOTE[d[2]])}</p>`:""}
   ${d[9]?`<p class="h"><span>IG</span><a href="https://www.instagram.com/${encodeURIComponent(d[9])}/" target="_blank" rel="noopener">@${esc(d[9])}</a></p>`:""}
-  <div class="acts"><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖</a><a href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener">觀看Fusay影片介紹🎬</a><button data-go="${D.indexOf(d)}" aria-pressed="${v}">${v?"去過了":"還沒去"}</button></div>
+  <div class="acts"><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖</a><button data-go="${D.indexOf(d)}" aria-pressed="${v}">${v?"去過了":"還沒去"}</button></div>
   </div>${reel}</article>`};
 function draw(){
-  let html="",any=false;
-  const keep0=d=>{const v=!!V[id(d)];return mode==="all"||(mode==="yes"?v:!v)};
-  const t=T11.filter(keep0);
-  if(t.length){any=true;html+=`<section class="area t11" id="route-11"><div class="ah"><h2>台11線<small>沿海一路往南 ${T11.length} 站</small></h2><span class="rl"><a href="${route(T11)}" target="_blank" rel="noopener">在 Google 地圖開整條路線 ↗</a></span></div><p class="sp">壽豐海岸 → 豐濱特輯 → 靜浦，開車順路就能吃</p>`+t.map(d=>row(d,String(T11.indexOf(d)+1).padStart(2,"0"))).join("")+`</section>`}
-  const tr=TOURS.filter(([d])=>keep0(d));
-  if(tr.length){any=true;html+=`<section class="area" id="tours"><div class="ah"><h2>遊程<small>${TOURS.length} 個部落與在地體驗</small></h2></div><p class="sp">多半需要預約，出發前先聯絡</p>`+tr.map(([d,a,o])=>row(d,a,o)).join("")+`</section>`}
-  for(const [a,sp] of AREAS){
+  const keep=d=>{const v=!!V[id(d)];return mode==="all"||(mode==="yes"?v:!v)};
+  let html="";
+  if(tab==="route-11"){
+    const t=T11.filter(keep);
+    if(t.length)html=`<section class="area t11"><div class="ah"><h2>台11線<small>沿海一路往南 ${T11.length} 站</small></h2><span class="rl"><a href="${route(T11)}" target="_blank" rel="noopener">在 Google 地圖開整條路線 ↗</a></span></div><p class="sp">壽豐海岸 → 豐濱特輯 → 靜浦，開車順路就能吃</p>`+t.map(d=>row(d,String(T11.indexOf(d)+1).padStart(2,"0"))).join("")+`</section>`;
+  }else if(tab==="tours"){
+    const tr=TOURS.filter(([d])=>keep(d));
+    if(tr.length)html=`<section class="area"><div class="ah"><h2>遊程推薦<small>${TOURS.length} 個部落與在地體驗</small></h2></div><p class="sp">多半需要預約，出發前先聯絡</p>`+tr.map(([d,a,o])=>row(d,a,o)).join("")+`</section>`;
+  }else{
+    const [a,sp]=AREAS.find(([x])=>slug[x]===tab);
     const all=D.filter(d=>d[0]===a);
-    const keep=d=>{const v=!!V[id(d)];return mode==="all"||(mode==="yes"?v:!v)};
     const eps=all.filter(d=>d[1]&&keep(d)),more=all.filter(d=>!d[1]&&keep(d));
-    if(!eps.length&&!more.length)continue;any=true;
-    const chunks=[];for(let i=0;i<all.length;i+=10)chunks.push(all.slice(i,i+10));
-    const links=chunks.map((c,i)=>`<a href="${route(c)}" target="_blank" rel="noopener">${chunks.length>1?`Google 地圖 ${i*10+1}–${i*10+c.length} ↗`:"在 Google 地圖看這區 ↗"}</a>`).join("");
-    html+=`<section class="area" id="${slug[a]}"><div class="ah" style="border-bottom-color:${COL[a]}"><h2><i class="dot big" style="background:${COL[a]}"></i>${dn(a)}<small>${all.length} 間</small></h2><span class="rl">${links}</span></div>`+
-      (eps.length?(sp?`<p class="sp">${esc(sp)}</p>`:"")+eps.map(d=>row(d)).join(""):"")+
-      (more.length?(eps.length?`<p class="sp">更多推薦</p>`:(sp?`<p class="sp">${esc(sp)}</p>`:""))+more.map(d=>row(d)).join(""):"")+`</section>`;
+    if(eps.length||more.length){
+      const chunks=[];for(let i=0;i<all.length;i+=10)chunks.push(all.slice(i,i+10));
+      const links=chunks.map((c,i)=>`<a href="${route(c)}" target="_blank" rel="noopener">${chunks.length>1?`Google 地圖 ${i*10+1}–${i*10+c.length} ↗`:"在 Google 地圖看這區 ↗"}</a>`).join("");
+      html=`<section class="area"><div class="ah" style="border-bottom-color:${COL[a]}"><h2><i class="dot big" style="background:${COL[a]}"></i>${dn(a)}<small>${all.length} 間</small></h2><span class="rl">${links}</span></div>`+
+        (eps.length?(sp?`<p class="sp">${esc(sp)}</p>`:"")+eps.map(d=>row(d)).join(""):"")+
+        (more.length?(eps.length?`<p class="sp">更多推薦</p>`:(sp?`<p class="sp">${esc(sp)}</p>`:""))+more.map(d=>row(d)).join(""):"")+`</section>`;
+    }
   }
-  $("#list").innerHTML=any?html:`<p class="empty">${mode==="yes"?"還沒有標記去過的地方。":"全部都去過了，太厲害了。"}</p>`;
+  $("#list").innerHTML=html||`<p class="empty">${mode==="yes"?"這一區還沒有標記去過的地方。":"這一區全部都去過了，太厲害了。"}</p>`;
   const n=D.filter(d=>V[id(d)]).length;$("#pc").textContent=n;$("#pt").textContent=D.length;
+  for(const el of document.querySelectorAll("#idx a"))el.toggleAttribute("aria-current",el.dataset.tab===tab);
 }
+// 換分頁時，把地圖拉回最上面，清單接在地圖下方
+const toMap=smooth=>{const b=smooth?"smooth":"auto",m=document.getElementById("map");
+  if(m){m.scrollIntoView({behavior:b,block:"start"});return}
+  const l=$("#list"),bar=document.querySelector(".bar");window.scrollTo({top:l.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)-8,behavior:b})};
+const showTab=k=>{const x=$("#idx"),el=x.querySelector(`a[data-tab="${k}"]`);if(el)x.scrollTo({left:el.offsetLeft-(x.clientWidth-el.offsetWidth)/2,behavior:"smooth"})};
+const setTab=(k,smooth)=>{tab=k;try{history.replaceState(null,"","#"+k)}catch(e){}draw();showTab(k);toMap(smooth)};
+const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));const k=ALIAS[h]||h;return TK.includes(k)?k:null};
 document.addEventListener("click",e=>{
+  const tb=e.target.closest("#idx a[data-tab]");if(tb){e.preventDefault();setTab(tb.dataset.tab,true);return}
   const s=e.target.closest("#seg button");if(s){mode=s.dataset.v;for(const b of document.querySelectorAll("#seg button"))b.setAttribute("aria-pressed",b===s);draw();return}
   const g=e.target.closest("[data-go]");if(g){const k=id(D[+g.dataset.go]);if(V[k])delete V[k];else V[k]=Date.now();save();draw()}
 });
@@ -328,7 +353,8 @@ document.getElementById("share").addEventListener("click",async()=>{const u="htt
 if(EMBED){const box=document.getElementById("igprof");box.innerHTML='<iframe title="Fusay 的 Instagram" loading="lazy" scrolling="no" src="https://www.instagram.com/fusaymulie/embed/"></iframe>';const f=box.firstChild;const fit=()=>{f.style.height=(150+Math.round(box.clientWidth*2/3))+"px"};fit();new ResizeObserver(fit).observe(box)}
 draw();
 {const ms=document.querySelector(".mh small");if(ms)ms.textContent=D.length+" 個地點，顏色對應下方分區"}
-if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+{const k=fromHash();if(k){tab=k;draw();requestAnimationFrame(()=>{showTab(k);toMap(false)})}}
+addEventListener("hashchange",()=>{const k=fromHash();if(k&&k!==tab)setTab(k,true)});
 }
 </script>
 </body>
