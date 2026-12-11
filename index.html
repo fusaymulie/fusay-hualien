@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Fusay 嚴選懶人包</title>
+<meta name="claude:search" content="花蓮與台東長濱的餐廳、景點懶人包，依鄉鎮分區列出推薦餐點與營業資訊。每一間都能直接在 Google 地圖開啟或導航，也能打開對應的 Instagram Reels，並標記去過了或還沒去。白底黑字、藍色點綴的極簡清單式旅遊指南。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 在地朋友安靜而真誠的推薦
+   IDEA: 一本薄薄的旅行手帖，一頁一個鄉鎮
+   PICTURE: 大量留白、細線分隔、集數清單，地圖交給 Google
+   COLOUR and TYPE: 純白底，黑字為主、藍字為輔（集數、類型、連結、分區）；Noto Sans TC
+   LAYOUT: 單欄閱讀寬度，介紹→分區索引→清單 */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--ink:#111111;--sub:#3a3a3a;--acc:#0a58ca;--line:#e3ebf7;--soft:#eef4fd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC",system-ui,sans-serif;font-weight:400;overflow-x:clip}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{max-width:760px;margin:auto;padding:0 max(5vw,20px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding:clamp(56px,10vw,120px) 0 clamp(36px,6vw,64px)}
+.hero .tag{font-size:14px;color:var(--acc);font-weight:500;letter-spacing:.1em;margin:0 0 18px}
+.hero h1{margin:0;font-size:clamp(34px,7vw,52px);line-height:1.1;font-weight:300;letter-spacing:.02em}
+.hero h1 b{font-weight:700;color:var(--acc)}
+.intro{margin:32px 0 0;font-size:17px;line-height:2;color:var(--ink);font-weight:300}
+.intro p{margin:0}
+.sig{margin-top:22px;font-size:14px;color:var(--ink)}
+.sig a{color:var(--acc);text-decoration:none}
+</style>
+<header class="w hero">
+  <p class="tag">花蓮・台東長濱</p>
+  <h1><b>Fusay</b> 嚴選懶人包</h1>
+  <div class="intro">
+    <p>嗨，我是專門在花東找好吃好玩的 Fusay。</p>
+    <p>這幾年陸續累積了一些自己很喜歡的餐廳跟景點，</p>
+    <p>都是我自己非常喜歡的，也想分享給你們。</p>
+    <p>邀請你們來花蓮玩。</p>
+  </div>
+  <p class="sig">— <a href="https://www.instagram.com/fusaymulie/" target="_blank" rel="noopener">@fusaymulie</a></p>
+</header>
+
+<style>
+.mapsec{padding:0 0 clamp(28px,5vw,48px)}
+.mapsec .mh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.mapsec h2{margin:0;font-size:22px;font-weight:500;letter-spacing:.04em}
+.mapsec h2 small{font-size:14px;color:var(--acc);font-weight:400;margin-left:10px;letter-spacing:0}
+.mapsec .mh a{font-size:14px;color:var(--acc);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.mapframe{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft);height:min(70vh,560px)}
+.mapframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapwait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--acc);font-size:15px;padding:20px}
+</style>
+<section class="w mapsec" id="map" aria-label="Fusay 地圖">
+  <div class="mh"><h2>Fusay 地圖<small>70 個地點，依分區標示</small></h2><a id="mapopen" href="#" target="_blank" rel="noopener" hidden>在 Google 地圖開啟 ↗</a></div>
+  <div class="mapframe" id="mapframe"><div class="mapwait">地圖準備中</div></div>
+</section>
+<script>
+{
+const MAP_ID="";
+if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe title="Fusay 嚴選懶人包地圖" loading="lazy" allowfullscreen src="https://www.google.com/maps/d/embed?mid=${encodeURIComponent(MAP_ID)}"></iframe>`;const a=document.getElementById("mapopen");a.href="https://www.google.com/maps/d/viewer?mid="+encodeURIComponent(MAP_ID);a.hidden=false}
+}
+</script>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:#fffffff2;backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bar .w{display:flex;flex-direction:column;gap:6px;padding-top:10px;padding-bottom:10px}
+.idx{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.idx::-webkit-scrollbar{display:none}
+.idx a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;color:var(--ink);border-radius:99px;min-height:40px;display:flex;align-items:center}
+.idx a:hover,.idx a:focus-visible{color:var(--acc);background:var(--soft)}
+.sub{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--ink)}
+.seg{display:flex;gap:2px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:99px;color:var(--ink);min-height:36px}
+.seg button[aria-pressed=true]{color:#fff;background:var(--acc);font-weight:500}
+.cnt{margin-left:auto;white-space:nowrap}.cnt b{color:var(--acc)}
+</style>
+<nav class="bar" aria-label="分區">
+  <div class="w">
+    <div class="idx" id="idx"></div>
+    <div class="sub">
+      <div class="seg" id="seg"><button data-v="all" aria-pressed="true">全部</button><button data-v="no" aria-pressed="false">還沒去</button><button data-v="yes" aria-pressed="false">去過了</button></div>
+      <span class="cnt">已去過 <b id="pc">0</b> / <span id="pt">0</span></span>
+    </div>
+  </div>
+</nav>
+
+<style>
+.list{padding:8px 0 40px}
+.area{padding-top:44px;scroll-margin-top:110px}
+.ah{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--acc);padding-bottom:10px}
+.ah h2{margin:0;font-size:26px;font-weight:500;letter-spacing:.04em}
+.ah h2 small{font-size:14px;color:var(--acc);font-weight:300;margin-left:10px;letter-spacing:0}
+.ah a{font-size:14px;color:var(--acc);text-decoration:none;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center}
+.ah a:hover{text-decoration:underline}
+.t11{background:var(--soft);margin:28px calc(-1*max(5vw,20px)) 0;padding:20px max(5vw,20px) 8px;border-radius:0}
+@media(min-width:800px){.t11{margin-inline:-28px;padding-inline:28px;border-radius:20px}}
+.t11 .it{border-bottom-color:#d6e4f5}
+.it{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 6px;padding:22px 0;border-bottom:1px solid var(--line)}
+.n{font-size:12px;letter-spacing:.04em;color:var(--acc);font-weight:700;padding-top:5px;font-variant-numeric:tabular-nums}
+.sp{margin:24px 0 0;font-size:14px;color:var(--acc);font-weight:700;letter-spacing:.08em}
+.rl{display:flex;gap:14px;flex-wrap:wrap}
+.it h3{margin:0;font-size:18px;font-weight:500;line-height:1.45}
+.it h3 .k{font-size:13px;color:var(--acc);font-weight:400;margin-left:8px}
+.it .d{margin:6px 0 0;font-size:15px;font-weight:400;color:var(--ink)}
+.it .h{margin:6px 0 0;font-size:14px;color:var(--ink);display:flex;gap:8px}
+.it .h span{flex:none;color:var(--acc);font-weight:500}
+.it .i{margin:4px 0 0;font-size:14px;color:var(--sub);font-weight:300}
+.acts{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px}
+.acts a,.acts button{background:none;border:0;padding:0;min-height:36px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--acc);font-weight:500}
+.acts a:hover{text-decoration:underline}
+.acts button{color:var(--ink);font-weight:400}
+.acts button::before{content:"";width:14px;height:14px;border:1.5px solid currentColor;border-radius:50%}
+.acts button[aria-pressed=true]{color:var(--acc);font-weight:500}
+.acts button[aria-pressed=true]::before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 2.5px var(--bg)}
+.it.done h3{color:var(--acc)}
+.empty{padding:60px 0;text-align:center;color:var(--ink)}
+.foot{padding:30px 0 70px;font-size:13px;color:var(--sub);border-top:1px solid var(--line);line-height:1.9}
+</style>
+<main class="w list" id="list" aria-live="polite"></main>
+<footer class="w foot">資料整理自 @fusaymulie 的 Reels（2024–2026）。營業時間依 Google 地圖（2026 年 12 月 11 日查詢），店家可能臨時調整，出發前請再確認。「去過了」只記在你自己的瀏覽器裡。</footer>
+
+<script>
+{
+// [區, 特輯名]
+const AREAS=[["花蓮市","花蓮市特輯"],["新城",""],["吉安","吉安特輯"],["壽豐","壽豐特輯"],["鳳林",""],["光復","光復特輯"],["豐濱","豐濱特輯（持續更新）"],["瑞穗",""],["玉里",""],["台東長濱",""]];
+// [區, 集數, 名稱, 類型, 推薦, 地址／備註, reel, Google 搜尋字, 營業時間（Google 2026/12/11）, IG]
+const D=[
+["花蓮市","Ep1","蓮香苡麵店","麵店","麻醬麵超推，Fusay 小時候的回憶","花蓮市南京街270號","DewQtuesv35","蓮香苡麵店 花蓮市南京街270號","週一二三五 11:30–13:30、17:00–20:00（週六 11:00 起）｜週四、日休",""],
+["花蓮市","Ep2","小小兔子廚房","森林系火鍋","超多在地野菜堆成蔬菜山，每天早上採買","花蓮市明義街51號｜特休看 IG","C3FYBhWP_kB","小小兔子廚房 花蓮市明義街51號","週二至日 11:00–15:30、17:30–21:30｜週一休","bunny_kitchen__"],
+["花蓮市","Ep3","車頭虱目魚","小吃","花蓮站前，魚皮魚丸湯、滷肉飯加半熟蛋","花蓮市國聯三路6號","C6_GIBQvQ8X","車頭虱目魚 花蓮市國聯三路6號","每天 11:30–21:30",""],
+["花蓮市","Ep4","阿邱食堂","法式私廚","巷弄內的創意私廚，每月換兩道菜；蒜味奶油醬白帶魚","花蓮市林森路315巷49號｜約提早兩週訂位","C8_zbpNvBNe","阿邱食堂 花蓮市林森路315巷49號","週三四 18:00–20:00｜週五六 12:00–14:00、18:00–20:00｜週日至二休","chiubistro"],
+["花蓮市","Ep5","吉煲","港式火鍋","麻辣雞煲一鍋兩吃、香菜皮蛋豆腐鍋","花蓮市博愛街293號｜0909634656｜店休看粉專","DEZhYJwPeyq","吉煲 花蓮市博愛街293號","每天 11:30–14:00（週日至 13:00）、17:00–20:30","gg20220805"],
+["花蓮市","Ep6","宅度假","露營系餐酒館","認真熬煮海鮮湯、炙燒中卷、花蓮鬼頭刀、特色調酒","花蓮市長安街46巷3弄7-2號｜訂位 0981-631936","DFNIcZZPYJn","宅度假 花蓮市長安街46巷3弄7-2號","18:00–00:30｜週四休","staycation707"],
+["花蓮市","Ep7","浮室咖啡","咖啡廳","花蓮市區咖啡廳，就在日出香榭大道上","花蓮市成功街280號1樓","DOLSE3uEX6T","浮室咖啡 soave plan 花蓮市成功街280號","每天 9:00–18:00","soaveplan"],
+["花蓮市","Ep8","Gaston & Gaby","魯邦酸種麵包","魯邦酸種麵包、肉桂捲","花蓮市民德一街203號","DOLSE3uEX6T","Gaston & Gaby 家家法式烘培坊 花蓮","週一至五 11:00–19:00｜週六日休","gaston.n.gaby"],
+["花蓮市","Ep9","settle down","精釀啤酒吧","9 號黑莓精釀；不喝酒點康普茶","花蓮市中華路178之1號","DFr_C7YvzTk","settle down 花蓮市中華路178之1號","平日 18:00–02:00｜週末 16:00–02:00（近期時段有調整，去前看 IG）","settledown.tw"],
+["花蓮市","Ep10","台南虱目魚","宵夜","蚵仔湯，花蓮人的醒酒宵夜","花蓮市新港街（Google 登記為10號）","DFummE2Pjjm","新港街台南虱目魚 花蓮","每天 18:00–04:00",""],
+["花蓮市","Ep11","原住民族野菜學校","美崙山下午茶","認識部落野菜，有室內導覽","花蓮市尚志路25之2號","DfpfElYMhUu","花蓮縣原住民族野菜學校","9:00–12:00、13:00–17:00｜週五休","slowfoodhualien"],
+["花蓮市","Ep12","花蓮美術館","景點","海邊的美術館，下雨天也能逛","花蓮市文復路4號","DEMuL7hP4MW","花蓮美術館 花蓮市文復路4號","週二至日 9:00–17:00｜週一休",""],
+["花蓮市","Ep13","Radio Car","爵士咖啡酒吧","黑膠與古董喇叭，安靜聽音樂","花蓮市明義街67號｜每組兩人、大人限定、限時 90 分鐘","DEHb4lIPjS-","Radiocar 花蓮市明義街67號","週四至日晚上營業｜週一至三休（時段看 IG）","hisradiocar"],
+["花蓮市","Ep14","梅蘢鎮","無菜單海陸燒烤","干貝、生蠔、鬼頭刀、牛筋飯；適合慶生聚餐","花蓮市民德二街26-1號｜寵物友善","C8wkpy5PviB","梅蘢鎮 花蓮市民德二街26-1號","17:30–21:00｜週二三休","meilonghouse"],
+["花蓮市","Ep15","鮨璟","無菜單板前","返鄉青年開的平價板前日料","花蓮市民權四街11號｜IG 訂位","C7Bq6yyvRiJ","鮨璟 花蓮市民權四街11號","每天 18:30–20:00（店休見 IG）","z85112900"],
+["花蓮市","Ep16","豆茶寮","日式老宅甜點","職人現刷熱抹茶、季節限定糰子","花蓮市北濱街27-1號","C5dSEHBP4Yt","豆茶寮 花蓮市北濱街27-1號","週一四 13:00–19:00｜週五至日 13:00–21:00｜週二三休","mamewagashi"],
+["花蓮市","Ep17","時光1939","日式老宅蔬食早午餐","油醋烤彩蔬（可調整全素）","花蓮市民國路80巷16號｜寵物友善","C4nM1JuvVgH","時光1939 花蓮市民國路80巷16號","9:00–16:00｜週三四休",""],
+["花蓮市","Ep18","主優日式料理","巷弄家庭日料","炸雞（原味、咖哩）、日式漢堡排起司蛋咖哩","花蓮市德安二街112號｜預約 038361215","C4aVv9yP2W5","主優日式料理 花蓮市德安二街112號","11:00–14:00｜週三、週日休",""],
+["花蓮市","Ep19","黎明紅茶","早餐","杏仁紅茶、巧克力吐司、肉燥泡麵加蛋","花蓮市南京街185號","C2pBwvJJtnj","黎明紅茶 花蓮市南京街185號","每天 6:00–19:00",""],
+["新城","","大竹子走部落 燻食餐桌","部落餐桌","燻肉佐刺蔥青醬、樹豆豬腳湯，還有香蕉鞋等童玩","秀林鄉景美村（加灣部落）｜0927-016955","DRrUIRnER7K","大竹子走部落 秀林鄉景美村","週五至日 11:00–18:00｜需預約",""],
+["吉安","Ep1","食山海","老宅山海碗","在地食材山海碗、刺蔥籽海鹽","花蓮市德安一街108巷15號｜提早來停車","DYMeJk1s6Pm","食山海 CMO 花蓮市德安一街108巷15號","週五至日 11:00–14:00、17:00–20:00｜週一至四休","taiwan.cmo"],
+["吉安","Ep2","一品醇醬油","職人醬油體驗","540 天陶罐發酵的在地大豆醬油，自己調味、手繪瓶身帶回家","吉安鄉明義七街99巷48號｜DIY 需預約","DYFFVIhMYa-","一品醇醬油 吉安鄉明義七街99巷48號","週一至六 8:30–12:00、13:30–17:00｜週日休","soysauce.taiwan"],
+["吉安","Ep3","圓滿冰店","冰店","剉冰加四種料，綠豆、粉粿，一定要加檸檬汁","吉安鄉中正路一段95號｜038522236","C9uSv7IPrNE","圓滿冰店 吉安鄉中正路一段95號","每天 14:00–22:00",""],
+["吉安","Ep4","玩藝樹 Bark Art","手敲樹皮體驗","手敲樹皮做擴香蕨，手殘也 OK","吉安鄉明仁一街175號｜三人成團","Dcs-s5BsVFU","玩藝樹 吉安鄉明仁一街175號","全預約制","tree_ineffable"],
+["吉安","Ep5","阿美煮","隱藏版部落料理","厚鹽烤魚、筒仔雞沾雞油","吉安鄉東海十街156巷27號｜只收現金｜要訂位","C3H7FMavTJb","花蓮阿美煮 吉安鄉東海十街156巷27號","週三至五 17:00–22:00｜週六 11:00–14:00、17:00–22:00｜週日至二休",""],
+["吉安","","吉安黃豆之旅三幕","手作體驗","做醬油、吃一頓花蓮山海、在黃豆田旁做豆花","三家合作行程","DdBb0qwMVsM","一品醇醬油 吉安","依各店預約","54farmlive"],
+["壽豐","Ep1","穎！咖啡 In cafe","秘境咖啡","二樓山海全包，聽得到浪聲","壽豐鄉鹽寮村大橋38-1號｜不提供訂位","DgerKjAxHvy","穎！咖啡 In cafe 壽豐鄉鹽寮村大橋38-1號","13:00–19:00｜週二三休","in_cafe106"],
+["壽豐","Ep2","小和山谷","百年老宅早午餐","山谷手打肉排南瓜咖哩、抹檸 cha cha、香檸金萱爆米香舒芙蕾","壽豐鄉壽文路43號｜寵物友善","C7Y3wLIvyi3","小和山谷 壽豐鄉壽文路43號","每天 10:00–17:00","peacefulvalley_hualien"],
+["壽豐","Ep3","小和好點","麵包店","爆漿鹽可頌（開心果奶霜）、蔥蔥乳酪、剝皮辣椒酸種佛卡夏","壽豐鄉平和一街119號｜有宅配","DXofDo1sRLR","小和好點 壽豐鄉平和一街119號","週五至一 13:00–17:00｜週二至四休","peacefuldotdot_hualien"],
+["壽豐","Ep4","屋銤海鮮","無敵海景熱炒","台 11 線上吹海風吃海鮮，還有親人貓","壽豐鄉大橋28-1號","Dd8BW0-MfrG","屋銤海鮮 壽豐鄉大橋28-1號","11:00–14:50、16:30–20:30｜週二休",""],
+["壽豐","Ep5","原來有點甜","全素法式甜點","藍帶主廚做的無蛋、無奶、無麩質甜點","壽豐鄉鹽寮村大坑39號｜有插座、不限時","C1rUt9SPQ6m","原來有點甜 壽豐鄉鹽寮村大坑39號","每天 7:00–19:00（週六日至 22:00）","oh.eatsweet"],
+["壽豐","Ep6","一枝春燒鳥","職人燒鳥","稀少部位「絕對領域」記得問小春哥","壽豐鄉榮光街22號｜要訂位","C7wZOT4v1oh","一枝春燒鳥 壽豐鄉榮光街22號","週二至六 18:30–21:30｜週日一休","itsishishun1126"],
+["壽豐","","野猴子探索森林","叢林滑索","月眉叢林滑索，5–65 歲都能玩","壽豐鄉月眉路三段10-1號｜場次需預約","C88mOLTPYkk","野猴子探索森林 壽豐","每天 9:00–17:00",""],
+["鳳林","","鳳義161異國料理","義式料理","XO醬松阪豬義大利麵、青醬海鮮燉飯","鳳林鎮平信路93號｜0928-288-343","DXPBgCLsyZo","鳳義161異國料理 鳳林鎮平信路93號","每天 10:00–14:00、17:00–21:00",""],
+["鳳林","","松蘿野店","手作木筆體驗","自選木頭打磨製筆，或做木頭項鍊、吊飾","鳳林鎮平漢路30號","DgZ1zrAs6ve","松蘿野店 鳳林鎮平漢路30號","每天 9:00–17:00","songluo_woodpen"],
+["鳳林","","老樹舍咖啡","咖啡廳","熱擂茶，就在芳草古樹旁","鳳林鎮中和路71號","DgZ1zrAs6ve","老樹舍咖啡 鳳林鎮中和路71號","每天 10:00–18:00","oldtree_coffee"],
+["鳳林","","貿易風書旅","獨立書店","二樓陽台，一人一本書一個下午","鳳林鎮光復路22號","DgcRtn0s3_r","貿易風書旅 鳳林鎮光復路22號","週日至四 11:00–19:00｜週五六休","bbtradewinds"],
+["光復","Ep1","萍泊咖啡","濕地裡的咖啡","木鱉洛神檸檬飲、馬告海鹽巧克力司康","光復鄉大全街（欣綠農園內）｜不限時、可充電","DW6G9skMNe7","萍泊咖啡 光復鄉大全街","每天 9:00–17:00（彈性店休）","shinliu_farm"],
+["光復","Ep2","大陸餃子館","小吃","光復必吃韭菜水餃、蔥油餅","光復鄉中正路一段45號｜只收現金","DW8tVxOMn9W","大陸餃子館 光復鄉中正路一段45號","每天 11:00–13:50、17:00–20:00",""],
+["光復","Ep3","啄木鳥森林","早午餐","慢烤香料手撕豬潛艇堡、蜂蜜海鹽檸檬、蜜香戚風","光復鄉農場路32號（大農大富遊客中心旁）","DXG9qF-MkXu","啄木鳥森林 光復鄉農場路32號","週二至日 10:00–17:00｜週一休","forest.made_wp.forest"],
+["光復","Ep4","螢饗・螢火蟲婚禮","季節限定","馬太鞍濕地產地餐桌＋夜間螢火蟲導覽","馬太鞍濕地｜全預約","DXbrlhuM86S","馬太鞍濕地","春末夏初限定","fataan_w"],
+["光復","Ep5","我的咖啡館","阿美族創意料理","阿美族食材做的創意風味餐","光復鄉中華路226號｜建議預約 038700996","DbadwMQsTOO","我的咖啡館 光復鄉中華路226號","週一至六 11:00–14:30、17:00–19:30｜週日休",""],
+["光復","Ep6","阿樂樂代","太巴塱煙燻火烤餐桌","部落走讀、竹藤編、野菜認識、煙燻火烤晚宴","光復鄉富田一街56號｜餐桌遊程六人成團，需提前一個月預約｜LINE @553ijiok","Dd6Eb2Zs71G","阿樂樂代 光復鄉富田一街56號","餐廳 12:00–14:00、18:00–20:00｜週三四休","aredetay.2020"],
+["光復","Ep7","山角工作室","Fata’an 藤編體驗","竹與黃藤編織","光復鄉中學街254巷2號","DeEacl2sSTf","山角工作室 Kasa'sa'an 光復","預約制","kasasaan"],
+["光復","Ep8","河上餐桌・部落流水席","夏日限定","石頭火鍋、炸把吉魯，走讀馬太鞍濕地、編魚筌燈","縱谷線工作室｜光復鄉中正路二段22巷8號｜6 人成團｜光復車站免費接駁","C-KgRm0PWnA","縱谷線工作室 光復鄉中正路二段22巷8號","預約制","zongguxianstudio"],
+["光復","","野地","部落健身房","水災後重生的部落健身房","光復國中正門斜對面","DWWIqvsDN0P","光復國中 花蓮縣光復鄉","看 IG 公告","yedi.space"],
+["光復","","光復糖廠","景點","糖廠冰","光復鄉糖廠街19號","DYrdbjGsXrl","光復糖廠","每天 8:00–19:00",""],
+["豐濱","Ep1","貓公部落釀酒體驗","部落體驗","阿美族糯米酒釀造（含酒精，未成年勿飲）","貓公部落","DdlfpfYMKxF","FAKONG 貓公部落聚會所","預約制","cilangasanfakong"],
+["豐濱","Ep2","酒釀地瓜球","小吃","台農57號地瓜球（隱藏版酒釀）、炸鬼頭刀","豐濱全家斜對面","DeJhIYRMnDI","全家 豐濱店","營業時間不固定",""],
+["豐濱","Ep3","原菓子","貓公隱藏版咖啡","酒釀巴斯克蛋糕，也有無酒精飲品","豐濱鄉民權街20號","DeMGefls9D3","原菓子 豐濱鄉民權街20號","週一四 14:00–18:00｜週五至日 11:00–17:00｜週二三休","fakong_yuansweets"],
+["豐濱","","Dipit 部落","部落體驗","手炒玄米，另有部落導覽、藍染、溪蝦導覽","豐濱鄉新社村49號｜LINE @903fqzog","DeMCggfM5kJ","dipit 復興無菸部落 豐濱","預約制","dipit_pahanhan"],
+["豐濱","","里艾廚房 LIAY Kitchen","部落餐桌","月光餐桌季節限定；平常也有山海套餐","豐濱鄉靜浦村338-1號｜0911037535","DRevqFyD8jO","LIAY Kitchen 豐濱鄉靜浦村338-1號","每天 12:00–14:30、18:00–20:30｜建議預約","amisliay"],
+["豐濱","","磯崎慢旅","部落體驗","大石鼻步道、推膠筏體驗傳統協作捕魚","歐郎文化工作室-磯崎木匠師","DRmRsLhkT6E","歐郎文化工作室 磯崎","預約制",""],
+["瑞穗","","開心火鍋","火鍋","生猛蛤仔鍋；冷泡茶、冰淇淋、王子麵、白飯、雞蛋、汽水無限供應","瑞穗鄉中山路一段1號（火車站旁）｜只收現金","C-ndEGtPZ5-","開心火鍋 瑞穗鄉中山路一段1號","週二至六 17:00–22:00｜週日 17:00–21:00｜週一休",""],
+["瑞穗","","馬立雲部落 療癒草藥手作","部落體驗","織布、撒奇萊雅艾草茶、自做柚子精油防蚊膏","苡莉哈尼 0975-201019","DRqpMa4Eazl","馬立雲聚會所 瑞穗","預約制",""],
+["玉里","","米86 稻田餐桌","部落餐桌","織羅部落稻田餐桌、手作葛鬱金雪花糕","玉里鎮春日里（織羅部落）","DAN6ZZvPUjd","春日社區織羅部落 玉里","預約制",""],
+["玉里","","耕香園 × SERA 咖啡","餐廳","手拍馬告肉排饅頭堡，夾自種野菜","玉里鎮松浦里松浦40-1號｜無菜單 4 人以上","DAN6ZZvPUjd","耕香園xSERA咖啡 玉里","預約制","sera2023yuli"],
+["玉里","","部落皇后藝術咖啡","咖啡廳","微醺特調、在地紅茶，三樓看稻浪","玉里鎮春日里馬太林2鄰29號","DAN6ZZvPUjd","部落皇后藝術咖啡 玉里","週一五 11:00–17:00｜週六日 12:00–17:00｜週二至四休",""],
+["台東長濱","","海鹽爺爺","部落體驗","手炒海鹽，到場招待一杯馬告海鹽咖啡","長濱鄉竹湖村永福5號｜炒鹽需提前一天預約 0975414890","DLhaKmaPuku","海鹽爺爺 長濱鄉竹湖村永福5號","每天 9:00–18:00",""],
+["台東長濱","","彎進來","無菜單料理","剁椒魚頭","長濱鄉樟原村118之10號","C_IYl52P049","彎進來 長濱鄉樟原村118之10號","每天 11:00–20:00",""],
+["台東長濱","","星龍花園","景觀咖啡","360 度山海景、昭和布丁","長濱鄉樟原村118之20號｜只收現金｜底盤低的車注意","DLmgM33Pn0u","星龍花園 長濱鄉樟原村","10:00–17:30｜週三休",""],
+["台東長濱","","吳神父足部健康驛站","體驗","足部反射健康法發源地","長濱鄉長濱村13鄰258號","C_IYl52P049","吳若石神父足部健康驛站 長濱","每天 9:00–12:00、13:00–17:00、18:00–20:00",""],
+["台東長濱","","烤茶地 mi epah","酒吧","馥鎂原釀","長濱鄉長濱村28-12號","DMFbq4jvHgc","烤茶地 mi epah 長濱","默契制，沒有固定時間","mi_epah"],
+["台東長濱","","混水摸魚客棧 SUP","水上活動","從海上看山、看烏石鼻；清晨日出團更涼","長濱鄉寧埔村16鄰14號","C_IYl52P049","混水摸魚客棧 長濱","預約制",""],
+["台東長濱","","mini Gelato 迷你義式冰淇淋","甜點","長濱黑糖海鹽口味","長濱鄉 16 鄰12號","C_IYl52P049","mini Gelato 長濱","週五至日 11:00–17:00｜週一至四休",""],
+["台東長濱","","A-WOS 農場","農場體驗","舒肥白玉蝸牛潛艇堡、田間導覽、餵蝸牛","長濱鄉寧埔村八桑安路65之1號｜官網預約","C_c21uxPhkM","A-WOS農場 長濱","週一二 14:00–16:00｜週三至日 13:00–17:00",""],
+["台東長濱","","書粥","獨立書店","台灣本島最偏遠的獨立書店","長濱鄉長濱村24號","C_IYl52P049","書粥 長濱","每天 13:00–19:00",""],
+["台東長濱","","小藍點香草麵包","麵包店","自種香草手作麵包，配一整片海","長濱鄉竹湖村台11線50號（90.5K）","C-fIgPhPfj1","小藍點香草麵包 Tiny Blue Bakery 長濱","開到賣完",""],
+["台東長濱","","懶人院咖啡","咖啡廳","手沖咖啡、手作甜點，樹下吹風看書","長濱鄉寧埔村17號","DMpxRh6PbJ7","懶人院咖啡 Lazy Please 長濱","12:00–17:30｜週二三休","lazy_please"],
+["台東長濱","","竹湖山居","高空滑索","900 公尺山海高空滑索＋生態導覽","長濱鄉竹湖村41號","DLzpHZSPMfI","竹湖山居民宿 長濱","預約制","juhufarmstay"]
+];
+const G=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const route=items=>{const qs=items.map(d=>d[7]);const dest=qs[qs.length-1],wp=qs.slice(0,-1);
+  return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(dest)+(wp.length?"&waypoints="+encodeURIComponent(wp.join("|")):"")};
+const K="fusay-visited-v1";let V={};try{V=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(V))}catch(e){}};
+const id=d=>d[6]+"|"+d[2];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug={"花蓮市":"hualien-city","新城":"xincheng","吉安":"jian","壽豐":"shoufeng","鳳林":"fenglin","光復":"guangfu","豐濱":"fengbin","瑞穗":"ruisui","玉里":"yuli","台東長濱":"changbin"};
+let mode="all";const $=s=>document.querySelector(s);
+// 台11線：由北往南
+const T11=["穎！咖啡 In cafe","屋銤海鮮","原來有點甜","磯崎慢旅","貓公部落釀酒體驗","酒釀地瓜球","原菓子","里艾廚房 LIAY Kitchen"].map(n=>D.find(d=>d[2]===n));
+$("#idx").innerHTML=`<a href="#map">地圖</a><a href="#route-11">台11線</a>`+AREAS.map(([a])=>`<a href="#${slug[a]}">${a}</a>`).join("");
+const row=(d,lab,tag)=>{const v=!!V[id(d)];
+  return `<article class="it${v?" done":""}"><span class="n">${lab!=null?lab:(d[1]?esc(d[1]):"・")}</span><div>
+  <h3>${esc(d[2])}<span class="k">${esc(tag||d[3])}</span></h3>
+  <p class="d">${esc(d[4])}</p>${d[8]?`<p class="h"><span>營業</span>${esc(d[8])}</p>`:""}${d[5]?`<p class="i">${esc(d[5])}</p>`:""}
+  <div class="acts"><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖</a><a href="https://www.instagram.com/reel/${d[6]}/" target="_blank" rel="noopener">看 Reels</a>${d[9]?`<a href="https://www.instagram.com/${encodeURIComponent(d[9])}/" target="_blank" rel="noopener">@${esc(d[9])}</a>`:""}<button data-go="${D.indexOf(d)}" aria-pressed="${v}">${v?"去過了":"還沒去"}</button></div>
+  </div></article>`};
+function draw(){
+  let html="",any=false;
+  const keep0=d=>{const v=!!V[id(d)];return mode==="all"||(mode==="yes"?v:!v)};
+  const t=T11.filter(keep0);
+  if(t.length){any=true;html+=`<section class="area t11" id="route-11"><div class="ah"><h2>台11線<small>沿海一路往南 ${T11.length} 站</small></h2><span class="rl"><a href="${route(T11)}" target="_blank" rel="noopener">在 Google 地圖開整條路線 ↗</a></span></div><p class="sp">壽豐海岸 → 豐濱特輯 → 靜浦，開車順路就能吃</p>`+t.map(d=>row(d,String(T11.indexOf(d)+1).padStart(2,"0"),d[0]+"・"+d[3])).join("")+`</section>`}
+  for(const [a,sp] of AREAS){
+    const all=D.filter(d=>d[0]===a);
+    const keep=d=>{const v=!!V[id(d)];return mode==="all"||(mode==="yes"?v:!v)};
+    const eps=all.filter(d=>d[1]&&keep(d)),more=all.filter(d=>!d[1]&&keep(d));
+    if(!eps.length&&!more.length)continue;any=true;
+    const chunks=[];for(let i=0;i<all.length;i+=10)chunks.push(all.slice(i,i+10));
+    const links=chunks.map((c,i)=>`<a href="${route(c)}" target="_blank" rel="noopener">${chunks.length>1?`Google 地圖 ${i*10+1}–${i*10+c.length} ↗`:"在 Google 地圖看這區 ↗"}</a>`).join("");
+    html+=`<section class="area" id="${slug[a]}"><div class="ah"><h2>${a}<small>${all.length} 間</small></h2><span class="rl">${links}</span></div>`+
+      (eps.length?`<p class="sp">${esc(sp)}</p>`+eps.map(row).join(""):"")+
+      (more.length?(eps.length||sp?`<p class="sp">更多推薦</p>`:"")+more.map(row).join(""):"")+`</section>`;
+  }
+  $("#list").innerHTML=any?html:`<p class="empty">${mode==="yes"?"還沒有標記去過的地方。":"全部都去過了，太厲害了。"}</p>`;
+  const n=D.filter(d=>V[id(d)]).length;$("#pc").textContent=n;$("#pt").textContent=D.length;
+}
+document.addEventListener("click",e=>{
+  const s=e.target.closest("#seg button");if(s){mode=s.dataset.v;for(const b of document.querySelectorAll("#seg button"))b.setAttribute("aria-pressed",b===s);draw();return}
+  const g=e.target.closest("[data-go]");if(g){const k=id(D[+g.dataset.go]);if(V[k])delete V[k];else V[k]=Date.now();save();draw()}
+});
+draw();
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+}
+</script>
+</body>
+</html>
