@@ -132,6 +132,7 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .t11{background:var(--soft);margin:28px calc(-1*max(5vw,20px)) 0;padding:20px max(5vw,20px) 8px;border-radius:0}
 @media(min-width:800px){.t11{margin-inline:-28px;padding-inline:28px;border-radius:20px}}
 .t11 .it{border-bottom-color:#d6e4f5}
+.t11 .lead{margin:16px 0 0;font-size:15px;color:var(--ink)}
 .it.wr{grid-template-columns:3.2em minmax(0,1fr) 180px;gap:0 14px}
 .reel{width:180px;height:320px;overflow:hidden;border-radius:12px;background:#000;position:relative}
 .reel iframe{width:326px;height:560px;border:0;transform:scale(.7895);transform-origin:0 0;position:absolute;top:-43.4px;left:-38.9px}
@@ -293,15 +294,18 @@ const id=d=>d[6]+"|"+d[2];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug={"花蓮市":"hualien-city","新城":"xincheng","吉安":"jian","壽豐":"shoufeng","鳳林":"fenglin","光復":"guangfu","豐濱":"fengbin","瑞穗":"ruisui","玉里":"yuli","台東海線":"taitung-coast","宜蘭":"yilan"};
 let mode="all";const $=s=>document.querySelector(s);
-// 台11線：由北往南
-const T11=["穎！咖啡 In cafe","屋銤海鮮","原來有點甜","磯崎慢旅","貓公部落釀酒體驗","酒釀地瓜球","原菓子","里艾廚房 LIAY Kitchen"].map(n=>D.find(d=>d[2]===n));
+// 台11線🌊：台11線上壽豐（海線）、豐濱、長濱的好吃好玩，依序從北到南
+const NS=a=>a.sort((x,y)=>(GEO[y[7]]||[0])[0]-(GEO[x[7]]||[0])[0]);
+const T11G=[["壽豐",NS(D.filter(d=>d[0]==="壽豐"&&(GEO[d[7]]||[0,0])[1]>121.58))],["豐濱",NS(D.filter(d=>d[0]==="豐濱"))],["長濱",NS(D.filter(d=>d[0]==="台東海線"&&/長濱/.test(d[5])))]];
+const T11=T11G.flatMap(g=>g[1]);
+const routeLinks=(list,one)=>{const ch=[];for(let i=0;i<list.length;i+=10)ch.push(list.slice(i,i+10));return ch.map((c,i)=>`<a href="${route(c)}" target="_blank" rel="noopener">${ch.length>1?`Google 地圖 ${i*10+1}–${i*10+c.length} ↗`:one}</a>`).join("")};
 const TOURS=[["里艾廚房 LIAY Kitchen","豐濱","靜浦部落 月光餐桌"],["磯崎慢旅","豐濱","磯崎慢旅"],["大竹子走部落 燻食餐桌","新城","大竹子走部落 燻食餐桌"],["吉安黃豆之旅三部曲","吉安","吉安黃豆之旅三部曲"],["馬立雲部落 療癒草藥手作","瑞穗","馬立雲部落 療癒草藥手作"],["台東長濱三天兩夜","台東","台東長濱三天兩夜怎麼玩"],["蓋亞那工作坊 Kaiana","台東","台東崁頂部落 月光餐桌"],["重安部落","台東","台東重安部落 海派野溪玩家"],["你沒玩過的豐濱","豐濱","你沒玩過的豐濱"],["壽豐三天兩夜","壽豐","壽豐三天兩夜怎麼玩"]].map(([n,a,o])=>[D.find(d=>d[2]===n),a,o]);
 // 分頁：光復、花蓮市區、吉安、台11線、遊程推薦，其他照原本順序
 const FIRST=["光復","花蓮市","吉安"];
 const TABS=[...FIRST.map(a=>[slug[a],a]),["route-11",""],["tours",""],...AREAS.map(x=>x[0]).filter(a=>!FIRST.includes(a)).map(a=>[slug[a],a])];
 const TK=TABS.map(x=>x[0]),ALIAS={"changbin":"taitung-coast"};
 let tab=TK[0];
-$("#idx").innerHTML=TABS.map(([k,a])=>`<a href="#${k}" data-tab="${k}">${a?`<i class="dot" style="background:${COL[a]}"></i>${dn(a)}`:(k==="route-11"?"台11線":"遊程推薦")}</a>`).join("");
+$("#idx").innerHTML=TABS.map(([k,a])=>`<a href="#${k}" data-tab="${k}">${a?`<i class="dot" style="background:${COL[a]}"></i>${dn(a)}`:(k==="route-11"?"台11線🌊":"遊程推薦")}</a>`).join("");
 // Fusay 給的特輯標題（店名前）
 const TT={"蓮香苡麵店":"Fusay小時候的回憶","小小兔子廚房":"森林系火鍋超多在地野菜","車頭虱目魚":"花蓮站前虱目魚","阿邱食堂":"花蓮巷弄內隱藏版私宅料理","吉煲":"預約制港式火鍋","宅度假":"露營系餐酒館","Gaston & Gaby":"魯邦酸種麵包","settle down":"花蓮質感精釀啤酒吧","台南虱目魚":"解酒宵夜選這間","原住民族野菜學校":"美崙山原住民下午茶","花蓮美術館":"海邊的美術館","Radio Car":"隱藏版爵士咖啡廳","梅蘢鎮":"無菜單海陸燒烤","鮨璟":"無菜單板前","豆茶寮":"日式老宅甜點店","時光1939":"日式老宅蔬食早午餐","主優日式料理":"巷弄內的家庭日料","黎明紅茶":"Fusay小時候的回憶",
 "食山海":"在地食材老宅餐廳","一品醇醬油":"職人醬油導覽體驗","玩藝樹 Bark Art":"手敲樹皮","阿美煮":"隱藏版烤魚桶仔雞",
@@ -324,8 +328,8 @@ function draw(){
   const keep=d=>{const v=!!V[id(d)];return mode==="all"||(mode==="yes"?v:!v)};
   let html="";
   if(tab==="route-11"){
-    const t=T11.filter(keep);
-    if(t.length)html=`<section class="area t11"><div class="ah"><h2>台11線<small>沿海一路往南 ${T11.length} 站</small></h2><span class="rl"><a href="${route(T11)}" target="_blank" rel="noopener">在 Google 地圖開整條路線 ↗</a></span></div><p class="sp">壽豐海岸 → 豐濱特輯 → 靜浦，開車順路就能吃</p>`+t.map(d=>row(d,String(T11.indexOf(d)+1).padStart(2,"0"))).join("")+`</section>`;
+    let n=0;const parts=T11G.map(([g,list])=>{const it=list.map(d=>[d,++n]).filter(([d])=>keep(d));return it.length?`<p class="sp">${g}</p>`+it.map(([d,k])=>row(d,String(k).padStart(2,"0"))).join(""):""}).join("");
+    if(parts)html=`<section class="area t11"><div class="ah"><h2>台11線🌊<small>沿海一路往南 ${T11.length} 站</small></h2><span class="rl">${routeLinks(T11,"在 Google 地圖開整條路線 ↗")}</span></div><p class="lead">依序從北到南：壽豐 → 豐濱 → 長濱</p>`+parts+`</section>`;
   }else if(tab==="tours"){
     const tr=TOURS.filter(([d])=>keep(d));
     if(tr.length)html=`<section class="area"><div class="ah"><h2>遊程推薦<small>${TOURS.length} 個部落與在地體驗</small></h2></div><p class="sp">多半需要預約，出發前先聯絡</p>`+tr.map(([d,a,o])=>row(d,a,o)).join("")+`</section>`;
@@ -334,11 +338,8 @@ function draw(){
     const all=D.filter(d=>d[0]===a);
     const eps=all.filter(d=>d[1]&&keep(d)),more=all.filter(d=>!d[1]&&keep(d));
     if(eps.length||more.length){
-      const chunks=[];for(let i=0;i<all.length;i+=10)chunks.push(all.slice(i,i+10));
-      const links=chunks.map((c,i)=>`<a href="${route(c)}" target="_blank" rel="noopener">${chunks.length>1?`Google 地圖 ${i*10+1}–${i*10+c.length} ↗`:"在 Google 地圖看這區 ↗"}</a>`).join("");
-      html=`<section class="area"><div class="ah" style="border-bottom-color:${COL[a]}"><h2><i class="dot big" style="background:${COL[a]}"></i>${dn(a)}<small>${all.length} 間</small></h2><span class="rl">${links}</span></div>`+
-        (eps.length?(sp?`<p class="sp">${esc(sp)}</p>`:"")+eps.map(d=>row(d)).join(""):"")+
-        (more.length?(eps.length?`<p class="sp">更多推薦</p>`:(sp?`<p class="sp">${esc(sp)}</p>`:""))+more.map(d=>row(d)).join(""):"")+`</section>`;
+      html=`<section class="area"><div class="ah" style="border-bottom-color:${COL[a]}"><h2><i class="dot big" style="background:${COL[a]}"></i>${dn(a)}<small>${all.length} 間</small></h2><span class="rl">${routeLinks(all,"在 Google 地圖看這區 ↗")}</span></div>`+
+        (sp?`<p class="sp">${esc(sp)}</p>`:"")+[...eps,...more].map(d=>row(d)).join("")+`</section>`;
     }
   }
   $("#list").innerHTML=html||`<p class="empty">${mode==="yes"?"這一區還沒有標記去過的地方。":"這一區全部都去過了，太厲害了。"}</p>`;
@@ -354,7 +355,7 @@ const showTab=k=>{const x=$("#idx"),el=x.querySelector(`a[data-tab="${k}"]`);if(
 // 地圖跟著分頁：放大到那一區（網站版才有地圖）
 const MAPF=document.getElementById("mapframe"),MAPID="1INpgEJyRtScU0J1-ZKse6Rs6JO_BvVI";
 const tabRows=k=>k==="route-11"?T11:k==="tours"?TOURS.map(x=>x[0]):D.filter(d=>slug[d[0]]===k);
-const tabName=k=>k==="route-11"?"台11線":k==="tours"?"遊程推薦":dn((AREAS.find(([x])=>slug[x]===k)||[""])[0]);
+const tabName=k=>k==="route-11"?"台11線🌊":k==="tours"?"遊程推薦":dn((AREAS.find(([x])=>slug[x]===k)||[""])[0]);
 const fitView=rows=>{const p=rows.map(d=>GEO[d[7]]).filter(Boolean);if(!p.length)return null;
   const la=p.map(x=>x[0]),ln=p.map(x=>x[1]),s=Math.min(...la),n=Math.max(...la),w=Math.min(...ln),e=Math.max(...ln);
   const W=MAPF.clientWidth||360,H=MAPF.clientHeight||420,my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360)),P=2*Math.PI;
