@@ -294,9 +294,9 @@ const id=d=>d[6]+"|"+d[2];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug={"花蓮市":"hualien-city","新城":"xincheng","吉安":"jian","壽豐":"shoufeng","鳳林":"fenglin","光復":"guangfu","豐濱":"fengbin","瑞穗":"ruisui","玉里":"yuli","台東海線":"taitung-coast","宜蘭":"yilan"};
 let mode="all";const $=s=>document.querySelector(s);
-// 台11線🌊：台11線上壽豐（海線）、豐濱、長濱的好吃好玩，依序從北到南
+// 台11線🌊：台11線上壽豐（海線）、豐濱、長濱、成功的好吃好玩，依序從北到南
 const NS=a=>a.sort((x,y)=>(GEO[y[7]]||[0])[0]-(GEO[x[7]]||[0])[0]);
-const T11G=[["壽豐",NS(D.filter(d=>d[0]==="壽豐"&&(GEO[d[7]]||[0,0])[1]>121.58))],["豐濱",NS(D.filter(d=>d[0]==="豐濱"))],["長濱",NS(D.filter(d=>d[0]==="台東海線"&&/長濱/.test(d[5])))]];
+const T11G=[["壽豐",NS(D.filter(d=>d[0]==="壽豐"&&(GEO[d[7]]||[0,0])[1]>121.58))],["豐濱",NS(D.filter(d=>d[0]==="豐濱"))],["長濱",NS(D.filter(d=>d[0]==="台東海線"&&/長濱/.test(d[5])))],["成功",NS(D.filter(d=>/成功鎮/.test(d[5])))]];
 const T11=T11G.flatMap(g=>g[1]);
 const routeLinks=(list,one)=>{const ch=[];for(let i=0;i<list.length;i+=10)ch.push(list.slice(i,i+10));return ch.map((c,i)=>`<a href="${route(c)}" target="_blank" rel="noopener">${ch.length>1?`Google 地圖 ${i*10+1}–${i*10+c.length} ↗`:one}</a>`).join("")};
 const TOURS=[["里艾廚房 LIAY Kitchen","豐濱","靜浦部落 月光餐桌"],["磯崎慢旅","豐濱","磯崎慢旅"],["大竹子走部落 燻食餐桌","新城","大竹子走部落 燻食餐桌"],["吉安黃豆之旅三部曲","吉安","吉安黃豆之旅三部曲"],["馬立雲部落 療癒草藥手作","瑞穗","馬立雲部落 療癒草藥手作"],["台東長濱三天兩夜","台東","台東長濱三天兩夜怎麼玩"],["蓋亞那工作坊 Kaiana","台東","台東崁頂部落 月光餐桌"],["重安部落","台東","台東重安部落 海派野溪玩家"],["你沒玩過的豐濱","豐濱","你沒玩過的豐濱"],["壽豐三天兩夜","壽豐","壽豐三天兩夜怎麼玩"]].map(([n,a,o])=>[D.find(d=>d[2]===n),a,o]);
@@ -329,7 +329,7 @@ function draw(){
   let html="";
   if(tab==="route-11"){
     let n=0;const parts=T11G.map(([g,list])=>{const it=list.map(d=>[d,++n]).filter(([d])=>keep(d));return it.length?`<p class="sp">${g}</p>`+it.map(([d,k])=>row(d,String(k).padStart(2,"0"))).join(""):""}).join("");
-    if(parts)html=`<section class="area t11"><div class="ah"><h2>台11線🌊<small>沿海一路往南 ${T11.length} 站</small></h2><span class="rl">${routeLinks(T11,"在 Google 地圖開整條路線 ↗")}</span></div><p class="lead">依序從北到南：壽豐 → 豐濱 → 長濱</p>`+parts+`</section>`;
+    if(parts)html=`<section class="area t11"><div class="ah"><h2>台11線🌊<small>沿海一路往南 ${T11.length} 站</small></h2><span class="rl">${routeLinks(T11,"在 Google 地圖開整條路線 ↗")}</span></div><p class="lead">依序從北到南：壽豐 → 豐濱 → 長濱 → 成功</p>`+parts+`</section>`;
   }else if(tab==="tours"){
     const tr=TOURS.filter(([d])=>keep(d));
     if(tr.length)html=`<section class="area"><div class="ah"><h2>遊程推薦<small>${TOURS.length} 個部落與在地體驗</small></h2></div><p class="sp">多半需要預約，出發前先聯絡</p>`+tr.map(([d,a,o])=>row(d,a,o)).join("")+`</section>`;
