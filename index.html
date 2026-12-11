@@ -110,11 +110,11 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .t11{background:var(--soft);margin:28px calc(-1*max(5vw,20px)) 0;padding:20px max(5vw,20px) 8px;border-radius:0}
 @media(min-width:800px){.t11{margin-inline:-28px;padding-inline:28px;border-radius:20px}}
 .t11 .it{border-bottom-color:#d6e4f5}
-.it.wr{grid-template-columns:3.2em minmax(0,1fr) 200px;gap:0 14px}
-.reel{width:200px;height:246px;overflow:hidden;border-radius:12px;border:1px solid var(--line);background:var(--soft);position:relative}
-.reel iframe{width:326px;height:560px;border:0;transform:scale(.6135);transform-origin:0 0;position:absolute;top:-42px;left:0}
-.reel.rl0{display:grid;place-items:center;text-decoration:none;color:var(--acc);font-weight:500;text-align:center;line-height:1.6}
-@media(max-width:600px){.it.wr{grid-template-columns:2.6em minmax(0,1fr) 112px;gap:0 10px}.reel{width:112px;height:138px}.reel iframe{transform:scale(.3436);top:-24px}}
+.it.wr{grid-template-columns:3.2em minmax(0,1fr) 180px;gap:0 14px}
+.reel{width:180px;height:320px;overflow:hidden;border-radius:12px;background:#000;position:relative}
+.reel iframe{width:326px;height:560px;border:0;transform:scale(.7847);transform-origin:0 0;position:absolute;top:-13.8px;left:-37.9px}
+.reel.rl0{display:grid;place-items:center;text-decoration:none;color:#fff;background:var(--acc);font-weight:500;text-align:center;line-height:1.6;padding:10px}
+@media(max-width:600px){.it.wr{grid-template-columns:2.6em minmax(0,1fr) 108px;gap:0 10px}.reel{width:108px;height:192px}.reel iframe{transform:scale(.4708);top:-8.3px;left:-22.7px}}
 .it{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 6px;padding:22px 0;border-bottom:1px solid var(--line)}
 .n{font-size:12px;letter-spacing:.04em;color:var(--acc);font-weight:700;padding-top:5px;font-variant-numeric:tabular-nums}
 .sp{margin:24px 0 0;font-size:14px;color:var(--acc);font-weight:700;letter-spacing:.08em}
@@ -243,13 +243,13 @@ const TT={"蓮香苡麵店":"Fusay小時候的回憶","小小兔子廚房":"森�
 "貓公部落釀酒體驗":"","圓滿冰店":"超推綠粉粿剉冰加檸檬汁","野猴子探索森林":"森林滑索","鳳義161異國料理":"隱藏在鳳林半山腰的主廚義料理","松蘿野店":"磨一支屬於自己的筆","老樹舍咖啡":"百年樟樹旁的客家咖啡","貿易風書旅":"鳳林獨立書店","野地":"災後重生的健身房","Dipit 部落":"新社半山腰的秘境","里艾廚房 LIAY Kitchen":"月光餐桌＆海邊無菜單","開心火鍋":"瑞穗吃了會開心","海鹽爺爺":"手炒海鹽體驗","彎進來":"長濱海景無菜單","星龍花園":"台東秘境隱藏版咖啡","吳神父足部健康驛站":"長濱按摩","烤茶地 mi epah":"沒有默契喝不到的酒吧","書粥":"長濱獨立書店","小藍點香草麵包":"隱藏版海景麵包店","懶人院咖啡":"長濱隱藏版咖啡","竹湖山居":"全台最長高空滑索","酒釀地瓜球":"酒釀地瓜球、炸鬼頭刀","原菓子":"貓公隱藏版咖啡、酒釀巴斯克"};
 const SHOW={"螢饗・螢火蟲婚禮":"螢饗","河上餐桌・部落流水席":"縱谷線工作室","settle down":"Settle Down","里艾廚房 LIAY Kitchen":"里艾廚房","玩藝樹 Bark Art":"玩藝樹","一品醇醬油":"一品醇","主優日式料理":"主優","酒釀地瓜球":"丘丘欸地瓜球"};
 const row=(d,lab,over)=>{const v=!!V[id(d)];const t=over?"":(TT[d[2]]||""),nm=over||SHOW[d[2]]||d[2];
-  const reel=EMBED?(NOEMBED.has(d[6])?`<a class="reel rl0" href="https://www.instagram.com/reel/${d[6]}/" target="_blank" rel="noopener"><span>▶<br>看 Reels</span></a>`:`<div class="reel"><iframe loading="lazy" title="${esc(nm)} Reels" src="https://www.instagram.com/reel/${d[6]}/embed/" scrolling="no" allowtransparency="true"></iframe></div>`):"";
+  const reel=EMBED?(NOEMBED.has(d[6])?`<a class="reel rl0" href="https://www.instagram.com/reel/${d[6]}/" target="_blank" rel="noopener"><span>觀看Fusay<br>影片介紹🎬</span></a>`:`<div class="reel"><iframe loading="lazy" title="${esc(nm)} Reels" src="https://www.instagram.com/reel/${d[6]}/embed/" scrolling="no" allowtransparency="true"></iframe></div>`):"";
   return `<article class="it${v?" done":""}${EMBED?" wr":""}"><span class="n">${lab!=null?lab:(d[1]?esc(d[1]):"・")}</span><div>
   <h3>${t?`<span class="tl">${esc(t)}</span> `:""}${esc(nm)}</h3>
   ${d[8]?`<p class="h"><span>營業</span>${esc(d[8])}</p>`:""}
   <p class="h"><span>推薦</span>${esc(d[4])}</p>
   ${d[9]?`<p class="h"><span>IG</span><a href="https://www.instagram.com/${encodeURIComponent(d[9])}/" target="_blank" rel="noopener">@${esc(d[9])}</a></p>`:""}
-  <div class="acts"><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖</a><a href="https://www.instagram.com/reel/${d[6]}/" target="_blank" rel="noopener">看 Reels</a><button data-go="${D.indexOf(d)}" aria-pressed="${v}">${v?"去過了":"還沒去"}</button></div>
+  <div class="acts"><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖</a><a href="https://www.instagram.com/reel/${d[6]}/" target="_blank" rel="noopener">觀看Fusay影片介紹🎬</a><button data-go="${D.indexOf(d)}" aria-pressed="${v}">${v?"去過了":"還沒去"}</button></div>
   </div>${reel}</article>`};
 function draw(){
   let html="",any=false;
