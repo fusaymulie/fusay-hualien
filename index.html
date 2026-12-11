@@ -248,8 +248,8 @@ function draw(){
     const chunks=[];for(let i=0;i<all.length;i+=10)chunks.push(all.slice(i,i+10));
     const links=chunks.map((c,i)=>`<a href="${route(c)}" target="_blank" rel="noopener">${chunks.length>1?`Google 地圖 ${i*10+1}–${i*10+c.length} ↗`:"在 Google 地圖看這區 ↗"}</a>`).join("");
     html+=`<section class="area" id="${slug[a]}"><div class="ah"><h2>${a}<small>${all.length} 間</small></h2><span class="rl">${links}</span></div>`+
-      (eps.length?`<p class="sp">${esc(sp)}</p>`+eps.map(row).join(""):"")+
-      (more.length?(eps.length?`<p class="sp">更多推薦</p>`:(sp?`<p class="sp">${esc(sp)}</p>`:""))+more.map(row).join(""):"")+`</section>`;
+      (eps.length?`<p class="sp">${esc(sp)}</p>`+eps.map(d=>row(d)).join(""):"")+
+      (more.length?(eps.length?`<p class="sp">更多推薦</p>`:(sp?`<p class="sp">${esc(sp)}</p>`:""))+more.map(d=>row(d)).join(""):"")+`</section>`;
   }
   $("#list").innerHTML=any?html:`<p class="empty">${mode==="yes"?"還沒有標記去過的地方。":"全部都去過了，太厲害了。"}</p>`;
   const n=D.filter(d=>V[id(d)]).length;$("#pc").textContent=n;$("#pt").textContent=D.length;
