@@ -190,7 +190,6 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
   <p class="shl">分享給要來花東玩的朋友</p>
   <div class="row shr">
     <button class="btn2" type="button" data-share="copy">複製網址</button>
-    <button class="btn2" type="button" data-share="line">傳給 LINE 好友</button>
     <button class="btn2" type="button" data-share="ig">傳給 IG 好友</button>
   </div>
   <p id="shared" role="status" style="min-height:1.5em"></p>
@@ -395,11 +394,10 @@ document.addEventListener("click",e=>{
   const g=e.target.closest("[data-go]");if(g){const k=id(D[+g.dataset.go]);if(V[k])delete V[k];else V[k]=Date.now();save();
     if(mode==="all"){const on=!!V[k];for(const b of document.querySelectorAll(`[data-go="${g.dataset.go}"]`)){b.setAttribute("aria-pressed",on);const a=b.closest("article");if(a)a.classList.toggle("done",on)}$("#pc").textContent=D.filter(d=>V[id(d)]).length}else draw()}
 });
-// 分享：複製網址、傳給 LINE 好友、傳給 IG 好友
+// 分享：複製網址、傳給 IG 好友
 {const U="https://fusaymulie.github.io/fusay-hualien/",T="Fusay 嚴選花東好吃好玩懶人包",o=document.getElementById("shared"),mob=matchMedia("(pointer:coarse)").matches;
   const copy=async()=>{try{await navigator.clipboard.writeText(U);return true}catch(e){const t=document.createElement("textarea");t.value=U;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();return ok}};
   document.addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;const k=b.dataset.share;
-    if(k==="line"){window.open(mob?"https://line.me/R/share?text="+encodeURIComponent(T+" "+U):"https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(U),"_blank","noopener");o.textContent="";return}
     if(k==="ig"&&mob&&navigator.share){try{await navigator.share({title:T,url:U});o.textContent="";return}catch(err){if(err&&err.name==="AbortError")return}}
     const ok=await copy();
     if(k==="ig"){o.textContent=ok?"網址已複製，到 IG 私訊貼給朋友就好":"網址："+U;if(!mob)window.open("https://www.instagram.com/direct/inbox/","_blank","noopener")}
