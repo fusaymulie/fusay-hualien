@@ -58,12 +58,12 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .mapwait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--acc);font-size:15px;padding:20px}
 </style>
 <section class="w mapsec" id="map" aria-label="Fusay 地圖">
-  <div class="mh"><h2>Fusay 地圖<small>70 個地點，依分區標示</small></h2><a id="mapopen" href="#" target="_blank" rel="noopener" hidden>在 Google 地圖開啟 ↗</a></div>
+  <div class="mh"><h2>Fusay 地圖<small>70 個地點，依分區上色</small></h2><a id="mapopen" href="#" target="_blank" rel="noopener" hidden>在 Google 地圖開啟 ↗</a></div>
   <div class="mapframe" id="mapframe"><div class="mapwait">地圖準備中</div></div>
 </section>
 <script>
 {
-const MAP_ID="";
+const MAP_ID="1INpgEJyRtScU0J1-ZKse6Rs6JO_BvVI";
 if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe title="Fusay 嚴選懶人包地圖" loading="lazy" allowfullscreen src="https://www.google.com/maps/d/embed?mid=${encodeURIComponent(MAP_ID)}"></iframe>`;const a=document.getElementById("mapopen");a.href="https://www.google.com/maps/d/viewer?mid="+encodeURIComponent(MAP_ID);a.hidden=false}
 }
 </script>
