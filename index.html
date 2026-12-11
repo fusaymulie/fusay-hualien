@@ -133,6 +133,7 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 @media(min-width:800px){.t11{margin-inline:-28px;padding-inline:28px;border-radius:20px}}
 .t11 .it{border-bottom-color:#d6e4f5}
 .t11 .lead{margin:16px 0 0;font-size:15px;color:var(--ink)}
+.t11 .grp{margin:34px 0 4px;font-size:22px;font-weight:700;letter-spacing:.06em;line-height:1.3}
 .it.wr{grid-template-columns:3.2em minmax(0,1fr) 180px;gap:0 14px}
 .reel{width:180px;height:320px;overflow:hidden;border-radius:12px;background:#000;position:relative}
 .reel iframe{width:326px;height:560px;border:0;transform:scale(.7895);transform-origin:0 0;position:absolute;top:-43.4px;left:-38.9px}
@@ -328,7 +329,7 @@ function draw(){
   const keep=d=>{const v=!!V[id(d)];return mode==="all"||(mode==="yes"?v:!v)};
   let html="";
   if(tab==="route-11"){
-    let n=0;const parts=T11G.map(([g,list])=>{const it=list.map(d=>[d,++n]).filter(([d])=>keep(d));return it.length?`<p class="sp">${g}</p>`+it.map(([d,k])=>row(d,String(k).padStart(2,"0"))).join(""):""}).join("");
+    let n=0;const parts=T11G.map(([g,list])=>{const it=list.map(d=>[d,++n]).filter(([d])=>keep(d));return it.length?`<p class="sp grp">${g}</p>`+it.map(([d,k])=>row(d,String(k).padStart(2,"0"))).join(""):""}).join("");
     if(parts)html=`<section class="area t11"><div class="ah"><h2>台11線🌊<small>沿海一路往南 ${T11.length} 站</small></h2><span class="rl">${routeLinks(T11,"在 Google 地圖開整條路線 ↗")}</span></div><p class="lead">依序從北到南：壽豐 → 豐濱 → 長濱 → 成功</p>`+parts+`</section>`;
   }else if(tab==="tours"){
     const tr=TOURS.filter(([d])=>keep(d));
