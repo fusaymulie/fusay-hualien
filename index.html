@@ -337,15 +337,15 @@ function draw(){
   for(const el of document.querySelectorAll("#idx a"))el.toggleAttribute("aria-current",el.dataset.tab===tab);
 }
 // 換分頁時，把地圖拉回最上面，清單接在地圖下方
-const toMap=smooth=>{const m=document.getElementById("map");let y;
+const toMap=()=>{const m=document.getElementById("map");let y;
   if(m)y=m.getBoundingClientRect().top+scrollY;
   else{const l=$("#list"),bar=document.querySelector(".bar");y=l.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)-8}
-  window.scrollTo({top:Math.max(0,Math.round(y)),behavior:smooth?"smooth":"auto"})};
+  y=Math.max(0,Math.round(y));window.scrollTo(0,y);return y};
 const showTab=k=>{const x=$("#idx"),el=x.querySelector(`a[data-tab="${k}"]`);if(el)x.scrollLeft=Math.max(0,el.offsetLeft-(x.clientWidth-el.offsetWidth)/2)};
-const setTab=(k,smooth)=>{tab=k;try{history.replaceState(null,"","#"+k)}catch(e){}draw();showTab(k);requestAnimationFrame(()=>toMap(smooth))};
+const setTab=k=>{tab=k;try{history.replaceState(null,"","#"+k)}catch(e){}draw();showTab(k);toMap()};
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));const k=ALIAS[h]||h;return TK.includes(k)?k:null};
 document.addEventListener("click",e=>{
-  const tb=e.target.closest("#idx a[data-tab]");if(tb){e.preventDefault();setTab(tb.dataset.tab,true);return}
+  const tb=e.target.closest("#idx a[data-tab]");if(tb){e.preventDefault();setTab(tb.dataset.tab);return}
   const s=e.target.closest("#seg button");if(s){mode=s.dataset.v;for(const b of document.querySelectorAll("#seg button"))b.setAttribute("aria-pressed",b===s);draw();return}
   const g=e.target.closest("[data-go]");if(g){const k=id(D[+g.dataset.go]);if(V[k])delete V[k];else V[k]=Date.now();save();draw()}
 });
@@ -354,8 +354,8 @@ document.getElementById("share").addEventListener("click",async()=>{const u="htt
 if(EMBED){const box=document.getElementById("igprof");box.innerHTML='<iframe title="Fusay 的 Instagram" loading="lazy" scrolling="no" src="https://www.instagram.com/fusaymulie/embed/"></iframe>';const f=box.firstChild;const fit=()=>{f.style.height=(150+Math.round(box.clientWidth*2/3))+"px"};fit();new ResizeObserver(fit).observe(box)}
 draw();
 {const ms=document.querySelector(".mh small");if(ms)ms.textContent=D.length+" 個地點，顏色對應下方分區"}
-{const k=fromHash();if(k){tab=k;draw();requestAnimationFrame(()=>{showTab(k);toMap(false)})}}
-addEventListener("hashchange",()=>{const k=fromHash();if(k&&k!==tab)setTab(k,true)});
+{const k=fromHash();if(k){tab=k;draw();showTab(k);const y=toMap();addEventListener("load",()=>{if(Math.abs(scrollY-y)<4)toMap()},{once:true})}}
+addEventListener("hashchange",()=>{const k=fromHash();if(k&&k!==tab)setTab(k)});
 }
 </script>
 </body>
