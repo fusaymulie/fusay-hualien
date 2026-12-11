@@ -337,11 +337,12 @@ function draw(){
   for(const el of document.querySelectorAll("#idx a"))el.toggleAttribute("aria-current",el.dataset.tab===tab);
 }
 // 換分頁時，把地圖拉回最上面，清單接在地圖下方
-const toMap=smooth=>{const b=smooth?"smooth":"auto",m=document.getElementById("map");
-  if(m){m.scrollIntoView({behavior:b,block:"start"});return}
-  const l=$("#list"),bar=document.querySelector(".bar");window.scrollTo({top:l.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)-8,behavior:b})};
-const showTab=k=>{const x=$("#idx"),el=x.querySelector(`a[data-tab="${k}"]`);if(el)x.scrollTo({left:el.offsetLeft-(x.clientWidth-el.offsetWidth)/2,behavior:"smooth"})};
-const setTab=(k,smooth)=>{tab=k;try{history.replaceState(null,"","#"+k)}catch(e){}draw();showTab(k);toMap(smooth)};
+const toMap=smooth=>{const m=document.getElementById("map");let y;
+  if(m)y=m.getBoundingClientRect().top+scrollY;
+  else{const l=$("#list"),bar=document.querySelector(".bar");y=l.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)-8}
+  window.scrollTo({top:Math.max(0,Math.round(y)),behavior:smooth?"smooth":"auto"})};
+const showTab=k=>{const x=$("#idx"),el=x.querySelector(`a[data-tab="${k}"]`);if(el)x.scrollLeft=Math.max(0,el.offsetLeft-(x.clientWidth-el.offsetWidth)/2)};
+const setTab=(k,smooth)=>{tab=k;try{history.replaceState(null,"","#"+k)}catch(e){}draw();showTab(k);requestAnimationFrame(()=>toMap(smooth))};
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));const k=ALIAS[h]||h;return TK.includes(k)?k:null};
 document.addEventListener("click",e=>{
   const tb=e.target.closest("#idx a[data-tab]");if(tb){e.preventDefault();setTab(tb.dataset.tab,true);return}
