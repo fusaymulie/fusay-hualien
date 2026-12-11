@@ -9,6 +9,7 @@ https://fusaymulie.github.io/fusay-hualien/
 
 - 網站就是 `index.html`。店家資料在 `const D=[ … ];`，每列：
   `[分區, 集數, 店名, 類型, 推薦, 地址／備註, IG 影片代碼, Google 搜尋字, 營業時間, 店家 IG]`
+- Google 搜尋字要精準：寫「Google 地圖上的店名 + 完整地址（含郵遞區號）」，例如 `迷路咖啡 976花蓮縣光復鄉大進村糖廠街19號`。先在 Google 地圖確認搜得到那家店本身（不是附近地標），`GEO` 座標用那家店在 Google 地圖上的位置。找不到店的，先問 Fusay。
 - 標題在 `const TT`，顯示名稱在 `const SHOW`，座標在 `const GEO`（key 是 Google 搜尋字）。
 - 改完執行：
   - `node tools/validate.js`：檢查資料和程式
