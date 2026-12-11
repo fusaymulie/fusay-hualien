@@ -76,9 +76,12 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .mapframe{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft);height:min(70vh,560px)}
 .mapframe iframe{position:absolute;left:0;right:0;top:-62px;width:100%;height:calc(100% + 62px);border:0}
 .mapwait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--acc);font-size:15px;padding:20px}
+.mapsec .mact{display:flex;gap:16px;align-items:center}
+.mapsec .mh button{border:0;background:none;padding:0;font:inherit;font-size:14px;color:var(--acc);min-height:40px;cursor:pointer}
+@media(max-width:600px){.mapframe{height:52vh}}
 </style>
 <section class="w mapsec" id="map" aria-label="Fusay 地圖">
-  <div class="mh"><h2>Fusay 地圖<small>84 個地點，顏色對應下方分區</small></h2><a id="mapopen" href="#" target="_blank" rel="noopener" hidden>在 Google 地圖開啟 ↗</a></div>
+  <div class="mh"><h2>Fusay 地圖<small>84 個地點，顏色對應下方分區</small></h2><span class="mact"><button id="mapall" type="button" hidden>看全部地點</button><a id="mapopen" href="#" target="_blank" rel="noopener" hidden>在 Google 地圖開啟 ↗</a></span></div>
   <div class="mapframe" id="mapframe"><div class="mapwait">地圖準備中</div></div>
 </section>
 <script>
@@ -97,6 +100,12 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .idx a:hover,.idx a:focus-visible{color:var(--acc);background:var(--soft)}
 .idx a[aria-current],.idx a[aria-current]:hover,.idx a[aria-current]:focus-visible{color:#fff;background:var(--acc);font-weight:500}
 .idx a[aria-current] .dot{box-shadow:0 0 0 2px #fff}
+.idxw{position:relative}
+.idxw::before,.idxw::after{content:"";position:absolute;top:0;bottom:0;width:44px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
+.idxw::before{left:0;background:linear-gradient(to right,#fff 20%,#fff0)}
+.idxw::after{right:0;background:linear-gradient(to left,#fff 20%,#fff0)}
+.idxw.l::before,.idxw.r::after{opacity:1}
+@media(min-width:760px){.idx{flex-wrap:wrap;overflow:visible}.idxw::before,.idxw::after{display:none}}
 .sub{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--ink)}
 .seg{display:flex;gap:2px}
 .seg button{border:0;background:none;padding:6px 12px;border-radius:99px;color:var(--ink);min-height:36px}
@@ -105,7 +114,7 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 </style>
 <nav class="bar" aria-label="分區">
   <div class="w">
-    <div class="idx" id="idx"></div>
+    <div class="idxw" id="idxw"><div class="idx" id="idx"></div></div>
     <div class="sub">
       <div class="seg" id="seg"><button data-v="all" aria-pressed="true">全部</button><button data-v="no" aria-pressed="false">還沒去</button><button data-v="yes" aria-pressed="false">去過了</button></div>
       <span class="cnt">已去過 <b id="pc">0</b> / <span id="pt">0</span></span>
@@ -152,7 +161,7 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .acts{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px}
 .acts a,.acts button{background:none;border:0;padding:0;min-height:36px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--acc);font-weight:500}
 .acts a:hover{text-decoration:underline}
-.acts button{color:var(--ink);font-weight:400}
+.acts button{color:var(--sub);font-weight:400;cursor:pointer}
 .acts button::before{content:"";width:14px;height:14px;border:1.5px solid currentColor;border-radius:50%}
 .acts button[aria-pressed=true]{color:var(--acc);font-weight:500}
 .acts button[aria-pressed=true]::before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 2.5px var(--bg)}
@@ -270,7 +279,9 @@ const D=[
 ["遊程","+","台東長濱三天兩夜","遊程","二訪長濱：兩間無菜單、高空滑索、山海與星空","台東縣長濱鄉","DMKixbxPFyf","台東縣長濱鄉","","changbin_lifestyle"],
 ["遊程","+","蓋亞那工作坊 Kaiana","部落遊程","布農族部落月光餐桌：花環、月桃餐墊編織、小米鞦韆餐桌、月桃烤全豬、八部合音｜約 6 小時，可從關山火車站接駁","海端鄉崁頂村39號","DD_8-nmPAic","蓋亞那工作坊kaiana 海端鄉崁頂村","預約制",""],
 ["遊程","+","重安部落","部落遊程","跟著獵人 mama 走野溪、認識野菜，到大石壁吃部落下午茶｜約 4.5 小時，不太需要體力","成功鎮重安活動中心","C4P_1tEP8MP","重安活動中心 台東成功鎮","預約制","travel_in_sea_style"],
-];// 與 Google 我的地圖圖釘相同的分區顏色
+];// 每個地點在 Google 我的地圖上的座標（地圖跟著分頁放大用），key 是 Google 搜尋字
+const GEO={"蓮香苡麵店 花蓮市南京街270號":[23.97476,121.6068],"小小兔子廚房 花蓮市明義街51號":[23.97403,121.60751],"車頭虱目魚 花蓮市國聯三路6號":[23.9913,121.60299],"阿邱食堂 花蓮市林森路315巷49號":[23.9813,121.60157],"吉煲 花蓮市博愛街293號":[23.98129,121.60269],"宅度假 花蓮市長安街46巷3弄7-2號":[23.96739,121.59794],"浮室咖啡 soave plan 花蓮市成功街280號":[23.97425,121.60734],"Gaston & Gaby 家家法式烘培坊 花蓮":[23.99111,121.62646],"settle down 花蓮市中華路178之1號":[23.97566,121.60329],"新港街台南虱目魚 花蓮":[23.97793,121.60771],"花蓮縣原住民族野菜學校":[23.99212,121.61118],"花蓮美術館 花蓮市文復路4號":[23.98954,121.62943],"Radiocar 花蓮市明義街67號":[23.97468,121.60699],"梅蘢鎮 花蓮市民德二街26-1號":[23.98299,121.62015],"鮨璟 花蓮市民權四街11號":[23.98316,121.62104],"豆茶寮 花蓮市北濱街27-1號":[23.97434,121.61431],"時光1939 花蓮市民國路80巷16號":[23.98045,121.60946],"主優日式料理 花蓮市德安二街112號":[23.9726,121.59148],"黎明紅茶 花蓮市南京街185號":[23.97455,121.60617],"大竹子走部落 秀林鄉景美村":[24.07133,121.60815],"食山海 CMO 花蓮市德安一街108巷15號":[23.97288,121.59388],"一品醇醬油 吉安鄉明義七街99巷48號":[23.99004,121.55726],"圓滿冰店 吉安鄉中正路一段95號":[23.96663,121.59248],"玩藝樹 吉安鄉明仁一街175號":[23.99198,121.57502],"花蓮阿美煮 吉安鄉東海十街156巷27號":[23.95993,121.59582],"一品醇醬油 吉安":[23.99004,121.55726],"穎！咖啡 In cafe 壽豐鄉鹽寮村大橋38-1號":[23.93586,121.60901],"小和山谷 壽豐鄉壽文路43號":[23.87559,121.51322],"小和好點 壽豐鄉平和一街119號":[23.88824,121.52187],"屋銤海鮮 壽豐鄉大橋28-1號":[23.92054,121.60684],"原來有點甜 壽豐鄉鹽寮村大坑39號":[23.90984,121.60342],"一枝春燒鳥 壽豐鄉榮光街22號":[23.90687,121.53446],"野猴子探索森林 壽豐":[23.85812,121.54954],"鳳義161異國料理 鳳林鎮平信路93號":[23.74068,121.43214],"松蘿野店 鳳林鎮平漢路30號":[23.77252,121.46123],"老樹舍咖啡 鳳林鎮中和路71號":[23.74638,121.45387],"貿易風書旅 鳳林鎮光復路22號":[23.74788,121.45034],"萍泊咖啡 光復鄉大全街":[23.65817,121.40963],"大陸餃子館 光復鄉中正路一段45號":[23.66608,121.42261],"啄木鳥森林 光復鄉農場路32號":[23.61477,121.41577],"馬太鞍濕地":[23.65775,121.40967],"我的咖啡館 光復鄉中華路226號":[23.66758,121.42324],"阿樂樂代 光復鄉富田一街56號":[23.66158,121.45094],"山角工作室 Kasa'sa'an 光復":[23.67268,121.42426],"縱谷線工作室 光復鄉中正路二段22巷8號":[23.65941,121.44755],"光復國中 花蓮縣光復鄉":[23.67063,121.42466],"光復糖廠":[23.65869,121.42061],"FAKONG 貓公部落聚會所":[23.59574,121.52008],"全家 豐濱店":[23.59818,121.52298],"原菓子 豐濱鄉民權街20號":[23.59767,121.52138],"dipit 復興無菸部落 豐濱":[23.66136,121.53394],"LIAY Kitchen 豐濱鄉靜浦村338-1號":[23.45018,121.49659],"歐郎文化工作室 磯崎":[23.70479,121.54644],"開心火鍋 瑞穗鄉中山路一段1號":[23.49726,121.37698],"馬立雲聚會所 瑞穗":[23.47405,121.35008],"春日社區織羅部落 玉里":[23.45503,121.39479],"耕香園xSERA咖啡 玉里":[23.41548,121.36932],"部落皇后藝術咖啡 玉里":[23.44589,121.38738],"竹湖山居民宿 長濱":[23.30272,121.41964],"海鹽爺爺 長濱鄉竹湖村永福5號":[23.29523,121.43126],"彎進來 長濱鄉樟原村118之10號":[23.42119,121.48595],"星龍花園 長濱鄉樟原村":[23.42718,121.48313],"吳若石神父足部健康驛站 長濱":[23.31714,121.45657],"烤茶地 mi epah 長濱":[23.31898,121.45345],"混水摸魚客棧 長濱":[23.22382,121.41496],"mini Gelato 長濱":[23.27348,121.42582],"A-WOS農場 長濱":[23.25599,121.41831],"書粥 長濱":[23.31605,121.45367],"小藍點香草麵包 Tiny Blue Bakery 長濱":[23.28317,121.42807],"懶人院咖啡 Lazy Please 長濱":[23.245,121.41637],"花樣冰城 花蓮市國聯五路15號":[23.98939,121.60574],"宵夜人家 花蓮市建國路83號":[23.98329,121.60324],"六六菇菇麵 吉安鄉中華路二段175號":[23.97336,121.58164],"樹湖豐慶果園 壽豐":[23.84108,121.48851],"花蓮縣考古博物館 壽豐鄉豐山村市場1號":[23.84848,121.49364],"漫慢享 鳳林鎮中正路二段323巷8號":[23.75321,121.45106],"豐濱鄉 花蓮":[23.58519,121.50274],"海邊小巫 長濱鄉長濱村142-10號":[23.32351,121.46211],"好運牛湯麵 羅東鎮和平路152號":[24.67718,121.77259],"心地日常 羅東鎮林森路117-1號":[24.67978,121.76814],"台東縣長濱鄉":[23.34518,121.43419],"蓋亞那工作坊kaiana 海端鄉崁頂村":[23.0459,121.1454],"重安活動中心 台東成功鎮":[23.19187,121.39626]};
+// 與 Google 我的地圖圖釘相同的分區顏色
 const COL={"光復":"#097138","花蓮市":"#880E4F","新城":"#A52714","吉安":"#E65100","壽豐":"#673AB7","鳳林":"#7CB342","豐濱":"#FFD600","瑞穗":"#0288D1","玉里":"#3949AB","台東海線":"#01579B","宜蘭":"#0097A7"};
 const EMBED=true; // 網站版會改成 true，內嵌 Reels 封面
 const NOEMBED=new Set(["DMFbq4jvHgc","DFNIcZZPYJn","DFr_C7YvzTk"]);
@@ -309,7 +320,7 @@ const row=(d,lab,over)=>{const v=!!V[id(d)];const t=over?"":(TT[d[2]]||""),nm=ov
   <p class="h"><span>推薦</span>${esc(d[4])}</p>
   ${NOTE[d[2]]?`<p class="mv">${esc(NOTE[d[2]])}</p>`:""}
   ${d[9]?`<p class="h"><span>IG</span><a href="https://www.instagram.com/${encodeURIComponent(d[9])}/" target="_blank" rel="noopener">@${esc(d[9])}</a></p>`:""}
-  <div class="acts"><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖</a><button data-go="${D.indexOf(d)}" aria-pressed="${v}">${v?"去過了":"還沒去"}</button></div>
+  <div class="acts"><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖</a><button data-go="${D.indexOf(d)}" aria-pressed="${v}">去過了</button></div>
   </div>${reel}</article>`};
 function draw(){
   const keep=d=>{const v=!!V[id(d)];return mode==="all"||(mode==="yes"?v:!v)};
@@ -342,19 +353,38 @@ const toMap=()=>{const m=document.getElementById("map");let y;
   else{const l=$("#list"),bar=document.querySelector(".bar");y=l.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)-8}
   y=Math.max(0,Math.round(y));window.scrollTo(0,y);return y};
 const showTab=k=>{const x=$("#idx"),el=x.querySelector(`a[data-tab="${k}"]`);if(el)x.scrollLeft=Math.max(0,el.offsetLeft-(x.clientWidth-el.offsetWidth)/2)};
-const setTab=k=>{tab=k;try{history.replaceState(null,"","#"+k)}catch(e){}draw();showTab(k);toMap()};
+// 地圖跟著分頁：放大到那一區（網站版才有地圖）
+const MAPF=document.getElementById("mapframe"),MAPID="1INpgEJyRtScU0J1-ZKse6Rs6JO_BvVI";
+const tabRows=k=>k==="route-11"?T11:k==="tours"?TOURS.map(x=>x[0]):D.filter(d=>slug[d[0]]===k);
+const tabName=k=>k==="route-11"?"台11線":k==="tours"?"遊程推薦":dn((AREAS.find(([x])=>slug[x]===k)||[""])[0]);
+const fitView=rows=>{const p=rows.map(d=>GEO[d[7]]).filter(Boolean);if(!p.length)return null;
+  const la=p.map(x=>x[0]),ln=p.map(x=>x[1]),s=Math.min(...la),n=Math.max(...la),w=Math.min(...ln),e=Math.max(...ln);
+  const W=MAPF.clientWidth||360,H=MAPF.clientHeight||420,my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360));
+  const zx=Math.log2(W*.8*360/(256*Math.max(e-w,1e-4))),zy=Math.log2(H*.68*2*Math.PI/(256*Math.max(my(n)-my(s),1e-6)));
+  return [((s+n)/2).toFixed(5),((w+e)/2).toFixed(5),Math.max(7,Math.min(14,Math.floor(Math.min(zx,zy))))]};
+const setMap=k=>{if(!MAPF)return;const old=MAPF.querySelector("iframe");if(!old)return;
+  const v=k?fitView(tabRows(k)):null,q=v?`&ll=${v[0]},${v[1]}&z=${v[2]}`:"";
+  const f=old.cloneNode();f.src="https://www.google.com/maps/d/embed?mid="+MAPID+q;old.replaceWith(f);
+  const o=document.getElementById("mapopen");if(o)o.href="https://www.google.com/maps/d/viewer?mid="+MAPID+q;
+  const ms=document.querySelector(".mh small");if(ms)ms.textContent=v?`${tabName(k)}・${tabRows(k).length} 個地點`:`全部 ${D.length} 個地點，顏色對應下方分區`;
+  const all=document.getElementById("mapall");if(all)all.hidden=!v};
+{const all=document.getElementById("mapall");if(all)all.addEventListener("click",()=>setMap(null))}
+// 分頁列左右還有分頁時，邊緣淡出提示可以滑
+const IW=document.getElementById("idxw");const edge=()=>{const x=$("#idx");if(!IW||!x)return;IW.classList.toggle("l",x.scrollLeft>4);IW.classList.toggle("r",x.scrollLeft+x.clientWidth<x.scrollWidth-4)};
+$("#idx").addEventListener("scroll",edge,{passive:true});addEventListener("resize",edge);
+const setTab=k=>{tab=k;try{history.replaceState(null,"","#"+k)}catch(e){}draw();showTab(k);edge();setMap(k);toMap()};
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));const k=ALIAS[h]||h;return TK.includes(k)?k:null};
 document.addEventListener("click",e=>{
   const tb=e.target.closest("#idx a[data-tab]");if(tb){e.preventDefault();setTab(tb.dataset.tab);return}
   const s=e.target.closest("#seg button");if(s){mode=s.dataset.v;for(const b of document.querySelectorAll("#seg button"))b.setAttribute("aria-pressed",b===s);draw();return}
-  const g=e.target.closest("[data-go]");if(g){const k=id(D[+g.dataset.go]);if(V[k])delete V[k];else V[k]=Date.now();save();draw()}
+  const g=e.target.closest("[data-go]");if(g){const k=id(D[+g.dataset.go]);if(V[k])delete V[k];else V[k]=Date.now();save();
+    if(mode==="all"){const on=!!V[k];for(const b of document.querySelectorAll(`[data-go="${g.dataset.go}"]`)){b.setAttribute("aria-pressed",on);const a=b.closest("article");if(a)a.classList.toggle("done",on)}$("#pc").textContent=D.filter(d=>V[id(d)]).length}else draw()}
 });
 document.getElementById("share").addEventListener("click",async()=>{const u="https://fusaymulie.github.io/fusay-hualien/",t="Fusay 嚴選花東好吃好玩懶人包",o=document.getElementById("shared");
   try{if(navigator.share){await navigator.share({title:t,url:u});return}await navigator.clipboard.writeText(u);o.textContent="網址已複製，貼給朋友吧"}catch(e){o.textContent="網址："+u}});
 if(EMBED){const box=document.getElementById("igprof");box.innerHTML='<iframe title="Fusay 的 Instagram" loading="lazy" scrolling="no" src="https://www.instagram.com/fusaymulie/embed/"></iframe>';const f=box.firstChild;const fit=()=>{f.style.height=(150+Math.round(box.clientWidth*2/3))+"px"};fit();new ResizeObserver(fit).observe(box)}
 draw();
-{const ms=document.querySelector(".mh small");if(ms)ms.textContent=D.length+" 個地點，顏色對應下方分區"}
-{const k=fromHash();if(k){tab=k;draw();showTab(k);const y=toMap();addEventListener("load",()=>{if(Math.abs(scrollY-y)<4)toMap()},{once:true})}}
+{const k=fromHash();if(k){tab=k;draw();showTab(k);const y=toMap();addEventListener("load",()=>{if(Math.abs(scrollY-y)<4)toMap()},{once:true})}setMap(tab);edge()}
 addEventListener("hashchange",()=>{const k=fromHash();if(k&&k!==tab)setTab(k)});
 }
 </script>
