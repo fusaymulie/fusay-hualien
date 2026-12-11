@@ -107,10 +107,12 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .sp{margin:24px 0 0;font-size:14px;color:var(--acc);font-weight:700;letter-spacing:.08em}
 .rl{display:flex;gap:14px;flex-wrap:wrap}
 .it h3{margin:0;font-size:18px;font-weight:500;line-height:1.45}
+.it h3 .tl{color:var(--acc);font-weight:500}
+.it .h a{color:var(--acc);text-decoration:none}
 .it h3 .k{font-size:13px;color:var(--acc);font-weight:400;margin-left:8px}
 .it .d{margin:6px 0 0;font-size:15px;font-weight:400;color:var(--ink)}
 .it .h{margin:6px 0 0;font-size:14px;color:var(--ink);display:flex;gap:8px}
-.it .h span{flex:none;color:var(--acc);font-weight:500}
+.it .h span{flex:none;width:2.4em;color:var(--acc);font-weight:500}
 .it .i{margin:4px 0 0;font-size:14px;color:var(--sub);font-weight:300}
 .acts{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px}
 .acts a,.acts button{background:none;border:0;padding:0;min-height:36px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--acc);font-weight:500}
@@ -215,17 +217,26 @@ let mode="all";const $=s=>document.querySelector(s);
 // 台11線：由北往南
 const T11=["穎！咖啡 In cafe","屋銤海鮮","原來有點甜","磯崎慢旅","貓公部落釀酒體驗","酒釀地瓜球","原菓子","里艾廚房 LIAY Kitchen"].map(n=>D.find(d=>d[2]===n));
 $("#idx").innerHTML=`<a href="#map">地圖</a><a href="#route-11">台11線</a>`+AREAS.map(([a])=>`<a href="#${slug[a]}">${a}</a>`).join("");
-const row=(d,lab,tag)=>{const v=!!V[id(d)];
+// Fusay 給的特輯標題（店名前）
+const TT={"蓮香苡麵店":"麻醬麵超推","小小兔子廚房":"森林系火鍋超多在地野菜","車頭虱目魚":"花蓮站前虱目魚","阿邱食堂":"花蓮巷弄內隱藏版私宅料理","吉煲":"隱藏版港式火鍋","宅度假":"花蓮露營系餐酒館","Gaston & Gaby":"魯邦酸種麵包","settle down":"花蓮質感精釀啤酒吧","台南虱目魚":"花蓮市區宵夜","原住民族野菜學校":"美崙山原住民下午茶","花蓮美術館":"海邊的美術館","Radio Car":"隱藏版爵士咖啡廳","梅蘢鎮":"無菜單海陸燒烤","鮨璟":"無菜單板前","豆茶寮":"花蓮日式老宅甜點店","時光1939":"花蓮日式老宅蔬食早午餐","主優日式料理":"花蓮巷弄家庭日料","黎明紅茶":"小時候的回憶",
+"食山海":"花蓮老宅在地食材山海碗","一品醇醬油":"吉安出品職人醬油體驗","玩藝樹 Bark Art":"手敲樹皮","阿美煮":"隱藏版烤魚桶仔雞",
+"穎！咖啡 In cafe":"花蓮秘境咖啡山海全包","小和山谷":"百年老宅早午餐","小和好點":"壽豐隱藏版麵包店 鹽可頌","屋銤海鮮":"台11線上隱藏版無敵海景熱炒","原來有點甜":"台11線上的隱藏版法式甜點 全素","一枝春燒鳥":"壽豐職人燒鳥",
+"萍泊咖啡":"隱藏在馬太鞍濕地裡的咖啡","大陸餃子館":"光復必吃餃子、蔥油餅","啄木鳥森林":"隱藏在大農大富裡的早午餐","螢饗・螢火蟲婚禮":"季節限定螢火蟲婚禮","我的咖啡館":"隱藏在咖啡館裡的阿美族創意料理","阿樂樂代":"太巴塱隱藏版煙燻火烤餐桌（需提前一個月預約）","山角工作室":"Fata’an 藤編體驗","河上餐桌・部落流水席":"夏日限定部落流水席",
+"貓公部落釀酒體驗":"","酒釀地瓜球":"酒釀地瓜球、炸鬼頭刀","原菓子":"貓公隱藏版咖啡、酒釀巴斯克"};
+const SHOW={"螢饗・螢火蟲婚禮":"螢饗","河上餐桌・部落流水席":"河上餐桌","酒釀地瓜球":"台11線地瓜球攤"};
+const row=(d,lab)=>{const v=!!V[id(d)];const t=TT[d[2]]||"",nm=SHOW[d[2]]||d[2];
   return `<article class="it${v?" done":""}"><span class="n">${lab!=null?lab:(d[1]?esc(d[1]):"・")}</span><div>
-  <h3>${esc(d[2])}<span class="k">${esc(tag||d[3])}</span></h3>
-  <p class="d">${esc(d[4])}</p>${d[8]?`<p class="h"><span>營業</span>${esc(d[8])}</p>`:""}${d[5]?`<p class="i">${esc(d[5])}</p>`:""}
-  <div class="acts"><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖</a><a href="https://www.instagram.com/reel/${d[6]}/" target="_blank" rel="noopener">看 Reels</a>${d[9]?`<a href="https://www.instagram.com/${encodeURIComponent(d[9])}/" target="_blank" rel="noopener">@${esc(d[9])}</a>`:""}<button data-go="${D.indexOf(d)}" aria-pressed="${v}">${v?"去過了":"還沒去"}</button></div>
+  <h3>${t?`<span class="tl">${esc(t)}</span> `:""}${esc(nm)}</h3>
+  ${d[8]?`<p class="h"><span>營業</span>${esc(d[8])}</p>`:""}
+  <p class="h"><span>推薦</span>${esc(d[4])}</p>
+  ${d[9]?`<p class="h"><span>IG</span><a href="https://www.instagram.com/${encodeURIComponent(d[9])}/" target="_blank" rel="noopener">@${esc(d[9])}</a></p>`:""}
+  <div class="acts"><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖</a><a href="https://www.instagram.com/reel/${d[6]}/" target="_blank" rel="noopener">看 Reels</a><button data-go="${D.indexOf(d)}" aria-pressed="${v}">${v?"去過了":"還沒去"}</button></div>
   </div></article>`};
 function draw(){
   let html="",any=false;
   const keep0=d=>{const v=!!V[id(d)];return mode==="all"||(mode==="yes"?v:!v)};
   const t=T11.filter(keep0);
-  if(t.length){any=true;html+=`<section class="area t11" id="route-11"><div class="ah"><h2>台11線<small>沿海一路往南 ${T11.length} 站</small></h2><span class="rl"><a href="${route(T11)}" target="_blank" rel="noopener">在 Google 地圖開整條路線 ↗</a></span></div><p class="sp">壽豐海岸 → 豐濱特輯 → 靜浦，開車順路就能吃</p>`+t.map(d=>row(d,String(T11.indexOf(d)+1).padStart(2,"0"),d[0]+"・"+d[3])).join("")+`</section>`}
+  if(t.length){any=true;html+=`<section class="area t11" id="route-11"><div class="ah"><h2>台11線<small>沿海一路往南 ${T11.length} 站</small></h2><span class="rl"><a href="${route(T11)}" target="_blank" rel="noopener">在 Google 地圖開整條路線 ↗</a></span></div><p class="sp">壽豐海岸 → 豐濱特輯 → 靜浦，開車順路就能吃</p>`+t.map(d=>row(d,String(T11.indexOf(d)+1).padStart(2,"0"))).join("")+`</section>`}
   for(const [a,sp] of AREAS){
     const all=D.filter(d=>d[0]===a);
     const keep=d=>{const v=!!V[id(d)];return mode==="all"||(mode==="yes"?v:!v)};
