@@ -6,6 +6,8 @@
 <meta name="color-scheme" content="light">
 <title>Fusay 嚴選花東好吃好玩懶人包</title>
 <meta name="description" content="在地花蓮人 Fusay 親自吃過、玩過的花蓮・台東・宜蘭 85 個私房店家與部落遊程，附 Google 地圖與影片介紹。">
+<meta name="author" content="Fusay Mulie（@fusaymulie）">
+<meta name="copyright" content="© 2026 Fusay Mulie（@fusaymulie）版權所有">
 <meta property="og:title" content="Fusay 嚴選花東好吃好玩懶人包">
 <meta property="og:description" content="在地花蓮人 Fusay 親自吃過、玩過的花蓮・台東・宜蘭 85 個私房店家與部落遊程，附 Google 地圖與影片介紹。來花蓮玩吧！">
 <meta property="og:url" content="https://fusaymulie.github.io/fusay-hualien/">
@@ -174,6 +176,8 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .cta h2{margin:0;font-size:22px;font-weight:500;line-height:1.5}
 .cta p{margin:10px 0 0;font-size:15px;color:var(--sub)}
 .cta .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.cta .shl{margin:30px 0 0;font-size:16px;font-weight:500;color:var(--ink)}
+.cta .shr{margin-top:12px}
 .cta .btn2{min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-weight:500;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
 .cta .follow{margin-top:0}
 </style>
@@ -182,11 +186,16 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
   <p>每一間都是我自己吃過、玩過、會再回去的。每一支影片都在 IG。</p>
   <div class="row">
     <a class="follow" href="https://www.instagram.com/fusaymulie/" target="_blank" rel="noopener">追蹤 @fusaymulie</a>
-    <button class="btn2" id="share" type="button">分享給要來花蓮的朋友</button>
+  </div>
+  <p class="shl">分享給要來花東玩的朋友</p>
+  <div class="row shr">
+    <button class="btn2" type="button" data-share="copy">複製網址</button>
+    <button class="btn2" type="button" data-share="line">傳給 LINE 好友</button>
+    <button class="btn2" type="button" data-share="ig">傳給 IG 好友</button>
   </div>
   <p id="shared" role="status" style="min-height:1.5em"></p>
 </section>
-<footer class="w foot">資料整理自 @fusaymulie 的 Reels（2024–2026）。營業時間依 Google 地圖（2026 年 12 月 11 日查詢），店家可能臨時調整，出發前請再確認。「去過了」只記在你自己的瀏覽器裡。</footer>
+<footer class="w foot">資料整理自 @fusaymulie 的 Reels（2024–2026）。營業時間依 Google 地圖（2026 年 12 月 11 日查詢），店家可能臨時調整，出發前請再確認。「去過了」只記在你自己的瀏覽器裡。<br>© 2026 Fusay Mulie（@fusaymulie）版權所有。標題、文字介紹、店家選擇與編排、影片皆為原創內容，未經同意請勿轉載、重製或商業使用；歡迎直接分享網址。</footer>
 
 <script>
 {
@@ -386,8 +395,15 @@ document.addEventListener("click",e=>{
   const g=e.target.closest("[data-go]");if(g){const k=id(D[+g.dataset.go]);if(V[k])delete V[k];else V[k]=Date.now();save();
     if(mode==="all"){const on=!!V[k];for(const b of document.querySelectorAll(`[data-go="${g.dataset.go}"]`)){b.setAttribute("aria-pressed",on);const a=b.closest("article");if(a)a.classList.toggle("done",on)}$("#pc").textContent=D.filter(d=>V[id(d)]).length}else draw()}
 });
-document.getElementById("share").addEventListener("click",async()=>{const u="https://fusaymulie.github.io/fusay-hualien/",t="Fusay 嚴選花東好吃好玩懶人包",o=document.getElementById("shared");
-  try{if(navigator.share){await navigator.share({title:t,url:u});return}await navigator.clipboard.writeText(u);o.textContent="網址已複製，貼給朋友吧"}catch(e){o.textContent="網址："+u}});
+// 分享：複製網址、傳給 LINE 好友、傳給 IG 好友
+{const U="https://fusaymulie.github.io/fusay-hualien/",T="Fusay 嚴選花東好吃好玩懶人包",o=document.getElementById("shared"),mob=matchMedia("(pointer:coarse)").matches;
+  const copy=async()=>{try{await navigator.clipboard.writeText(U);return true}catch(e){const t=document.createElement("textarea");t.value=U;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();return ok}};
+  document.addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;const k=b.dataset.share;
+    if(k==="line"){window.open(mob?"https://line.me/R/share?text="+encodeURIComponent(T+" "+U):"https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(U),"_blank","noopener");o.textContent="";return}
+    if(k==="ig"&&mob&&navigator.share){try{await navigator.share({title:T,url:U});o.textContent="";return}catch(err){if(err&&err.name==="AbortError")return}}
+    const ok=await copy();
+    if(k==="ig"){o.textContent=ok?"網址已複製，到 IG 私訊貼給朋友就好":"網址："+U;if(!mob)window.open("https://www.instagram.com/direct/inbox/","_blank","noopener")}
+    else o.textContent=ok?"網址已複製，貼給朋友吧":"網址："+U;});}
 if(EMBED){const box=document.getElementById("igprof");box.innerHTML='<iframe title="Fusay 的 Instagram" scrolling="no" src="https://www.instagram.com/fusaymulie/embed/"></iframe>';const fit=()=>{box.style.height=(box.clientWidth<500?136:146)+"px"};fit();new ResizeObserver(fit).observe(box)}
 draw();
 {const k=fromHash();if(k){tab=k;draw();showTab(k);const y=toMap();addEventListener("load",()=>{if(Math.abs(scrollY-y)<4)toMap()},{once:true})}setMap(tab);edge()}
