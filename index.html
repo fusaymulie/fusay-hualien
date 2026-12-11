@@ -359,9 +359,12 @@ const tabRows=k=>k==="route-11"?T11:k==="tours"?TOURS.map(x=>x[0]):D.filter(d=>s
 const tabName=k=>k==="route-11"?"台11線":k==="tours"?"遊程推薦":dn((AREAS.find(([x])=>slug[x]===k)||[""])[0]);
 const fitView=rows=>{const p=rows.map(d=>GEO[d[7]]).filter(Boolean);if(!p.length)return null;
   const la=p.map(x=>x[0]),ln=p.map(x=>x[1]),s=Math.min(...la),n=Math.max(...la),w=Math.min(...ln),e=Math.max(...ln);
-  const W=MAPF.clientWidth||360,H=MAPF.clientHeight||420,my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360));
-  const zx=Math.log2(W*.8*360/(256*Math.max(e-w,1e-4))),zy=Math.log2(H*.68*2*Math.PI/(256*Math.max(my(n)-my(s),1e-6)));
-  return [((s+n)/2).toFixed(5),((w+e)/2).toFixed(5),Math.max(7,Math.min(14,Math.floor(Math.min(zx,zy))))]};
+  const W=MAPF.clientWidth||360,H=MAPF.clientHeight||420,my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360)),P=2*Math.PI;
+  const zx=Math.log2(W*.8*360/(256*Math.max(e-w,1e-4))),zy=Math.log2(H*.8*P/(256*Math.max(my(n)-my(s),1e-6)));
+  const z=Math.max(7,Math.min(14,Math.floor(Math.min(zx,zy))));
+  // 圖釘往上長，中心往北挪一點，最上面的圖釘才不會被切到
+  const cy=(my(s)+my(n))/2+16*P/(256*2**z),lat=(2*Math.atan(Math.exp(cy))-Math.PI/2)*180/Math.PI;
+  return [lat.toFixed(5),((w+e)/2).toFixed(5),z]};
 const setMap=k=>{if(!MAPF)return;const old=MAPF.querySelector("iframe");if(!old)return;
   const v=k?fitView(tabRows(k)):null,q=v?`&ll=${v[0]},${v[1]}&z=${v[2]}`:"";
   const f=old.cloneNode();f.src="https://www.google.com/maps/d/embed?mid="+MAPID+q;old.replaceWith(f);
