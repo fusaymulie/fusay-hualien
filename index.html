@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Fusay 嚴選花東好吃好玩懶人包</title>
+<meta name="description" content="在地花蓮人 Fusay 親自吃過、玩過的花蓮・台東長濱 70 個私房店家與部落遊程，附 Google 地圖與影片介紹。">
+<meta property="og:title" content="Fusay 嚴選花東好吃好玩懶人包">
+<meta property="og:description" content="在地花蓮人 Fusay 親自吃過、玩過的花蓮・台東長濱 70 個私房店家與部落遊程，附 Google 地圖與影片介紹。來花蓮玩吧！">
+<meta property="og:url" content="https://fusaymulie.github.io/fusay-hualien/">
+<meta property="og:type" content="website">
 <meta name="claude:search" content="花蓮與台東長濱的餐廳、景點懶人包，依鄉鎮分區列出推薦餐點與營業資訊。每一間都能直接在 Google 地圖開啟或導航，也能打開對應的 Instagram Reels，並標記去過了或還沒去。白底黑字、藍色點綴的極簡清單式旅遊指南。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -40,7 +45,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .sig a{color:var(--acc);text-decoration:none}
 </style>
 <header class="w hero">
-  <p class="tag">花蓮・台東長濱</p>
+  <p class="tag">在地花蓮人・光復 Fata’an 部落阿美族</p>
   <h1><b>Fusay</b> 嚴選<br>花東好吃好玩懶人包</h1>
   <a class="follow" href="https://www.instagram.com/fusaymulie/" target="_blank" rel="noopener">追蹤 @fusaymulie</a>
   <p class="more">更多花東好吃好玩持續更新，追蹤我不錯過</p>
@@ -141,6 +146,23 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .foot{padding:30px 0 70px;font-size:13px;color:var(--sub);border-top:1px solid var(--line);line-height:1.9}
 </style>
 <main class="w list" id="list" aria-live="polite"></main>
+<style>
+.cta{margin:20px auto 0;padding:clamp(28px,5vw,44px) max(5vw,20px);max-width:760px;background:var(--soft);border-radius:20px;text-align:center}
+.cta h2{margin:0;font-size:22px;font-weight:500;line-height:1.5}
+.cta p{margin:10px 0 0;font-size:15px;color:var(--sub)}
+.cta .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.cta .btn2{min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-weight:500;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
+.cta .follow{margin-top:0}
+</style>
+<section class="cta" aria-label="追蹤與分享">
+  <h2>來花蓮玩，用新台幣支持在地店家</h2>
+  <p>每一間都是我自己吃過、玩過、會再回去的。更多花東隱藏版持續更新，影片都在 IG。</p>
+  <div class="row">
+    <a class="follow" href="https://www.instagram.com/fusaymulie/" target="_blank" rel="noopener">追蹤 @fusaymulie</a>
+    <button class="btn2" id="share" type="button">分享給要來花蓮的朋友</button>
+  </div>
+  <p id="shared" role="status" style="min-height:1.5em"></p>
+</section>
 <footer class="w foot">資料整理自 @fusaymulie 的 Reels（2024–2026）。營業時間依 Google 地圖（2026 年 12 月 11 日查詢），店家可能臨時調整，出發前請再確認。「去過了」只記在你自己的瀏覽器裡。</footer>
 
 <script>
@@ -278,6 +300,8 @@ document.addEventListener("click",e=>{
   const s=e.target.closest("#seg button");if(s){mode=s.dataset.v;for(const b of document.querySelectorAll("#seg button"))b.setAttribute("aria-pressed",b===s);draw();return}
   const g=e.target.closest("[data-go]");if(g){const k=id(D[+g.dataset.go]);if(V[k])delete V[k];else V[k]=Date.now();save();draw()}
 });
+document.getElementById("share").addEventListener("click",async()=>{const u="https://fusaymulie.github.io/fusay-hualien/",t="Fusay 嚴選花東好吃好玩懶人包",o=document.getElementById("shared");
+  try{if(navigator.share){await navigator.share({title:t,url:u});return}await navigator.clipboard.writeText(u);o.textContent="網址已複製，貼給朋友吧"}catch(e){o.textContent="網址："+u}});
 draw();
 if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
 }
