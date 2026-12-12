@@ -80,6 +80,15 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .tst .tln a{color:var(--acc);text-decoration:none;min-height:30px;display:inline-flex;align-items:center;white-space:nowrap}
 .tst .tno .tt,.tst .tno .tr{color:#8b95a5;font-weight:400}
 .tst .tno .tr{margin:0;padding-top:2px}
+.opts{margin:0 0 6px}
+.opts .ol{margin:0 0 4px;font-size:12px;color:var(--sub)}
+.og{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 6px}
+.oa{font-size:12px;color:var(--acc);font-weight:500;margin-right:2px}
+.opt{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:34px;padding:0 12px;border:1.5px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font-size:14px}
+.opt[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:500}
+.tc+.tc{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.tarea{display:inline-block;margin-left:8px;padding:0 7px;border-radius:6px;border:1px solid var(--line);color:var(--acc);font-size:12px;font-weight:500;line-height:1.6;vertical-align:2px}
+.tst .tnone{margin:0;color:#8b95a5}
 .tpet{display:inline-block;margin-left:8px;padding:0 7px;border-radius:6px;background:var(--soft);color:var(--acc);font-size:12px;font-weight:500;line-height:1.7;vertical-align:2px}
 .tmore{margin:14px 0 0;font-size:14px;color:var(--sub)}
 .tcopy{margin:18px 0 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -203,7 +212,7 @@ const pack=(items,max)=>{const out=[];let cur="";for(const x of items){const t=c
 
 const box=$("#tripbox"),sec=$("#trip"),MAPF=$("#mapframe");
 let D=[],TT={},SHOW={},GEO={},NOTE={},AREAS=[],DISP={},SLUG={},ready=false,shown=false,lastPlan=null;
-const st={days:"",who:"",add:new Set(),area:new Set()};
+const st={days:"",who:"",add:new Set(),area:new Set(),pick:{}};
 const isPet=d=>/寵物友善/.test([d[3],d[4],d[5],NOTE[d[2]]||""].join(" "));
 const txt=d=>[d[3],d[4],d[5],d[8]].join(" ");
 // 公休日，例如「週一休」「週三、週日休」「迷路咖啡 週四休」
@@ -248,6 +257,11 @@ const partition=(A,n,w)=>{const m=A.length;
   return best.g};
 const gi=a=>GEO_ORDER.indexOf(a);
 const missing=()=>[!st.days&&"天數",!st.who&&"跟誰去",!st.area.size&&"想玩的地點"].filter(Boolean);
+// 店的代號（網址記住使用者點選了哪間）：用店名算出來的短碼
+const hid=n=>{let h=2166136261;for(const c of String(n)){h^=c.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+// 排行程（Fusay 定的規則）：
+//   每天每個時段列出「這天的地點」裡符合的店讓使用者選：只有一間就直接放，好幾間就讓他選；下午茶可以選好幾間
+//   一天裡只往前走、不回頭（不會早上鳳林、中午光復、晚上又回鳳林）；這天的地點沒有，才往下一天的地點找
 const makePlan=()=>{
   const n=+st.days,who=st.who,pet=st.add.has("pet"),diy=st.add.has("diy");
   const sel=GEO_ORDER.filter(a=>st.area.has(SLUG[a]));
@@ -256,21 +270,37 @@ const makePlan=()=>{
   const w=a=>pool.filter(d=>d[0]===a).length;
   const live=sel.filter(a=>w(a)>0);
   if(!live.length)return {none:true,pet};
-  const like=LIKE[who]||[];
+  const ri=a=>live.indexOf(a),like=LIKE[who]||[];
   const score=(d,s)=>{const i=like.indexOf(d[2]);return (i<0?0:100-i)+((s==="B"&&FITB.test(d[3]))||(s==="N"&&FITN.test(d[3]))?20:0)};
-  const slots=["B",...(diy?["H"]:[]),"T","N"],used=new Set(),groups=partition(live,n,w);
-  // 每一天每個時段的候選：這天分到的地點優先（照順序從第一個地點走到最後一個），沒有再找鄰近、也有選的地點
-  const tasks=[];
-  groups.forEach((g,di)=>slots.forEach((s,i)=>{
-    const pref=g.length===1?0:Math.round(i*(g.length-1)/(slots.length-1));
-    const order=[...g.map((a,j)=>[a,Math.abs(j-pref)]),...live.filter(a=>!g.includes(a)).map(a=>[a,10+Math.min(...g.map(b=>Math.abs(gi(a)-gi(b))))]).filter(x=>x[1]<=12)]
-      .sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
-    tasks.push({di,i,list:order.flatMap(a=>pool.filter(d=>d[0]===a&&cls(d).includes(s)).sort((x,y)=>score(y,s)-score(x,s)||D.indexOf(x)-D.indexOf(y)))})}));
-  // 先排選擇最少的時段，比較不會把後面需要的店先用掉
-  const res=groups.map(()=>slots.map(s=>[s,null])),left=new Set(tasks),avail=t=>t.list.filter(d=>!used.has(d[2])).length;
-  while(left.size){let t=null;for(const x of left)if(!t||avail(x)<avail(t)||avail(x)===avail(t)&&(x.di<t.di||x.di===t.di&&x.i<t.i))t=x;
-    left.delete(t);const c=t.list.find(d=>!used.has(d[2]));if(c){used.add(c[2]);res[t.di][t.i][1]=c}}
-  const days=groups.map((g,di)=>({areas:g,picks:res[di]}));
+  const best=(arr,s)=>arr.slice().sort((x,y)=>score(y,s)-score(x,s)||D.indexOf(x)-D.indexOf(y))[0];
+  const slots=["B",...(diy?["H"]:[]),"T","N"],groups=partition(live,n,w);
+  // 使用者點選的店，先留給那個時段
+  const ids=new Map(pool.map(d=>[hid(d[2]),d])),mine=new Map();
+  for(const [k,v] of Object.entries(st.pick))for(const id of v)if(ids.has(id))mine.set(id,k);
+  const used=new Set();let at=0;   // at：走到路線上第幾個地點，只往前
+  const days=groups.map((g,di)=>{
+    const lo=ri(g[0]),hi=ri(g[g.length-1]),nx=di+1<groups.length?ri(groups[di+1][0]):-1,fb=nx>hi?nx:-1;
+    at=Math.max(at,lo);
+    const picks=slots.map((s,i)=>{
+      const key=di+s,free=d=>!used.has(d[2])&&(!mine.has(hid(d[2]))||mine.get(hid(d[2]))===key);
+      const inRange=(a0,a1)=>pool.filter(d=>{const x=ri(d[0]);return x>=a0&&x<=a1&&cls(d).includes(s)&&free(d)});
+      let opts=inRange(at,hi),far=false;
+      if(!opts.length&&fb>=0){opts=inRange(fb,fb);far=true}
+      opts.sort((x,y)=>ri(x[0])-ri(y[0])||score(y,s)-score(x,s)||D.indexOf(x)-D.indexOf(y));
+      let chosen=(st.pick[key]||[]).map(id=>opts.find(d=>hid(d[2])===id)).filter(Boolean);
+      if(s!=="T")chosen=chosen.slice(0,1);
+      const none=s==="T"&&key in st.pick&&!st.pick[key].length;
+      if(!chosen.length&&!none&&opts.length){
+        // 先幫忙選一間：照這天的地點順序，挑 Fusay 推薦優先的
+        const k=hi-lo+1,pref=far?fb:Math.max(at,lo+(k===1?0:Math.round(i*(k-1)/(slots.length-1))));
+        const cand=opts.filter(d=>!mine.has(hid(d[2]))),ge=cand.filter(d=>ri(d[0])>=pref);
+        const fa=ge.length?Math.min(...ge.map(d=>ri(d[0]))):-1,c=fa>=0?best(ge.filter(d=>ri(d[0])===fa),s):best(cand,s);
+        if(c)chosen=[c]}
+      chosen.sort((x,y)=>ri(x[0])-ri(y[0]));
+      for(const c of chosen)used.add(c[2]);
+      if(chosen.length)at=Math.max(at,...chosen.map(c=>ri(c[0])));
+      return {s,key,opts,chosen,far}});
+    return {areas:g,picks}});
   const stay=D.find(d=>isStay(d)&&sel.includes(d[0])&&ok(d));
   return {days,stay,pet}};
 
@@ -290,15 +320,20 @@ const showMap=(rows,name,whole)=>{const v=rows?fitView(rows):null,q=v?`&ll=${v[0
   $("#mapopen").href="https://www.google.com/maps/d/viewer?mid="+MAPID+q;
   $("#mapname").textContent=rows?`${name}・${rows.length} 個地點`:name;
   $("#mapall").hidden=!!whole};
-const planRows=p=>{const r=p.days.flatMap(x=>x.picks.map(y=>y[1]).filter(Boolean));if(p.stay)r.push(p.stay);return r};
-
-const stopHtml=(s,d,pet)=>{
-  if(!d)return `<li class="tno"><span class="tt">${SLOTNAME[s]}</span><p class="tr">${pet?"還沒有寵物友善的店":s==="H"?"附近沒有手作體驗":"附近沒有符合的店"}</p></li>`;
-  const ti=title(d),inf=info(d);
-  return `<li><span class="tt">${SLOTNAME[s]}</span><div><p class="tn"><span class="sg">${esc(SHOW[d[2]]||d[2])}</span>${isPet(d)?`<span class="tpet">寵物友善</span>`:""}</p>${ti?`<p class="tr">${sg(ti)}</p>`:""}${inf.map(x=>`<p class="ti">${sg(x)}</p>`).join("")}<p class="tln"><a href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener">影片 ↗</a><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖 ↗</a></p></div></li>`};
+const dayRows=day=>day.picks.flatMap(p=>p.chosen);
+const planRows=p=>{const r=p.days.flatMap(dayRows);if(p.stay)r.push(p.stay);return r};
+const optHtml=p=>{if(p.opts.length<2)return"";
+  const multi=p.s==="T",on=new Set(p.chosen.map(d=>hid(d[2]))),areas=[...new Set(p.opts.map(d=>d[0]))],showA=areas.length>1||p.far;
+  return `<div class="opts"><p class="ol">${multi?"可選多間":"選一間"}</p>${areas.map(a=>`<div class="og">${showA?`<span class="oa">${esc(DAYNAME[a]||a)}</span>`:""}${p.opts.filter(d=>d[0]===a).map(d=>`<button type="button" class="opt" data-key="${p.key}" data-id="${hid(d[2])}"${multi?" data-multi":""} aria-pressed="${on.has(hid(d[2]))}">${esc(SHOW[d[2]]||d[2])}</button>`).join("")}</div>`).join("")}</div>`};
+const cardHtml=(d,tag)=>{const ti=title(d),inf=info(d);
+  return `<div class="tc"><p class="tn"><span class="sg">${esc(SHOW[d[2]]||d[2])}</span>${tag?`<span class="tarea">${esc(DAYNAME[d[0]]||d[0])}</span>`:""}${isPet(d)?`<span class="tpet">寵物友善</span>`:""}</p>${ti?`<p class="tr">${sg(ti)}</p>`:""}${inf.map(x=>`<p class="ti">${sg(x)}</p>`).join("")}<p class="tln"><a href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener">影片 ↗</a><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖 ↗</a></p></div>`};
+const slotHtml=(p,pet,tag)=>{
+  if(!p.opts.length)return `<li class="tno"><span class="tt">${SLOTNAME[p.s]}</span><p class="tr">${pet?"還沒有寵物友善的店":p.s==="H"?"附近沒有手作體驗":"附近沒有符合的店"}</p></li>`;
+  return `<li><span class="tt">${SLOTNAME[p.s]}</span><div>${optHtml(p)}${p.chosen.length?p.chosen.map(d=>cardHtml(d,tag)).join(""):`<p class="tr tnone">還沒選</p>`}</div></li>`};
 const fitNames=()=>{for(const el of box.querySelectorAll(".tn>.sg")){el.style.fontSize="";const room=el.parentElement.clientWidth,wid=el.scrollWidth;if(wid>room)el.style.fontSize=Math.floor(16*room/wid*.97)+"px"}};
 addEventListener("resize",fitNames);
-const dayName=day=>{const a=[...new Set(day.picks.filter(x=>x[1]).map(x=>x[1][0]))];return (a.length?a:day.areas).sort((x,y)=>gi(x)-gi(y)).map(x=>DAYNAME[x]||x).join("・")};
+const daySeq=day=>{const q=[];for(const d of dayRows(day))if(q[q.length-1]!==d[0])q.push(d[0]);return q};
+const dayName=day=>{const q=daySeq(day);return q.length?q.map(x=>DAYNAME[x]||x).join(" → "):day.areas.map(x=>DAYNAME[x]||x).join("・")};
 const render=()=>{
   for(const g of sec.querySelectorAll(".tsel[data-k]")){const k=g.dataset.k;
     for(const b of g.querySelectorAll("button"))b.setAttribute("aria-pressed",String(k==="add"||k==="area"?st[k].has(b.dataset.v):st[k]===b.dataset.v))}
@@ -313,38 +348,45 @@ const render=()=>{
   let h=`<div class="tsum"><p style="margin:0"><b>你選的</b><span class="sg">${esc([DAYSNAME[st.days],WHONAME[st.who],...["pet","diy"].filter(x=>st.add.has(x)).map(x=>ADDNAME[x])].join("・"))}</span></p><p class="ar"><b>地點</b>${areaNames.map(a=>`<i>${esc(a)}</i>`).join("")}</p></div>`;
   if(p.stay){const sv=p.stay,nm=/天兩夜|一夜/.test(sv[2])?String(sv[7]).split(" ")[0]:(SHOW[sv[2]]||sv[2]);
     h+=`<p class="tstay"><span>住宿</span><span><span class="sg">${esc((DAYNAME[sv[0]]||sv[0])+"・"+nm)}</span>${isPet(sv)?`<span class="tpet">寵物友善</span>`:""}　<a href="https://www.instagram.com/p/${sv[6]}/" target="_blank" rel="noopener">影片 ↗</a></span></p>`}
-  p.days.forEach((day,i)=>{const rows=day.picks.map(x=>x[1]).filter(Boolean);
+  p.days.forEach((day,i)=>{const rows=dayRows(day),tag=daySeq(day).length>1;
     h+=`<div class="tday"><div class="tdh"><h3>Day ${i+1}<small>${esc(dayName(day))}</small></h3>${rows.length?`<span class="tda"><button type="button" data-tday="${i}">看地圖</button><a href="${route(rows)}" target="_blank" rel="noopener">整天路線 ↗</a></span>`:""}</div><ol class="tst">`;
-    h+=day.picks.map(([s,d])=>stopHtml(s,d,p.pet)).join("")+`</ol></div>`});
-  if(!p.pet&&p.days.some(x=>x.picks.some(y=>!y[1])))h+=`<p class="tmore">多選幾個地點，行程會更完整</p>`;
+    h+=day.picks.map(x=>slotHtml(x,p.pet,tag)).join("")+`</ol></div>`});
+  if(!p.pet&&p.days.some(x=>x.picks.some(y=>!y.opts.length)))h+=`<p class="tmore">多選幾個地點，行程會更完整</p>`;
   h+=`<p class="tcopy"><button type="button" data-tcopy>複製這個行程的網址</button><span id="tcopied" role="status"></span></p>`;
   box.innerHTML=h;fitNames();
   showMap(planRows(p),"整趟",true)};
 
 // 網址記住選項：#days=2&who=couple&add=pet,diy&area=hualien-city,shoufeng
 const toHash=()=>{const q=[];if(st.days)q.push("days="+st.days);if(st.who)q.push("who="+st.who);if(st.add.size)q.push("add="+["pet","diy"].filter(x=>st.add.has(x)).join(","));
-  if(st.area.size)q.push("area="+AREAS.map(a=>SLUG[a[0]]).filter(s=>st.area.has(s)).join(","));return q.length?"#"+q.join("&"):""};
+  if(st.area.size)q.push("area="+AREAS.map(a=>SLUG[a[0]]).filter(s=>st.area.has(s)).join(","));
+  const pk=Object.entries(st.pick).map(([k,v])=>k+"~"+v.join("*"));if(pk.length)q.push("pick="+pk.join("."));
+  return q.length?"#"+q.join("&"):""};
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));
   const old=/^(?:trip-)?([23])-(couple|family|kids|pet)$/.exec(h);
-  if(old){st.days=old[1];st.who=old[2]==="pet"?"":old[2];st.add=new Set(old[2]==="pet"?["pet"]:[]);st.area=new Set();return}
+  if(old){st.days=old[1];st.who=old[2]==="pet"?"":old[2];st.add=new Set(old[2]==="pet"?["pet"]:[]);st.area=new Set();st.pick={};return}
   const q=new URLSearchParams(h);
   st.days=/^[23]$/.test(q.get("days")||"")?q.get("days"):"";
   st.who=/^(solo|couple|family|kids)$/.test(q.get("who")||"")?q.get("who"):"";
   st.add=new Set((q.get("add")||"").split(",").filter(x=>x==="pet"||x==="diy"));
-  st.area=new Set((q.get("area")||"").split(",").filter(x=>Object.values(SLUG).includes(x)))};
+  st.area=new Set((q.get("area")||"").split(",").filter(x=>Object.values(SLUG).includes(x)));
+  st.pick={};for(const x of (q.get("pick")||"").split(".")){const m=/^(\d[BHTN])~([a-z0-9*]*)$/.exec(x);if(m)st.pick[m[1]]=m[2].split("*").filter(Boolean)}};
 const save=()=>{try{history.replaceState(null,"",location.pathname+location.search+toHash())}catch(e){}};
 const copyText=async x=>{try{await navigator.clipboard.writeText(x);return true}catch(e){const t=document.createElement("textarea");t.value=x;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();return ok}};
 sec.addEventListener("click",async e=>{
   const b=e.target.closest(".tsel[data-k] button");
   if(b){const k=b.closest(".tsel").dataset.k,v=b.dataset.v;
     if(k==="add"||k==="area"){st[k].has(v)?st[k].delete(v):st[k].add(v)}else st[k]=v;
+    st.pick={};save();render();return}
+  const o=e.target.closest(".opt");
+  if(o&&lastPlan&&lastPlan.days){const key=o.dataset.key,id=o.dataset.id,p=lastPlan.days.flatMap(d=>d.picks).find(x=>x.key===key),cur=p?p.chosen.map(d=>hid(d[2])):[];
+    st.pick[key]=o.hasAttribute("data-multi")?(cur.includes(id)?cur.filter(x=>x!==id):[...cur,id]):[id];
     save();render();return}
   if(e.target.closest("#gobtn")){const miss=missing();
     if(miss.length){$("#gomsg").textContent="還沒選："+miss.join("、");const k={"天數":"days","跟誰去":"who","想玩的地點":"area"}[miss[0]];sec.querySelector(`.tsel[data-k="${k}"]`).closest(".step").scrollIntoView({behavior:"smooth",block:"center"});return}
     $("#gomsg").textContent="";shown=true;render();box.scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(e.target.closest("#reset")){st.days="";st.who="";st.add=new Set();st.area=new Set();shown=false;$("#gomsg").textContent="";save();render();sec.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(e.target.closest("#reset")){st.days="";st.who="";st.add=new Set();st.area=new Set();st.pick={};shown=false;$("#gomsg").textContent="";save();render();sec.scrollIntoView({behavior:"smooth",block:"start"});return}
   const m=e.target.closest("[data-tday]");
-  if(m&&lastPlan&&lastPlan.days){const i=+m.dataset.tday,day=lastPlan.days[i];showMap(day.picks.map(x=>x[1]).filter(Boolean),`Day ${i+1} ${dayName(day)}`,false);$("#tmap").scrollIntoView();return}
+  if(m&&lastPlan&&lastPlan.days){const i=+m.dataset.tday,day=lastPlan.days[i];showMap(dayRows(day),`Day ${i+1} ${dayName(day)}`,false);$("#tmap").scrollIntoView();return}
   if(e.target.closest("[data-tcopy]")){const u=location.origin+location.pathname+toHash(),ok=await copyText(u),o=$("#tcopied");if(o)o.textContent=ok?"網址已複製，貼給朋友就好":"網址："+u}});
 $("#mapall").addEventListener("click",()=>{if(lastPlan&&lastPlan.days)showMap(planRows(lastPlan),"整趟",true)});
 addEventListener("hashchange",()=>{if(!ready)return;fromHash();if(!missing().length)shown=true;render()});
