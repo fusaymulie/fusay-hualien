@@ -35,16 +35,16 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 <style>
 .hero{padding-top:clamp(56px,10vw,120px);padding-bottom:clamp(36px,6vw,64px)}
 .hero .tag{font-size:14px;color:var(--acc);font-weight:500;letter-spacing:.1em;margin:0 0 18px}
-.hero h1{margin:0;font-size:clamp(34px,7vw,52px);line-height:1.1;font-weight:300;letter-spacing:.02em}
+.hero h1{margin:0;font-size:min(52px,max(34px,7vw),calc((100vw - 2*var(--g)) / 9.6));line-height:1.1;font-weight:300;letter-spacing:.02em}
 .hero h1 b{font-weight:700;color:var(--acc)}
 .follow{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:0 20px;border-radius:99px;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;font-size:16px}
 .follow:hover{background:#084aa8}
-.more{margin:22px 0 0;font-size:16px;color:var(--acc);font-weight:500}
+.more{margin:22px 0 0;font-size:min(16px,calc((100vw - 2*var(--g)) / 17.6));color:var(--acc);font-weight:500}
 #igprof{margin-top:26px;max-width:540px;height:146px;overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line)}
 #igprof:empty{display:none}
 #igprof iframe{width:100%;height:760px;border:0;display:block;background:#fff}
-.note{margin-top:22px;font-size:14px;color:var(--sub)}
-.intro{margin:32px 0 0;font-size:17px;line-height:2;color:var(--ink);font-weight:300}
+.note{margin-top:22px;font-size:clamp(10px,calc((100vw - 2*var(--g)) / 29.8),14px);color:var(--sub)}
+.intro{margin:32px 0 0;font-size:min(17px,calc((100vw - 2*var(--g)) / 21.8));line-height:2;color:var(--ink);font-weight:300}
 .intro p{margin:0}
 .intro+.intro{margin-top:1.4em}
 .sig{margin-top:22px;font-size:14px;color:var(--ink)}
@@ -63,7 +63,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
     <p>也想分享給你們</p>
     <p>邀請你們來花蓮玩</p>
   </div>
-  <p class="note">只介紹我喜歡的、愛吃的，你不喜歡也沒關係哈哈，我喜歡就好。</p>
+  <p class="note"><span class="ph">只介紹我喜歡的、愛吃的，</span><span class="ph">你不喜歡也沒關係哈哈，</span><span class="ph">我喜歡就好。</span></p>
 </header>
 
 <style>
@@ -134,19 +134,20 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .t11{background:var(--soft);margin:28px calc(-1*var(--g)) 0;padding:20px var(--g) 8px;border-radius:0}
 @media(min-width:880px){.t11{margin-inline:-28px;padding-inline:28px;border-radius:20px}}
 .t11 .it{border-bottom-color:#d6e4f5}
-.t11 .lead{margin:16px 0 0;font-size:15px;color:var(--ink)}
+.t11 .lead{margin:16px 0 0;font-size:min(15px,calc((100vw - 2*var(--g)) / 20.5));color:var(--ink)}
 .area .grp{margin:34px 0 4px;font-size:22px;font-weight:700;letter-spacing:.06em;line-height:1.3}
-.it.wr{grid-template-columns:3.2em minmax(0,1fr) 180px;gap:0 14px}
+.it.wr{grid-template-columns:3.2em minmax(0,1fr) 180px;grid-template-rows:auto 1fr;grid-template-areas:"n t r" "n b r";gap:0 14px}
 .reel{width:180px;height:320px;overflow:hidden;border-radius:12px;background:#000;position:relative}
 .reel iframe{width:326px;height:560px;border:0;transform:scale(.7895);transform-origin:0 0;position:absolute;top:-43.4px;left:-38.9px}
 .reel-go{position:absolute;inset:0;z-index:2;display:block}
 .reel-go:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:12px}
 .reel.rl0{display:grid;place-items:center;text-decoration:none;color:#fff;background:var(--acc);font-weight:500;text-align:center;line-height:1.6;padding:10px}
-@media(max-width:600px){.it.wr{grid-template-columns:1.7em minmax(0,1fr) 108px;gap:0 10px}.reel{width:108px;height:192px}.reel iframe{transform:scale(.4737);top:-26.1px;left:-23.3px}}
-.it.nl{grid-template-columns:minmax(0,1fr)}
-.it.nl.wr{grid-template-columns:minmax(0,1fr) 180px}
-@media(max-width:600px){.it.nl.wr{grid-template-columns:minmax(0,1fr) 108px}}
-.it{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 6px;padding:22px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.it.wr{grid-template-columns:minmax(0,1fr) 108px;grid-template-rows:auto;grid-template-areas:"n n" "t t" "b r";gap:0 12px}.it>.n{padding-top:0;margin-bottom:2px}.it>.reel{margin-top:8px}.reel{width:108px;height:192px}.reel iframe{transform:scale(.4737);top:-26.1px;left:-23.3px}}
+.it.nl{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "b"}
+.it.nl.wr{grid-template-columns:minmax(0,1fr) 180px;grid-template-areas:"t r" "b r"}
+@media(max-width:600px){.it.nl.wr{grid-template-columns:minmax(0,1fr) 108px;grid-template-areas:"t t" "b r"}}
+.it{display:grid;grid-template-columns:3.2em minmax(0,1fr);grid-template-areas:"n t" "n b";gap:0 6px;padding:22px 0;border-bottom:1px solid var(--line)}
+.it>.n{grid-area:n}.it>h3{grid-area:t}.it>.bd{grid-area:b}.it>.reel{grid-area:r}
 .n{font-size:12px;letter-spacing:.04em;color:var(--acc);font-weight:700;padding-top:5px;font-variant-numeric:tabular-nums}
 .sp{margin:24px 0 0;font-size:14px;color:var(--acc);font-weight:700;letter-spacing:.08em}
 .rl{display:flex;gap:14px;flex-wrap:wrap}
@@ -157,7 +158,7 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .it .d{margin:6px 0 0;font-size:15px;font-weight:400;color:var(--ink)}
 .it .h{margin:6px 0 0;font-size:14px;color:var(--ink);display:flex;gap:8px}
 .it .mv{margin:10px 0 0;font-size:17px;font-weight:700;color:var(--ink);letter-spacing:.02em}
-.it .h span{flex:none;width:2.4em;color:var(--acc);font-weight:500}
+.it .h>span:first-child{flex:none;width:2.4em;color:var(--acc);font-weight:500}.it .h .hv{flex:1;min-width:0}.it .h a{overflow-wrap:anywhere}
 .it .i{margin:4px 0 0;font-size:14px;color:var(--sub);font-weight:300}
 .acts{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px}
 .acts a,.acts button{background:none;border:0;padding:0;min-height:36px;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--acc);font-weight:500}
@@ -167,21 +168,23 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .acts button[aria-pressed=true]{color:var(--acc);font-weight:500}
 .acts button[aria-pressed=true]::before{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 2.5px var(--bg)}
 .it.done h3{color:var(--acc)}
+/* 手機：依螢幕寬度調整字級，讓每一行完整 */
+@media(max-width:600px){.it h3{font-size:min(18px,calc((100vw - 2*var(--g)) / 14.6))}.it .h{font-size:clamp(12px,calc((100vw - 2*var(--g) - 128px) / 15.6),14px)}.it .mv{font-size:min(17px,calc((100vw - 2*var(--g) - 120px) / 13.6))}.it .h a.ig{font-size:min(1em,calc((100vw - 2*var(--g) - 172px) / (var(--n) * .6)))}}
 .empty{padding:60px 0;text-align:center;color:var(--ink)}
-.foot{padding-top:36px;padding-bottom:72px;font-size:13px;color:var(--sub);border-top:1px solid var(--line);line-height:1.8;text-align:center}
+.foot{padding-top:36px;padding-bottom:72px;font-size:min(13px,calc((100vw - 2*var(--g)) / 24));color:var(--sub);border-top:1px solid var(--line);line-height:1.8;text-align:center}
 .foot p{margin:0 0 8px}
-.cta h2 span,.foot .ph{display:inline-block}
+.cta h2 span,.ph,.it h3 .tl,.it h3 .nm,.sg{display:inline-block}
 .foot a{color:var(--acc);text-decoration:none}
 .foot .copy{margin:24px auto 0;padding-top:20px;border-top:1px solid var(--line);max-width:440px}
-.foot .copy p{margin:0 0 2px;font-size:12px}
-.foot .copy .c1{margin-bottom:8px;font-size:13px;font-weight:500;color:var(--ink)}
+.foot .copy p{margin:0 0 2px;font-size:min(12px,calc((100vw - 2*var(--g)) / 26))}
+.foot .copy .c1{margin-bottom:8px;font-size:min(13px,calc((100vw - 2*var(--g)) / 23.5));font-weight:500;color:var(--ink)}
 </style>
 <main class="w list" id="list" aria-live="polite"></main>
 <style>
-.cta{margin:20px auto 0;padding:clamp(28px,5vw,44px) max(5vw,20px);max-width:760px;background:var(--soft);border-radius:20px;text-align:center}
+.cta{margin:20px auto 0;padding:clamp(28px,5vw,44px) clamp(16px,5vw,44px);max-width:760px;background:var(--soft);border-radius:20px;text-align:center}
 @media(max-width:840px){.cta{margin-left:var(--g);margin-right:var(--g)}}
 .cta h2{margin:0;font-size:22px;font-weight:500;line-height:1.6}
-@media(max-width:600px){.cta h2{font-size:19px}}
+@media(max-width:600px){.cta h2{font-size:min(19px,calc((100vw - 2*var(--g) - 2*clamp(16px,5vw,44px)) / 22.4));font-weight:700}}
 .cta p{margin:10px 0 0;font-size:15px;color:var(--sub)}
 .cta .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .cta .shl{margin:30px 0 0;font-size:16px;font-weight:500;color:var(--ink)}
@@ -340,14 +343,23 @@ const TT={"蓮香苡麵店":"Fusay小時候的回憶","小小兔子廚房":"森�
 "貓公部落釀酒體驗":"","圓滿冰店":"","野猴子探索森林":"森林滑索","鳳義161異國料理":"隱藏在鳳林半山腰的主廚義料理","松蘿野店":"磨一支屬於自己的筆","老樹舍咖啡":"百年樟樹旁的客家咖啡","貿易風書旅":"鳳林獨立書店","野地":"災後重生的健身房","Dipit 部落":"新社半山腰的秘境","里艾廚房 LIAY Kitchen":"月光餐桌＆海邊無菜單","開心火鍋":"瑞穗吃了會開心","海鹽爺爺":"手炒海鹽體驗","彎進來":"長濱海景無菜單","星龍花園":"台東隱藏版海景下午茶","吳神父足部健康驛站":"長濱按摩","烤茶地 mi epah":"沒有默契喝不到的酒吧","書粥":"長濱獨立書店","小藍點香草麵包":"隱藏版海景麵包店","懶人院咖啡":"台東隱藏版老宅咖啡","竹湖山居":"全台最長高空滑索","酒釀地瓜球":"酒釀地瓜球、炸鬼頭刀","原菓子":"貓公隱藏版咖啡、酒釀巴斯克","花樣冰城":"開到凌晨12點的深夜冰店","宵夜人家":"花蓮大學生愛吃","六六菇菇麵":"隱藏在越式裡的超好吃雞肉飯","樹湖豐慶果園":"11月到1月限定採橘子","漫漫享":"隱藏版越南下午茶","海邊小巫":"隱藏版義式料理","好運牛湯麵":"羅東發爐牛肉麵","心地日常":"花蓮最愛冰店到羅東","壽豐三天兩夜":"壽豐三天兩夜怎麼玩","水立方":"羅東包棟推薦"};
 const NOTE={"六六菇菇麵":"已搬家到花蓮縣吉安鄉中華路二段175號"};
 const SHOW={"Gaston & Gaby":"魯邦酸種麵包 Gaston & Gaby","光復糖廠 × 迷路咖啡":"光復糖廠裡的迷路咖啡","穎！咖啡 In cafe":"穎！咖啡","螢饗・螢火蟲婚禮":"螢饗","河上餐桌・部落流水席":"縱谷線工作室","settle down":"Settle Down","里艾廚房 LIAY Kitchen":"里艾廚房","玩藝樹 Bark Art":"玩藝樹","一品醇醬油":"一品醇","主優日式料理":"主優","酒釀地瓜球":"丘丘欸地瓜球","蓋亞那工作坊 Kaiana":"台東崁頂部落 月光餐桌","重安部落":"台東重安部落 海派野溪玩家","台東長濱三天兩夜":"台東長濱三天兩夜怎麼玩","mini Gelato 迷你義式冰淇淋":"迷你義式冰淇淋","懶人院咖啡":"懶人院","混水摸魚客棧 SUP":"混水摸魚客棧玩SUP"};
+// 營業、推薦依標點分段，手機上只在標點或空格換行，不會把詞拆開（BRK：沒有標點的長句，指定可以換行的地方）
+const BRK=/(迷路咖啡|上山下溪的|陶罐發酵的|綠食宣言的|搬家到)/g;
+const sg=s=>{s=s.replace(BRK,"$1\u0001");const t=[];let c="",dp=0;const put=()=>{if(c)t.push(`<span class="sg">${esc(c)}</span>`);c=""};
+  for(const ch of s){if(ch==="\u0001"){put();continue}
+    if(!dp&&"（「🔍".includes(ch))put();
+    if(ch==="（")dp++;else if(ch==="）"&&dp)dp--;
+    if(ch===" "&&!dp){put();t.push(" ");continue}
+    c+=ch;if("、，；｜＋：」".includes(ch))put()}
+  put();return t.join("")};
 const row=(d,lab,over)=>{const v=!!V[id(d)];const t=over?"":(TT[d[2]]||""),nm=over||SHOW[d[2]]||d[2];
   const reel=(!EMBED||NOEMBED.has(d[6]))?`<a class="reel rl0" href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener"><span>觀看Fusay<br>影片介紹🎬</span></a>`:`<div class="reel"><iframe loading="lazy" title="${esc(nm)} Reels" src="https://www.instagram.com/reel/${d[6]}/embed/" scrolling="no" allowtransparency="true" tabindex="-1"></iframe><a class="reel-go" href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener" aria-label="在 Instagram 觀看${esc(nm)}影片"></a></div>`;
-  return `<article class="it${v?" done":""} wr${lab==null?" nl":""}">${lab!=null?`<span class="n">${lab}</span>`:""}<div>
-  <h3>${t?`<span class="tl">${esc(t)}</span> `:""}${esc(nm)}</h3>
-  ${d[8]?`<p class="h"><span>營業</span>${esc(d[8])}</p>`:""}
-  <p class="h"><span>推薦</span>${esc(d[4])}</p>
-  ${NOTE[d[2]]?`<p class="mv">${esc(NOTE[d[2]])}</p>`:""}
-  ${d[9]?`<p class="h"><span>IG</span><a href="https://www.instagram.com/${encodeURIComponent(d[9])}/" target="_blank" rel="noopener">@${esc(d[9])}</a></p>`:""}
+  return `<article class="it${v?" done":""} wr${lab==null?" nl":""}">${lab!=null?`<span class="n">${lab}</span>`:""}
+  <h3>${t?`<span class="tl">${esc(t)}</span> `:""}<span class="nm">${esc(nm)}</span></h3><div class="bd">
+  ${d[8]?`<p class="h"><span>營業</span><span class="hv">${sg(d[8])}</span></p>`:""}
+  <p class="h"><span>推薦</span><span class="hv">${sg(d[4])}</span></p>
+  ${NOTE[d[2]]?`<p class="mv">${sg(NOTE[d[2]])}</p>`:""}
+  ${d[9]?`<p class="h"><span>IG</span><a href="https://www.instagram.com/${encodeURIComponent(d[9])}/" target="_blank" rel="noopener" class="ig" style="--n:${d[9].length+1}">@${esc(d[9])}</a></p>`:""}
   <div class="acts"><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖</a><button data-go="${D.indexOf(d)}" aria-pressed="${v}">去過了</button></div>
   </div>${reel}</article>`};
 function draw(){
