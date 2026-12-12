@@ -104,6 +104,9 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .idx a:hover,.idx a:focus-visible{color:var(--acc);background:var(--soft)}
 .idx a[aria-current],.idx a[aria-current]:hover,.idx a[aria-current]:focus-visible{color:#fff;background:var(--acc);font-weight:500}
 .idx a[aria-current] .dot{box-shadow:0 0 0 2px #fff}
+/* 遊程推薦、三天兩夜怎麼玩：藍框框起來，跟分區不一樣 */
+.idx a.hl{color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);font-weight:500}
+.idx a.hl[aria-current]{color:#fff}
 .idxw{position:relative}
 .idxw::before,.idxw::after{content:"";position:absolute;top:0;bottom:0;width:44px;pointer-events:none;opacity:0;transition:opacity .2s;z-index:1}
 .idxw::before{left:0;background:linear-gradient(to right,#fff 20%,#fff0)}
@@ -345,12 +348,12 @@ const THEME={"route-11":"台11線🌊","tours":"遊程推薦","3d2n":"三天兩�
 // 依地名分組：地名當大標題，下面列這個地名的遊程
 const byPlace=list=>{const g=new Map();for(const x of list)g.set(x[1],[...(g.get(x[1])||[]),x]);
   return [...g].map(([p,l])=>`<p class="sp grp">${esc(p)}</p>`+l.map(([d,,o])=>row(d,null,o)).join("")).join("")};
-// 分頁：光復、花蓮市區、吉安、台11線、遊程推薦、三天兩夜怎麼玩，其他照原本順序
-const FIRST=["光復","花蓮市","吉安"];
-const TABS=[...FIRST.map(a=>[slug[a],a]),["route-11",""],["tours",""],["3d2n",""],...AREAS.map(x=>x[0]).filter(a=>!FIRST.includes(a)).map(a=>[slug[a],a])];
+// 分頁：光復（Fusay 最愛，永遠排第一）、遊程推薦、三天兩夜怎麼玩（這兩個框起來）、花蓮市區、吉安、台11線，其他照原本順序
+const FIRST=["光復","花蓮市","吉安"],HL=new Set(["tours","3d2n"]);
+const TABS=[[slug["光復"],"光復"],["tours",""],["3d2n",""],...FIRST.slice(1).map(a=>[slug[a],a]),["route-11",""],...AREAS.map(x=>x[0]).filter(a=>!FIRST.includes(a)).map(a=>[slug[a],a])];
 const TK=TABS.map(x=>x[0]),ALIAS={"changbin":"taitung-coast"};
 let tab=TK[0];
-$("#idx").innerHTML=TABS.map(([k,a])=>`<a href="#${k}" data-tab="${k}">${a?`<i class="dot" style="background:${COL[a]}"></i>${dn(a)}`:THEME[k]}</a>`).join("");
+$("#idx").innerHTML=TABS.map(([k,a])=>`<a href="#${k}" data-tab="${k}"${HL.has(k)?' class="hl"':""}>${a?`<i class="dot" style="background:${COL[a]}"></i>${dn(a)}`:THEME[k]}</a>`).join("");
 // Fusay 給的特輯標題（店名前）
 const TT={"蓮香苡麵店":"Fusay小時候的回憶","小小兔子廚房":"森林系火鍋超多在地野菜","車頭虱目魚":"從小吃到大","阿邱食堂":"巷弄法式私廚","吉煲":"預約制港式火鍋","宅度假":"露營系餐酒館","Gaston & Gaby":"","settle down":"質感精釀啤酒吧","台南虱目魚":"解酒宵夜選這間","原住民族野菜學校":"美崙山原住民下午茶","花蓮美術館":"海邊的美術館","Radio Car":"隱藏版爵士咖啡廳","梅蘢鎮":"無菜單海陸燒烤","鮨璟":"無菜單板前","豆茶寮":"日式老宅甜點店","時光1939":"日式老宅蔬食早午餐","主優日式料理":"巷弄內的家庭日料","黎明紅茶":"Fusay小時候的回憶",
 "食山海":"在地食材老宅餐廳","一品醇醬油":"職人醬油導覽體驗","玩藝樹 Bark Art":"手敲樹皮","阿美煮":"隱藏版烤魚桶仔雞",
@@ -413,7 +416,9 @@ const toMap=()=>{const m=document.getElementById("map");let y;
   if(m)y=m.getBoundingClientRect().top+scrollY;
   else{const l=$("#list"),bar=document.querySelector(".bar");y=l.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)-8}
   y=Math.max(0,Math.round(y));window.scrollTo(0,y);return y};
-const showTab=k=>{const x=$("#idx"),el=x.querySelector(`a[data-tab="${k}"]`);if(el)x.scrollLeft=Math.max(0,el.offsetLeft-(x.clientWidth-el.offsetWidth)/2)};
+// 選到的分頁捲到中間；前面放得下的（光復、遊程推薦、三天兩夜怎麼玩）就不捲，光復一直在最前面看得到
+const showTab=k=>{const x=$("#idx"),el=x.querySelector(`a[data-tab="${k}"]`);if(!el)return;
+  x.scrollLeft=el.offsetLeft+el.offsetWidth<=x.clientWidth-44?0:Math.max(0,el.offsetLeft-(x.clientWidth-el.offsetWidth)/2)};
 // 地圖跟著分頁：放大到那一區（網站版才有地圖）
 const MAPF=document.getElementById("mapframe"),MAPID="1INpgEJyRtScU0J1-ZKse6Rs6JO_BvVI";
 // 收藏名單的路線：從北到南
