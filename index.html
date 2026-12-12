@@ -34,6 +34,10 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 
 <style>
 .hero{padding-top:clamp(56px,10vw,120px);padding-bottom:clamp(36px,6vw,64px)}
+/* 右上角：網站總瀏覽量 */
+.hero{position:relative}
+.views{position:absolute;top:clamp(14px,3vw,32px);right:var(--g);margin:0;font-size:13px;color:var(--sub);letter-spacing:.04em}
+.views b{margin-left:6px;color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
 .hero .tag{font-size:14px;color:var(--acc);font-weight:500;letter-spacing:.1em;margin:0 0 18px}
 .hero h1{margin:0;font-size:min(52px,max(34px,7vw),calc((100vw - 2*var(--g)) / 9.6));line-height:1.1;font-weight:300;letter-spacing:.02em}
 .hero h1 b{font-weight:700;color:var(--acc)}
@@ -51,6 +55,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .sig a{color:var(--acc);text-decoration:none}
 </style>
 <header class="w hero">
+  <p class="views" id="views" hidden>總瀏覽<b></b></p>
   <p class="tag">在地花蓮人</p>
   <h1><b>Fusay</b> 嚴選<br>花東好吃好玩懶人包</h1>
   <div id="igprof"></div>
@@ -448,6 +453,13 @@ draw();
 {const k=fromHash();if(k){tab=k;draw();showTab(k);const y=toMap();addEventListener("load",()=>{if(Math.abs(scrollY-y)<4)toMap()},{once:true})}setMap(tab);edge()}
 addEventListener("hashchange",()=>{const k=fromHash();if(k&&(k!==tab||mode!=="all")){setMode("all");setTab(k)}});
 }
+</script>
+<script>
+// 網站總瀏覽量：每打開一次頁面 +1（懶人包和行程規劃一起算，2026/12/12 開始算；只算正式網址，Claude 預覽和本機測試不算）
+// 計數用 Abacus（abacus.jasoncameron.dev），鑰匙 fusaymulie-hualien/views；連不上就不顯示
+(()=>{const v=document.getElementById("views");if(!v||location.hostname!=="fusaymulie.github.io")return;
+  fetch("https://abacus.jasoncameron.dev/hit/fusaymulie-hualien/views").then(r=>r.ok?r.json():null)
+    .then(j=>{if(j&&typeof j.value==="number"){v.lastElementChild.textContent=j.value.toLocaleString("en-US");v.hidden=false}}).catch(()=>{})})();
 </script>
 </body>
 </html>

@@ -28,3 +28,4 @@ https://fusaymulie.github.io/fusay-hualien/
   - 網址會記住選項和使用者點選的店，例如 `#days=2&who=couple&add=pet,diy&area=hualien-city,shoufeng&pick=0T~代號*代號`（代號是店名算出來的短碼）；頁面上有「複製這個行程的網址」。
 - 寵物友善：懶人包資料有寫「寵物友善」才算，沒寫就不是。行程頁會自動標上；選了寵物友善，就只排這些店。
 - `tools/seen.json`：自動加入新影片時，已經看過的 IG 影片代碼。
+- 右上角「總瀏覽」：懶人包和行程規劃每打開一次 +1，一起算，2026/12/12 開始（之前沒有紀錄）。計數用免費的 Abacus（`abacus.jasoncameron.dev/hit/fusaymulie-hualien/views`），只算正式網址，Claude 預覽和本機測試不算；連不上就不顯示。
