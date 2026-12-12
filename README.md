@@ -14,5 +14,6 @@ https://fusaymulie.github.io/fusay-hualien/
 - 改完執行：
   - `node tools/validate.js`：檢查資料和程式
   - `node tools/places-csv.js`：更新 `places.csv`（Google 我的地圖透過試算表讀這個檔）
-- 「花蓮怎麼玩」行程在 `const TRIPS`（`"天數-情境"`：兩天一夜／三天兩夜 × couple 情侶／family 家人／kids 親子／pet 寵物友善）。每站 `[時段, 店名, 補充, "?"]`，`"?"` 是待確認。`TRIP_ON=false` 時正式網站不顯示；`node tools/preview.js` 會產生打開行程的預覽版 `preview.html`。
+- 「花蓮怎麼玩」行程是另一個網址：`trip/index.html`（https://fusaymulie.github.io/fusay-hualien/trip/ ，可用 `#2-couple`、`#3-kids` 指定行程）。行程寫在它的 `const TRIPS`（`"天數-情境"`：2 兩天一夜／3 三天兩夜 × couple 情侶／family 家人／kids 親子／pet 寵物友善），每站 `[時段, 店名, 補充]`，店名要跟懶人包 D 的店名一樣。店家介紹、影片、地圖、公休日都從懶人包讀，懶人包改了行程頁就跟著改。懶人包本身不放行程。
+- 寵物友善：懶人包資料有寫「寵物友善」才算，沒寫就不是。行程頁會自動標上；寵物友善行程只能排這些店（`node tools/validate.js` 會檢查）。
 - `tools/seen.json`：自動加入新影片時，已經看過的 IG 影片代碼。

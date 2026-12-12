@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Fusay 嚴選花蓮怎麼玩</title>
+<meta name="description" content="在地花蓮人 Fusay 用自己吃過、玩過的店排好的花蓮行程：兩天一夜、三天兩夜，情侶、家人、親子、寵物友善。">
+<meta name="author" content="Fusay Mulie（@fusaymulie）">
+<meta name="copyright" content="© 2026 Fusay Mulie（@fusaymulie）版權所有">
+<meta property="og:title" content="Fusay 嚴選花蓮怎麼玩">
+<meta property="og:description" content="花蓮兩天一夜、三天兩夜怎麼玩？情侶、家人、親子、寵物友善，照著走就好。">
+<meta property="og:url" content="https://fusaymulie.github.io/fusay-hualien/trip/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 花蓮怎麼玩：跟懶人包同一套樣子（純白底，黑字為主、藍字為輔；Noto Sans TC） */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--sub:#3a3a3a;--acc:#0a58ca;--line:#e3ebf7;--soft:#eef4fd;--g:clamp(24px,6vw,32px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC",system-ui,sans-serif;font-weight:400;overflow-x:clip}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{max-width:calc(760px + 2*var(--g));margin:auto;padding:0 var(--g)}
+.ph,.sg,.cta h2 span{display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 開頭 */
+.hero{padding-top:clamp(12px,3vw,32px);padding-bottom:clamp(24px,4vw,40px)}
+.back{margin:0 0 clamp(24px,6vw,56px);font-size:14px}
+.back a{color:var(--acc);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hero .tag{font-size:14px;color:var(--acc);font-weight:500;letter-spacing:.1em;margin:0 0 18px}
+.hero h1{margin:0;font-size:min(52px,max(34px,7vw),calc((100vw - 2*var(--g)) / 9.6));line-height:1.1;font-weight:300;letter-spacing:.02em}
+.hero h1 b{font-weight:700;color:var(--acc)}
+
+/* 行程：天數 × 跟誰去 */
+.trip{padding-bottom:clamp(28px,5vw,48px)}
+.tsel{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.tsel button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;min-height:40px;padding:0 clamp(11px,4vw,16px);font-size:min(15px,calc((100vw - 2*var(--g) - 8*clamp(11px,4vw,16px) - 32px) / 10.4))}
+.tsel button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:500}
+.tlead{margin:14px 0 0;font-size:min(15px,calc((100vw - 2*var(--g)) / 21.5))}
+.tstay{margin:6px 0 0;font-size:min(14px,calc((100vw - 2*var(--g)) / 24.6));display:flex;gap:8px}
+.tstay>span:first-child{flex:none;color:var(--acc);font-weight:500}
+.tstay a{color:var(--acc);text-decoration:none;white-space:nowrap}
+.tday{margin-top:22px;border-top:2px solid var(--acc)}
+.tdh{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;padding:12px 0 2px}
+.tdh h3{margin:0;font-size:19px;font-weight:700}
+.tdh h3 small{margin-left:10px;font-size:14px;font-weight:400;color:var(--acc)}
+.tda{display:flex;gap:16px;align-items:center}
+.tda a,.tda button{display:inline-flex;align-items:center;background:none;border:0;padding:0;font-size:14px;color:var(--acc);text-decoration:none;min-height:36px;white-space:nowrap}
+.tst{list-style:none;margin:0;padding:0}
+.tst li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:0 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tst .tt{font-size:14px;color:var(--acc);font-weight:500;padding-top:2px}
+.tst .tn{margin:0;font-size:16px;font-weight:700;line-height:1.5}
+.tst .tr,.tst .ti{margin:2px 0 0;font-size:min(14px,calc((100vw - 2*var(--g) - 64px) / 19.2));color:var(--sub)}
+.tst .tr+.ti{margin-top:0}
+.tst .tln{margin:2px 0 0;font-size:13px;display:flex;gap:16px}
+.tst .tln a{color:var(--acc);text-decoration:none;min-height:30px;display:inline-flex;align-items:center;white-space:nowrap}
+.tpet{display:inline-block;margin-left:8px;padding:0 7px;border-radius:6px;background:var(--soft);color:var(--acc);font-size:12px;font-weight:500;line-height:1.7;vertical-align:2px}
+.tcopy{margin:18px 0 0;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tcopy button{min-height:40px;padding:0 18px;border-radius:99px;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-size:14px;font-weight:500}
+.tcopy span{font-size:13px;color:var(--sub)}
+.err{margin:14px 0 0;color:var(--sub);font-size:15px}
+.err a{color:var(--acc)}
+
+/* 地圖 */
+.tmap{padding-bottom:clamp(28px,5vw,48px);scroll-margin-top:8px}
+/* 兩列：地圖／在 Google 地圖開啟，下一列是現在看的範圍／看整趟 */
+.tmap .mh{margin-bottom:10px}
+.tmap .mr{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tmap h2{margin:0;font-size:22px;font-weight:500;letter-spacing:.04em}
+.tmap #mapname{flex:1 1 auto;margin:0;font-size:min(14px,calc((100vw - 2*var(--g) - 54px) / 16));color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmap .mh a,.tmap .mh button{border:0;background:none;padding:0;font-size:14px;color:var(--acc);text-decoration:none;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+.tmap .mh [hidden]{display:none}
+.tmap #mapall{flex:none}
+.mapframe{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft);height:min(70vh,560px)}
+.mapframe iframe{position:absolute;left:0;right:0;top:-62px;width:100%;height:calc(100% + 62px);border:0}
+.mapwait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--acc);font-size:15px;padding:20px}
+@media(max-width:600px){.mapframe{height:52vh}}
+
+/* 追蹤 */
+.cta{margin:20px auto 0;padding:clamp(28px,5vw,44px) clamp(16px,5vw,44px);max-width:760px;background:var(--soft);border-radius:20px;text-align:center}
+@media(max-width:840px){.cta{margin-left:var(--g);margin-right:var(--g)}}
+.cta h2{margin:0;font-size:22px;font-weight:500;line-height:1.6}
+@media(max-width:600px){.cta h2{font-size:min(19px,calc((100vw - 2*var(--g) - 2*clamp(16px,5vw,44px)) / 22.4));font-weight:700}}
+.cta .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.follow{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;font-size:16px}
+.follow:hover{background:#084aa8}
+.btn2{min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-weight:500;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
+
+/* 頁尾 */
+.foot{margin-top:clamp(36px,6vw,56px);padding-top:36px;padding-bottom:72px;font-size:min(13px,calc((100vw - 2*var(--g)) / 24));color:var(--sub);border-top:1px solid var(--line);line-height:1.8;text-align:center}
+.foot p{margin:0 0 8px}
+.foot .copy{margin:24px auto 0;padding-top:20px;border-top:1px solid var(--line);max-width:440px}
+.foot .copy p{margin:0 0 2px;font-size:min(12px,calc((100vw - 2*var(--g)) / 26))}
+.foot .copy .c1{margin-bottom:8px;font-size:min(13px,calc((100vw - 2*var(--g)) / 23.5));font-weight:500;color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="w hero">
+  <p class="back"><a href="../">← 花東好吃好玩懶人包</a></p>
+  <p class="tag">在地花蓮人</p>
+  <h1><b>Fusay</b> 嚴選<br>花蓮怎麼玩</h1>
+</header>
+
+<main class="w trip" id="trip">
+  <div class="tsel" role="group" aria-label="天數"><button type="button" data-days="2" aria-pressed="true">兩天一夜</button><button type="button" data-days="3" aria-pressed="false">三天兩夜</button></div>
+  <div class="tsel" role="group" aria-label="跟誰去"><button type="button" data-who="couple" aria-pressed="true">情侶</button><button type="button" data-who="family" aria-pressed="false">家人</button><button type="button" data-who="kids" aria-pressed="false">親子</button><button type="button" data-who="pet" aria-pressed="false">寵物友善</button></div>
+  <div id="tripbox" aria-live="polite"><p class="err">行程載入中…</p></div>
+</main>
+
+<section class="w tmap" id="tmap" aria-label="行程地圖">
+  <div class="mh">
+    <div class="mr"><h2>地圖</h2><a id="mapopen" href="https://www.google.com/maps/d/viewer?mid=1INpgEJyRtScU0J1-ZKse6Rs6JO_BvVI" target="_blank" rel="noopener">在 Google 地圖開啟 ↗</a></div>
+    <div class="mr"><p id="mapname"></p><button id="mapall" type="button" hidden>看整趟</button></div>
+  </div>
+  <div class="mapframe" id="mapframe"><div class="mapwait">地圖準備中</div></div>
+</section>
+
+<section class="cta" aria-label="追蹤">
+  <h2><span>每一間都是Fusay</span><span>自己吃過、玩過、不斷回訪的，</span><br><span>歡迎你們來花蓮玩，</span><span>用新台幣支持在地店家！</span></h2>
+  <div class="row">
+    <a class="follow" href="https://www.instagram.com/fusaymulie/" target="_blank" rel="noopener">追蹤 @fusaymulie</a>
+    <a class="btn2" href="../">花東好吃好玩懶人包</a>
+  </div>
+</section>
+
+<footer class="w foot">
+  <p><span id="hrs">營業時間依 Google 地圖（2026 年 12 月 11 日查詢）</span><br>店家可能臨時調整，出發前請再確認</p>
+  <div class="copy">
+    <p class="c1">© 2026 Fusay Mulie（@fusaymulie）版權所有</p>
+    <p><span class="ph">標題、文字介紹、</span><span class="ph">店家選擇與編排、</span><span class="ph">影片皆為原創內容</span></p>
+    <p><span class="ph">未經同意請勿轉載、重製或商業使用，</span><span class="ph">歡迎直接分享網址</span></p>
+  </div>
+</footer>
+
+<script>
+{
+// 行程：TRIPS["天數-跟誰去"]
+//   lead 一句話；stay [住宿, 有影片的店名]
+//   days [[區域, [[時段, 店名（跟懶人包 D 的店名一樣）, 補充]…]]…]
+// 店家的介紹、影片、地圖、公休日都從懶人包（../index.html）讀：懶人包每週更新，這裡跟著更新
+// 寵物友善：懶人包資料有寫「寵物友善」的店才算，行程裡自動標上；寵物友善行程只排這些店（validate.js 會檢查）
+const TRIPS={
+"2-couple":{lead:"老宅咖啡、海邊美術館，隔天沿台11線看海。",stay:["花蓮市區"],days:[
+ ["花蓮市區",[["早午餐","時光1939"],["上午","花蓮美術館"],["下午茶","豆茶寮"],["晚餐","鮨璟","IG 訂位"],["晚上","Radio Car","每組兩人、大人限定"]]],
+ ["台11線",[["早餐","原來有點甜"],["午餐","屋銤海鮮"],["下午","穎！咖啡 In cafe"]]]]},
+"2-family":{lead:"吃花蓮人的日常味道，隔天沿縱谷往南。",stay:["花蓮市區"],days:[
+ ["花蓮市區・吉安",[["早餐","黎明紅茶"],["午餐","車頭虱目魚"],["下午","原住民族野菜學校"],["點心","圓滿冰店"],["晚餐","梅蘢鎮"]]],
+ ["縱谷",[["早午餐","小和山谷"],["下午","老樹舍咖啡"],["點心","光復糖廠 × 迷路咖啡"],["晚餐","大陸餃子館","只收現金"]]]]},
+"2-kids":{lead:"做醬油、敲樹皮、玩森林滑索。",stay:["壽豐・小和民宿（親子友善、可包棟）","壽豐三天兩夜"],days:[
+ ["吉安",[["上午","一品醇醬油","DIY 需預約"],["午餐","六六菇菇麵"],["下午","玩藝樹 Bark Art","三人成團、需預約"],["點心","圓滿冰店"],["晚餐","小小兔子廚房"]]],
+ ["壽豐",[["上午","野猴子探索森林","場次需預約"],["午餐","小和山谷"],["午後","樹湖豐慶果園","11 到 1 月限定"],["下午","花蓮考古博物館"]]]]},
+"2-pet":{lead:"帶毛孩一起去，只排寵物友善的店。",stay:["壽豐・小和民宿（寵物友善、可包棟）","壽豐三天兩夜"],days:[
+ ["花蓮市區",[["早午餐","時光1939"],["晚餐","梅蘢鎮"]]],
+ ["壽豐",[["早午餐","小和山谷"]]]]},
+"3-couple":{lead:"老宅、海景、縱谷書店，三天慢慢玩。",stay:["第一晚市區，第二晚小和民宿","壽豐三天兩夜"],days:[
+ ["花蓮市區",[["早午餐","時光1939"],["上午","花蓮美術館"],["下午茶","豆茶寮"],["晚餐","阿邱食堂","約提早兩週訂位"],["晚上","Radio Car","每組兩人、大人限定"]]],
+ ["台11線",[["早餐","原來有點甜"],["午餐","屋銤海鮮"],["下午","穎！咖啡 In cafe"],["晚餐","一枝春燒鳥","要訂位"]]],
+ ["縱谷",[["早午餐","小和山谷"],["下午","貿易風書旅"],["下午茶","萍泊咖啡"]]]]},
+"3-family":{lead:"日常小吃、台11線海鮮、縱谷慢慢走。",stay:["花蓮市區"],days:[
+ ["花蓮市區",[["早餐","黎明紅茶"],["午餐","蓮香苡麵店"],["下午","原住民族野菜學校"],["晚餐","小小兔子廚房"],["宵夜","花樣冰城"]]],
+ ["台11線",[["早上","原來有點甜"],["午餐","屋銤海鮮"],["下午","穎！咖啡 In cafe"],["晚餐","梅蘢鎮"]]],
+ ["縱谷",[["早午餐","小和山谷"],["下午","老樹舍咖啡"],["點心","光復糖廠 × 迷路咖啡"],["晚餐","大陸餃子館","只收現金"]]]]},
+"3-kids":{lead:"做醬油、敲樹皮、滑索、採橘子、磨木筆。",stay:["第一晚市區，第二晚小和民宿","壽豐三天兩夜"],days:[
+ ["吉安",[["上午","一品醇醬油","DIY 需預約"],["午餐","六六菇菇麵"],["下午","玩藝樹 Bark Art","三人成團、需預約"],["點心","圓滿冰店"],["晚餐","小小兔子廚房"]]],
+ ["壽豐",[["上午","野猴子探索森林","場次需預約"],["午餐","小和山谷"],["午後","樹湖豐慶果園","11 到 1 月限定"],["下午","花蓮考古博物館"],["晚餐","屋銤海鮮","有親人貓"]]],
+ ["鳳林・光復",[["上午","松蘿野店"],["午餐","鳳義161異國料理"],["下午","光復糖廠 × 迷路咖啡"]]]]},
+};
+const MAPID="1INpgEJyRtScU0J1-ZKse6Rs6JO_BvVI";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const G=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const route=rows=>{const qs=rows.map(d=>d[7]),dest=qs[qs.length-1],wp=qs.slice(0,-1);
+  return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(dest)+(wp.length?"&waypoints="+encodeURIComponent(wp.join("|")):"")};
+// 只在標點和空格換行，詞不會被拆開
+const sg=s=>{const t=[];let c="",dp=0;const put=()=>{if(c)t.push(`<span class="sg">${esc(c)}</span>`);c=""};
+  for(const ch of String(s)){if(!dp&&"（「".includes(ch))put();if(ch==="（")dp++;else if(ch==="）"&&dp)dp--;
+    if(ch===" "&&!dp){put();t.push(" ");continue}c+=ch;if("、，；｜＋：」".includes(ch))put()}
+  put();return t.join("")};
+const box=$("#tripbox"),sec=$("#trip"),MAPF=$("#mapframe");
+let D=[],TT={},SHOW={},GEO={},NOTE={},td="2",tw="couple";
+const row1=n=>D.find(d=>d[2]===n),dayRows=day=>day[1].map(x=>row1(x[1])).filter(Boolean);
+const isPet=d=>/寵物友善/.test([d[3],d[4],d[5],NOTE[d[2]]||""].join(" "));
+const tripRows=t=>{const seen=new Set();return t.days.flatMap(dayRows).filter(d=>!seen.has(d[2])&&seen.add(d[2]))};
+// 公休日從懶人包的營業時間抓，例如「週一休」「迷路咖啡 週四休」
+const closed=d=>String(d[8]||"").split("｜").map(seg=>{const m=seg.match(/週[一二三四五六日至、]+休/);if(!m)return"";
+  const l=seg.match(/^([^\s週\d]+)\s/);return (l?l[1]+" ":"")+m[0]}).filter(Boolean).join("、");
+// 地圖放大到這些地點（跟懶人包同一張 Google 我的地圖）
+const fitView=rows=>{const p=rows.map(d=>GEO[d[7]]).filter(Boolean);if(!p.length)return null;
+  const la=p.map(x=>x[0]),ln=p.map(x=>x[1]),s=Math.min(...la),n=Math.max(...la),w=Math.min(...ln),e=Math.max(...ln);
+  const W=MAPF.clientWidth||360,H=MAPF.clientHeight||420,my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360)),P=2*Math.PI;
+  const zx=Math.log2(W*.8*360/(256*Math.max(e-w,1e-4))),zy=Math.log2(H*.8*P/(256*Math.max(my(n)-my(s),1e-6)));
+  const z=Math.max(7,Math.min(14,Math.floor(Math.min(zx,zy))));
+  // 圖釘往上長，中心往北挪一點，最上面的圖釘才不會被切到
+  const cy=(my(s)+my(n))/2+16*P/(256*2**z),lat=(2*Math.atan(Math.exp(cy))-Math.PI/2)*180/Math.PI;
+  return [lat.toFixed(5),((w+e)/2).toFixed(5),z]};
+const showMap=(rows,name,whole)=>{const v=fitView(rows),q=v?`&ll=${v[0]},${v[1]}&z=${v[2]}`:"",src="https://www.google.com/maps/d/embed?mid="+MAPID+q;
+  const old=MAPF.querySelector("iframe");
+  if(old){const f=old.cloneNode();f.src=src;old.replaceWith(f)}
+  else MAPF.innerHTML=`<iframe title="Fusay 花蓮怎麼玩地圖" loading="lazy" allowfullscreen src="${src}"></iframe>`;
+  $("#mapopen").href="https://www.google.com/maps/d/viewer?mid="+MAPID+q;
+  $("#mapname").textContent=`${name}・${rows.length} 個地點`;
+  $("#mapall").hidden=!!whole};
+const drawTrip=()=>{const t=TRIPS[td+"-"+tw];
+  for(const b of sec.querySelectorAll("[data-days]"))b.setAttribute("aria-pressed",b.dataset.days===td);
+  for(const b of sec.querySelectorAll("[data-who]"))b.setAttribute("aria-pressed",b.dataset.who===tw);
+  if(!t){box.innerHTML=`<p class="tlead">${tw==="pet"?"寵物友善的店目前只排得出兩天一夜。":"這個行程還沒排。"}</p><p class="tcopy"><button type="button" data-days="2">看兩天一夜</button></p>`;
+    const pr=D.filter(isPet);if(tw==="pet"&&pr.length)showMap(pr,"寵物友善",true);return}
+  let h=`<p class="tlead">${sg(t.lead)}</p>`;
+  if(t.stay){const sd=t.stay[1]&&row1(t.stay[1]);h+=`<p class="tstay"><span>住宿</span><span>${sg(t.stay[0])}${sd?`　<a href="https://www.instagram.com/p/${sd[6]}/" target="_blank" rel="noopener">影片 ↗</a>`:""}</span></p>`}
+  t.days.forEach((day,i)=>{const rows=dayRows(day);
+    h+=`<div class="tday"><div class="tdh"><h3>Day ${i+1}<small>${esc(day[0])}</small></h3><span class="tda"><button type="button" data-tday="${i}">看地圖</button><a href="${route(rows)}" target="_blank" rel="noopener">整天路線 ↗</a></span></div><ol class="tst">`;
+    for(const [when,name,note] of day[1]){const d=row1(name);if(!d)continue;
+      const ti=TT[d[2]]||"",info=[note||"",closed(d)].filter(Boolean).join("｜");
+      h+=`<li><span class="tt">${esc(when)}</span><div><p class="tn"><span class="sg">${esc(SHOW[d[2]]||d[2])}</span>${isPet(d)?`<span class="tpet">寵物友善</span>`:""}</p>${ti?`<p class="tr">${sg(ti)}</p>`:""}${info?`<p class="ti">${sg(info)}</p>`:""}<p class="tln"><a href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener">影片 ↗</a><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖 ↗</a></p></div></li>`}
+    h+=`</ol></div>`});
+  h+=`<p class="tcopy"><button type="button" data-tcopy>複製這個行程的網址</button><span id="tcopied" role="status"></span></p>`;
+  box.innerHTML=h;
+  showMap(tripRows(t),"整趟",true)};
+const tripUrl=()=>location.origin+location.pathname+"#"+td+"-"+tw;
+const copyText=async x=>{try{await navigator.clipboard.writeText(x);return true}catch(e){const t=document.createElement("textarea");t.value=x;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();return ok}};
+sec.addEventListener("click",async e=>{
+  const a=e.target.closest("[data-days]"),w=e.target.closest("[data-who]");
+  if(a||w){if(a)td=a.dataset.days;if(w)tw=w.dataset.who;try{history.replaceState(null,"","#"+td+"-"+tw)}catch(e){}if(D.length)drawTrip();return}
+  const m=e.target.closest("[data-tday]");
+  if(m){const t=TRIPS[td+"-"+tw];if(!t)return;const i=+m.dataset.tday,day=t.days[i];showMap(dayRows(day),`Day ${i+1} ${day[0]}`,false);$("#tmap").scrollIntoView();return}
+  if(e.target.closest("[data-tcopy]")){const ok=await copyText(tripUrl());const o=$("#tcopied");if(o)o.textContent=ok?"網址已複製，貼給朋友就好":"網址："+tripUrl()}});
+$("#mapall").addEventListener("click",()=>{const t=TRIPS[td+"-"+tw];if(t)showMap(tripRows(t),"整趟",true)});
+// 網址可以直接指定行程：…/trip/#3-kids（舊的 #trip-3-kids 也可以）
+const fromHash=()=>{const m=/^#(?:trip-)?([23])-(couple|family|kids|pet)$/.exec(location.hash);if(m){td=m[1];tw=m[2]}};
+addEventListener("hashchange",()=>{fromHash();if(D.length)drawTrip()});
+fromHash();
+// 從懶人包讀店家資料（D、TT、SHOW、GEO、NOTE）和營業時間查詢日
+fetch("../index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(s=>{
+  const get=re=>{const m=s.match(re);if(!m)throw new Error("懶人包資料格式變了");return Function('"use strict";return ('+m[1]+")")()};
+  D=get(/const D=(\[[\s\S]*?\n\]);/);TT=get(/const TT=(\{[\s\S]*?\});/);SHOW=get(/const SHOW=(\{[\s\S]*?\});/);GEO=get(/const GEO=(\{.*?\});/);
+  try{NOTE=get(/const NOTE=(\{[\s\S]*?\});/)}catch(e){}
+  const hm=s.match(/營業時間依 Google 地圖（[^）]*查詢）/);if(hm)$("#hrs").textContent=hm[0];
+  drawTrip()}).catch(()=>{box.innerHTML=`<p class="err">行程沒有載入成功，請重新整理，或先看 <a href="../">花東好吃好玩懶人包</a>。</p>`;MAPF.innerHTML=""});
+}
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// 讀 index.html 裡的資料（D、TT、SHOW、DISP、GEO、AREAS）
+// 讀 index.html 裡的資料（D、TT、SHOW、DISP、GEO、AREAS、NOTE）
 const fs=require("fs"),path=require("path");
 const ROOT=path.join(__dirname,"..");
 function load(file=path.join(ROOT,"index.html")){
@@ -12,6 +12,12 @@ function load(file=path.join(ROOT,"index.html")){
     DISP:ev(get(/const DISP=(\{[^}]*\});/,"DISP")),
     GEO:ev(get(/const GEO=(\{.*?\});/,"GEO")),
     AREAS:ev(get(/const AREAS=(\[.*?\]);/,"AREAS")),
-    TRIPS:(m=>m?ev(m[1]):{})(s.match(/const TRIPS=(\{[\s\S]*?\n\});/))};
+    NOTE:(m=>m?ev(m[1]):{})(s.match(/const NOTE=(\{[\s\S]*?\});/))};
 }
-module.exports={ROOT,load};
+// 「花蓮怎麼玩」行程（trip/index.html 的 TRIPS）
+function loadTrips(file=path.join(ROOT,"trip","index.html")){
+  if(!fs.existsSync(file))return {t:"",TRIPS:{}};
+  const t=fs.readFileSync(file,"utf8"),m=t.match(/const TRIPS=(\{[\s\S]*?\n\});/);
+  return {t,TRIPS:m?Function('"use strict";return ('+m[1]+")")():{}};
+}
+module.exports={ROOT,load,loadTrips};
