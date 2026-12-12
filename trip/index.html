@@ -26,23 +26,30 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* 開頭 */
-.hero{padding-top:clamp(12px,3vw,32px);padding-bottom:clamp(20px,4vw,36px)}
-.back{margin:0 0 clamp(24px,6vw,56px);font-size:14px}
+.hero{padding-top:clamp(8px,3vw,32px);padding-bottom:clamp(16px,4vw,36px)}
+.back{margin:0 0 clamp(12px,4vw,48px);font-size:14px}
 .back a{color:var(--acc);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.hero .tag{font-size:14px;color:var(--acc);font-weight:500;letter-spacing:.1em;margin:0 0 18px}
+.hero .tag{font-size:14px;color:var(--acc);font-weight:500;letter-spacing:.1em;margin:0 0 12px}
 .hero h1{margin:0;font-size:min(52px,max(34px,7vw),calc((100vw - 2*var(--g)) / 9.6));line-height:1.1;font-weight:300;letter-spacing:.02em}
 .hero h1 b{font-weight:700;color:var(--acc)}
 
 /* 選項：1 天數 → 2 跟誰去 → 3 附加 → 4 想玩的地點 */
 .trip{padding-bottom:clamp(28px,5vw,48px)}
-.step{margin:0 0 16px}
-.sl{margin:0 0 8px;font-size:15px;font-weight:500}
+.step{margin:0 0 14px}
+.sl{margin:0 0 6px;font-size:15px;font-weight:500}
 .sl b{display:inline-block;min-width:1.5em;color:var(--acc);font-weight:700}
 .sl small{margin-left:8px;font-size:13px;font-weight:400;color:var(--sub)}
 .tsel{display:flex;gap:6px;flex-wrap:wrap}
 .tsel button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;min-height:40px;padding:0 clamp(11px,4vw,16px);font-size:min(15px,calc((100vw - 2*var(--g) - 8*clamp(11px,4vw,16px) - 32px) / 10.4))}
 .tsel button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:500}
+.go{margin:20px 0 0}
+.go button{width:100%;min-height:50px;border:0;border-radius:99px;background:var(--acc);color:#fff;font-size:17px;font-weight:500;letter-spacing:.06em}
+.go button:hover{background:#084aa8}
+.gomsg{margin:8px 0 0;font-size:14px;color:#b4261a;text-align:center}
+.gomsg:empty{display:none}
+#tripbox{scroll-margin-top:12px}
 .hint{margin:22px 0 0;padding:14px 16px;border-radius:12px;background:var(--soft);font-size:min(15px,calc((100vw - 2*var(--g) - 34px) / 21.6));color:var(--sub)}
+.hint button{margin-top:10px;min-height:40px;padding:0 18px;border-radius:99px;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-size:14px;font-weight:500}
 
 /* 行程 */
 .tstay{margin:22px 0 0;font-size:min(14px,calc((100vw - 2*var(--g)) / 24.6));display:flex;gap:8px;align-items:baseline}
@@ -58,6 +65,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .tst li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:0 10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .tst .tt{font-size:14px;color:var(--acc);font-weight:500;padding-top:2px;white-space:nowrap}
 .tst .tn{margin:0;font-size:16px;font-weight:700;line-height:1.5}
+.tst .tn>.sg{white-space:nowrap}
 .tst .tr,.tst .ti{margin:2px 0 0;font-size:min(14px,calc((100vw - 2*var(--g) - 78px) / 19.5));color:var(--sub)}
 .tst .tr+.ti,.tst .ti+.ti{margin-top:0}
 .tst .tln{margin:2px 0 0;font-size:13px;display:flex;gap:16px}
@@ -116,7 +124,8 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
   <div class="step"><p class="sl"><b>2</b>跟誰去</p><div class="tsel" data-k="who"><button type="button" data-v="solo" aria-pressed="false">獨旅</button><button type="button" data-v="couple" aria-pressed="false">情侶</button><button type="button" data-v="family" aria-pressed="false">家人</button><button type="button" data-v="kids" aria-pressed="false">親子</button></div></div>
   <div class="step"><p class="sl"><b>3</b>附加<small>可不選</small></p><div class="tsel" data-k="add"><button type="button" data-v="pet" aria-pressed="false">寵物友善</button><button type="button" data-v="diy" aria-pressed="false">手作體驗</button></div></div>
   <div class="step"><p class="sl"><b>4</b>想玩的地點<small>可複選</small></p><div class="tsel" data-k="area" id="areas"></div></div>
-  <div id="tripbox" aria-live="polite"><p class="hint">行程載入中…</p></div>
+  <div class="go"><button type="button" id="gobtn">列出行程</button><p class="gomsg" id="gomsg" role="status"></p></div>
+  <div id="tripbox" aria-live="polite"></div>
 </main>
 
 <section class="w tmap" id="tmap" aria-label="行程地圖">
@@ -184,7 +193,7 @@ const units=s=>[...String(s)].reduce((n,c)=>n+(/[⺀-￯]/.test(c)?1:c===" "?.3:
 const pack=(items,max)=>{const out=[];let cur="";for(const x of items){const t=cur?cur+"｜"+x:x;if(cur&&units(t)>max){out.push(cur);cur=x}else cur=t}if(cur)out.push(cur);return out};
 
 const box=$("#tripbox"),sec=$("#trip"),MAPF=$("#mapframe");
-let D=[],TT={},SHOW={},GEO={},NOTE={},AREAS=[],DISP={},SLUG={},ready=false,lastPlan=null;
+let D=[],TT={},SHOW={},GEO={},NOTE={},AREAS=[],DISP={},SLUG={},ready=false,shown=false,lastPlan=null;
 const st={days:"",who:"",add:new Set(),area:new Set()};
 const isPet=d=>/寵物友善/.test([d[3],d[4],d[5],NOTE[d[2]]||""].join(" "));
 const txt=d=>[d[3],d[4],d[5],d[8]].join(" ");
@@ -229,6 +238,7 @@ const partition=(A,n,w)=>{const m=A.length;
     if(!best||k[0]<best.k[0]||k[0]===best.k[0]&&k[1]<best.k[1])best={k,g}}
   return best.g};
 const gi=a=>GEO_ORDER.indexOf(a);
+const missing=()=>[!st.days&&"天數",!st.who&&"跟誰去",!st.area.size&&"想玩的地點"].filter(Boolean);
 const makePlan=()=>{
   const n=+st.days,who=st.who,pet=st.add.has("pet"),diy=st.add.has("diy");
   const sel=GEO_ORDER.filter(a=>st.area.has(SLUG[a]));
@@ -277,15 +287,19 @@ const stopHtml=(s,d,pet)=>{
   if(!d)return `<li class="tno"><span class="tt">${SLOTNAME[s]}</span><p class="tr">${pet?"還沒有寵物友善的店":s==="H"?"附近沒有手作體驗":"附近沒有符合的店"}</p></li>`;
   const ti=title(d),inf=info(d);
   return `<li><span class="tt">${SLOTNAME[s]}</span><div><p class="tn"><span class="sg">${esc(SHOW[d[2]]||d[2])}</span>${isPet(d)?`<span class="tpet">寵物友善</span>`:""}</p>${ti?`<p class="tr">${sg(ti)}</p>`:""}${inf.map(x=>`<p class="ti">${sg(x)}</p>`).join("")}<p class="tln"><a href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener">影片 ↗</a><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖 ↗</a></p></div></li>`};
+const fitNames=()=>{for(const el of box.querySelectorAll(".tn>.sg")){el.style.fontSize="";const room=el.parentElement.clientWidth,wid=el.scrollWidth;if(wid>room)el.style.fontSize=Math.floor(16*room/wid*.97)+"px"}};
+addEventListener("resize",fitNames);
 const dayName=day=>{const a=[...new Set(day.picks.filter(x=>x[1]).map(x=>x[1][0]))];return (a.length?a:day.areas).sort((x,y)=>gi(x)-gi(y)).map(x=>DAYNAME[x]||x).join("・")};
 const render=()=>{
   for(const g of sec.querySelectorAll(".tsel[data-k]")){const k=g.dataset.k;
     for(const b of g.querySelectorAll("button"))b.setAttribute("aria-pressed",String(k==="add"||k==="area"?st[k].has(b.dataset.v):st[k]===b.dataset.v))}
   if(!ready)return;
-  if(!st.days||!st.who||!st.area.size){lastPlan=null;box.innerHTML=`<p class="hint">${sg("選好天數、跟誰去、想玩的地點，就會排出行程")}</p>`;showMap(null,`全部 ${D.length} 個地點`,true);return}
+  if(missing().length)$("#gomsg").textContent="";
+  if(!shown||missing().length){lastPlan=null;box.innerHTML=shown?`<p class="hint">${sg("還沒選："+missing().join("、"))}</p>`:"";showMap(null,`全部 ${D.length} 個地點`,true);return}
   const p=makePlan();lastPlan=p;
   if(p.none){const pa=[...new Set(D.filter(d=>cls(d)&&isPet(d)).map(d=>d[0]))].sort((x,y)=>gi(x)-gi(y)).map(a=>DAYNAME[a]||a);
-    box.innerHTML=`<p class="hint">${sg(p.pet?"寵物友善的店目前在："+pa.join("、"):"這些地點還沒有符合的店，多選幾個地點看看")}</p>`;showMap(null,`全部 ${D.length} 個地點`,true);return}
+    const ps=[...new Set(D.filter(d=>cls(d)&&isPet(d)).map(d=>SLUG[d[0]]))].filter(Boolean).join(",");
+    box.innerHTML=`<p class="hint">${sg(p.pet?"選的地點還沒有寵物友善的店，寵物友善的店目前在："+pa.join("、"):"這些地點還沒有符合的店，多選幾個地點看看")}${p.pet&&ps?`<br><button type="button" data-setarea="${ps}">改選${esc(pa.join("、"))}</button>`:""}</p>`;showMap(null,`全部 ${D.length} 個地點`,true);return}
   let h="";
   if(p.stay){const sv=p.stay,nm=/天兩夜|一夜/.test(sv[2])?String(sv[7]).split(" ")[0]:(SHOW[sv[2]]||sv[2]);
     h+=`<p class="tstay"><span>住宿</span><span><span class="sg">${esc((DAYNAME[sv[0]]||sv[0])+"・"+nm)}</span>${isPet(sv)?`<span class="tpet">寵物友善</span>`:""}　<a href="https://www.instagram.com/p/${sv[6]}/" target="_blank" rel="noopener">影片 ↗</a></span></p>`}
@@ -294,7 +308,7 @@ const render=()=>{
     h+=day.picks.map(([s,d])=>stopHtml(s,d,p.pet)).join("")+`</ol></div>`});
   if(!p.pet&&p.days.some(x=>x.picks.some(y=>!y[1])))h+=`<p class="tmore">多選幾個地點，行程會更完整</p>`;
   h+=`<p class="tcopy"><button type="button" data-tcopy>複製這個行程的網址</button><span id="tcopied" role="status"></span></p>`;
-  box.innerHTML=h;
+  box.innerHTML=h;fitNames();
   showMap(planRows(p),"整趟",true)};
 
 // 網址記住選項：#days=2&who=couple&add=pet,diy&area=hualien-city,shoufeng
@@ -315,11 +329,15 @@ sec.addEventListener("click",async e=>{
   if(b){const k=b.closest(".tsel").dataset.k,v=b.dataset.v;
     if(k==="add"||k==="area"){st[k].has(v)?st[k].delete(v):st[k].add(v)}else st[k]=v;
     save();render();return}
+  if(e.target.closest("#gobtn")){const miss=missing();
+    if(miss.length){$("#gomsg").textContent="還沒選："+miss.join("、");const k={"天數":"days","跟誰去":"who","想玩的地點":"area"}[miss[0]];sec.querySelector(`.tsel[data-k="${k}"]`).closest(".step").scrollIntoView({behavior:"smooth",block:"center"});return}
+    $("#gomsg").textContent="";shown=true;render();box.scrollIntoView({behavior:"smooth",block:"start"});return}
+  const sa=e.target.closest("[data-setarea]");if(sa){st.area=new Set(sa.dataset.setarea.split(","));save();render();box.scrollIntoView({behavior:"smooth",block:"start"});return}
   const m=e.target.closest("[data-tday]");
   if(m&&lastPlan&&lastPlan.days){const i=+m.dataset.tday,day=lastPlan.days[i];showMap(day.picks.map(x=>x[1]).filter(Boolean),`Day ${i+1} ${dayName(day)}`,false);$("#tmap").scrollIntoView();return}
   if(e.target.closest("[data-tcopy]")){const u=location.origin+location.pathname+toHash(),ok=await copyText(u),o=$("#tcopied");if(o)o.textContent=ok?"網址已複製，貼給朋友就好":"網址："+u}});
 $("#mapall").addEventListener("click",()=>{if(lastPlan&&lastPlan.days)showMap(planRows(lastPlan),"整趟",true)});
-addEventListener("hashchange",()=>{if(!ready)return;fromHash();render()});
+addEventListener("hashchange",()=>{if(!ready)return;fromHash();if(!missing().length)shown=true;render()});
 
 // 從懶人包讀店家資料（D、TT、SHOW、GEO、NOTE、AREAS、DISP、slug）和營業時間查詢日
 fetch("../index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(s=>{
@@ -329,7 +347,7 @@ fetch("../index.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.st
   try{NOTE=get(/const NOTE=(\{[\s\S]*?\});/)}catch(e){}
   const hm=s.match(/營業時間依 Google 地圖（[^）]*查詢）/);if(hm)$("#hrs").textContent=hm[0];
   $("#areas").innerHTML=AREAS.filter(a=>SLUG[a[0]]&&D.some(d=>d[0]===a[0]&&(cls(d)||isStay(d)))).map(a=>`<button type="button" data-v="${SLUG[a[0]]}" aria-pressed="false">${esc(DISP[a[0]]||a[0])}</button>`).join("");
-  ready=true;fromHash();render()}).catch(()=>{box.innerHTML=`<p class="err">行程沒有載入成功，請重新整理，或先看 <a href="../">花東好吃好玩懶人包</a>。</p>`;MAPF.innerHTML=""});
+  ready=true;fromHash();if(!missing().length){shown=true;render();box.scrollIntoView({block:"start"})}else render()}).catch(()=>{box.innerHTML=`<p class="err">行程沒有載入成功，請重新整理，或先看 <a href="../">花東好吃好玩懶人包</a>。</p>`;MAPF.innerHTML=""});
 render();
 }
 </script>
