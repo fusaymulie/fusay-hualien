@@ -45,6 +45,14 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .go{margin:20px 0 0}
 .go button{width:100%;min-height:50px;border:0;border-radius:99px;background:var(--acc);color:#fff;font-size:17px;font-weight:500;letter-spacing:.06em}
 .go button:hover{background:#084aa8}
+.reset{display:block;margin:8px auto 0;min-height:40px;padding:0 12px;border:0;background:none;color:var(--acc);font-size:14px}
+.reset[hidden]{display:none}
+.tsum{margin:22px 0 0;padding:12px 16px;border-radius:12px;background:var(--soft);font-size:min(14px,calc((100vw - 2*var(--g) - 34px) / 20.5))}
+.tsum b{color:var(--acc);font-weight:500;margin-right:8px}
+.tsum span.sg{color:var(--ink)}
+.tsum .ar{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:baseline;margin:4px 0 0}
+.tsum .ar b{margin-right:2px}
+.tsum .ar i{font-style:normal;padding:0 8px;border-radius:6px;background:#fff;color:var(--ink);font-size:13px;line-height:1.8}
 .gomsg{margin:8px 0 0;font-size:14px;color:#b4261a;text-align:center}
 .gomsg:empty{display:none}
 #tripbox{scroll-margin-top:12px}
@@ -124,7 +132,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
   <div class="step"><p class="sl"><b>2</b>跟誰去</p><div class="tsel" data-k="who"><button type="button" data-v="solo" aria-pressed="false">獨旅</button><button type="button" data-v="couple" aria-pressed="false">情侶</button><button type="button" data-v="family" aria-pressed="false">家人</button><button type="button" data-v="kids" aria-pressed="false">親子</button></div></div>
   <div class="step"><p class="sl"><b>3</b>附加<small>可不選</small></p><div class="tsel" data-k="add"><button type="button" data-v="pet" aria-pressed="false">寵物友善</button><button type="button" data-v="diy" aria-pressed="false">手作體驗</button></div></div>
   <div class="step"><p class="sl"><b>4</b>想玩的地點<small>可複選</small></p><div class="tsel" data-k="area" id="areas"></div></div>
-  <div class="go"><button type="button" id="gobtn">列出行程</button><p class="gomsg" id="gomsg" role="status"></p></div>
+  <div class="go"><button type="button" id="gobtn">列出行程</button><p class="gomsg" id="gomsg" role="status"></p><button type="button" class="reset" id="reset" hidden>全部重選</button></div>
   <div id="tripbox" aria-live="polite"></div>
 </main>
 
@@ -176,6 +184,7 @@ const NO={solo:/成團|人以上|一鍋兩吃|聚餐|包棟民宿/,couple:/成�
 const GEO_ORDER=["宜蘭","新城","花蓮市","吉安","壽豐","鳳林","光復","豐濱","台東海線","玉里","瑞穗"];
 const DAYNAME={"花蓮市":"花蓮市區"};
 const SLOTNAME={B:"早午餐",H:"手作體驗",T:"下午茶",N:"晚餐"};
+const DAYSNAME={"2":"兩天一夜","3":"三天兩夜"},WHONAME={solo:"獨旅",couple:"情侶",family:"家人",kids:"親子"},ADDNAME={pet:"寵物友善",diy:"手作體驗"};
 const MAPID="1INpgEJyRtScU0J1-ZKse6Rs6JO_BvVI";
 
 const $=s=>document.querySelector(s);
@@ -293,14 +302,15 @@ const dayName=day=>{const a=[...new Set(day.picks.filter(x=>x[1]).map(x=>x[1][0]
 const render=()=>{
   for(const g of sec.querySelectorAll(".tsel[data-k]")){const k=g.dataset.k;
     for(const b of g.querySelectorAll("button"))b.setAttribute("aria-pressed",String(k==="add"||k==="area"?st[k].has(b.dataset.v):st[k]===b.dataset.v))}
+  $("#reset").hidden=!(st.days||st.who||st.add.size||st.area.size);
   if(!ready)return;
   if(missing().length)$("#gomsg").textContent="";
   if(!shown||missing().length){lastPlan=null;box.innerHTML=shown?`<p class="hint">${sg("還沒選："+missing().join("、"))}</p>`:"";showMap(null,`全部 ${D.length} 個地點`,true);return}
   const p=makePlan();lastPlan=p;
   if(p.none){const pa=[...new Set(D.filter(d=>cls(d)&&isPet(d)).map(d=>d[0]))].sort((x,y)=>gi(x)-gi(y)).map(a=>DAYNAME[a]||a);
-    const ps=[...new Set(D.filter(d=>cls(d)&&isPet(d)).map(d=>SLUG[d[0]]))].filter(Boolean).join(",");
-    box.innerHTML=`<p class="hint">${sg(p.pet?"選的地點還沒有寵物友善的店，寵物友善的店目前在："+pa.join("、"):"這些地點還沒有符合的店，多選幾個地點看看")}${p.pet&&ps?`<br><button type="button" data-setarea="${ps}">改選${esc(pa.join("、"))}</button>`:""}</p>`;showMap(null,`全部 ${D.length} 個地點`,true);return}
-  let h="";
+    box.innerHTML=`<p class="hint">${p.pet?`${sg("選的地點還沒有寵物友善的店")}<br>${sg("寵物友善的店目前在："+pa.join("、"))}`:sg("選的地點還沒有符合的店")}</p>`;showMap(null,`全部 ${D.length} 個地點`,true);return}
+  const areaNames=AREAS.filter(a=>st.area.has(SLUG[a[0]])).map(a=>DISP[a[0]]||a[0]);
+  let h=`<div class="tsum"><p style="margin:0"><b>你選的</b><span class="sg">${esc([DAYSNAME[st.days],WHONAME[st.who],...["pet","diy"].filter(x=>st.add.has(x)).map(x=>ADDNAME[x])].join("・"))}</span></p><p class="ar"><b>地點</b>${areaNames.map(a=>`<i>${esc(a)}</i>`).join("")}</p></div>`;
   if(p.stay){const sv=p.stay,nm=/天兩夜|一夜/.test(sv[2])?String(sv[7]).split(" ")[0]:(SHOW[sv[2]]||sv[2]);
     h+=`<p class="tstay"><span>住宿</span><span><span class="sg">${esc((DAYNAME[sv[0]]||sv[0])+"・"+nm)}</span>${isPet(sv)?`<span class="tpet">寵物友善</span>`:""}　<a href="https://www.instagram.com/p/${sv[6]}/" target="_blank" rel="noopener">影片 ↗</a></span></p>`}
   p.days.forEach((day,i)=>{const rows=day.picks.map(x=>x[1]).filter(Boolean);
@@ -332,7 +342,7 @@ sec.addEventListener("click",async e=>{
   if(e.target.closest("#gobtn")){const miss=missing();
     if(miss.length){$("#gomsg").textContent="還沒選："+miss.join("、");const k={"天數":"days","跟誰去":"who","想玩的地點":"area"}[miss[0]];sec.querySelector(`.tsel[data-k="${k}"]`).closest(".step").scrollIntoView({behavior:"smooth",block:"center"});return}
     $("#gomsg").textContent="";shown=true;render();box.scrollIntoView({behavior:"smooth",block:"start"});return}
-  const sa=e.target.closest("[data-setarea]");if(sa){st.area=new Set(sa.dataset.setarea.split(","));save();render();box.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(e.target.closest("#reset")){st.days="";st.who="";st.add=new Set();st.area=new Set();shown=false;$("#gomsg").textContent="";save();render();sec.scrollIntoView({behavior:"smooth",block:"start"});return}
   const m=e.target.closest("[data-tday]");
   if(m&&lastPlan&&lastPlan.days){const i=+m.dataset.tday,day=lastPlan.days[i];showMap(day.picks.map(x=>x[1]).filter(Boolean),`Day ${i+1} ${dayName(day)}`,false);$("#tmap").scrollIntoView();return}
   if(e.target.closest("[data-tcopy]")){const u=location.origin+location.pathname+toHash(),ok=await copyText(u),o=$("#tcopied");if(o)o.textContent=ok?"網址已複製，貼給朋友就好":"網址："+u}});
