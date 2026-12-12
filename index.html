@@ -154,6 +154,8 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .it{display:grid;grid-template-columns:3.2em minmax(0,1fr);grid-template-areas:"n t" "n b";gap:0 6px;padding:22px 0;border-bottom:1px solid var(--line)}
 .it>.n{grid-area:n}.it>h3{grid-area:t}.it>.bd{grid-area:b}.it>.reel{grid-area:r}
 .n{font-size:12px;letter-spacing:.04em;color:var(--acc);font-weight:700;padding-top:5px;font-variant-numeric:tabular-nums}
+/* 遊程推薦：前面的鄉鎮地名大一點（台11線的站號維持小字） */
+.n.place{font-size:16px;letter-spacing:.06em;padding-top:2px}
 .sp{margin:24px 0 0;font-size:14px;color:var(--acc);font-weight:700;letter-spacing:.08em}
 .rl{display:flex;gap:14px;flex-wrap:wrap}
 .it h3{margin:0;font-size:18px;font-weight:500;line-height:1.45}
@@ -364,7 +366,7 @@ const sg=s=>{s=s.replace(BRK,"$1\u0001");const t=[];let c="",dp=0;const put=()=>
   put();return t.join("")};
 const row=(d,lab,over)=>{const v=fv(d);const t=over?"":(TT[d[2]]||""),nm=over||SHOW[d[2]]||d[2];
   const reel=(!EMBED||NOEMBED.has(d[6]))?`<a class="reel rl0" href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener"><span>觀看Fusay<br>影片介紹🎬</span></a>`:`<div class="reel"><iframe loading="lazy" title="${esc(nm)} Reels" src="https://www.instagram.com/reel/${d[6]}/embed/" scrolling="no" allowtransparency="true" tabindex="-1"></iframe><a class="reel-go" href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener" aria-label="在 Instagram 觀看${esc(nm)}影片"></a></div>`;
-  return `<article class="it wr${lab==null?" nl":""}">${lab!=null?`<span class="n">${lab}</span>`:""}
+  return `<article class="it wr${lab==null?" nl":""}">${lab!=null?`<span class="n${/^\d+$/.test(lab)?"":" place"}">${lab}</span>`:""}
   <h3>${t?`<span class="tl">${esc(t)}</span> `:""}<span class="nm">${esc(nm)}</span></h3><div class="bd">
   ${d[8]?`<p class="h"><span>營業</span><span class="hv">${sg(d[8])}</span></p>`:""}
   <p class="h"><span>推薦</span><span class="hv">${sg(d[4])}</span></p>
