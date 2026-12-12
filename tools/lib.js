@@ -14,10 +14,10 @@ function load(file=path.join(ROOT,"index.html")){
     AREAS:ev(get(/const AREAS=(\[.*?\]);/,"AREAS")),
     NOTE:(m=>m?ev(m[1]):{})(s.match(/const NOTE=(\{[\s\S]*?\});/))};
 }
-// 「花蓮怎麼玩」行程（trip/index.html 的 TRIPS）
+// 「花蓮怎麼玩」行程規劃（trip/index.html）：FIX 時段例外、LIKE 跟誰去先排的店
 function loadTrips(file=path.join(ROOT,"trip","index.html")){
-  if(!fs.existsSync(file))return {t:"",TRIPS:{}};
-  const t=fs.readFileSync(file,"utf8"),m=t.match(/const TRIPS=(\{[\s\S]*?\n\});/);
-  return {t,TRIPS:m?Function('"use strict";return ('+m[1]+")")():{}};
+  if(!fs.existsSync(file))return {t:"",FIX:{},LIKE:{}};
+  const t=fs.readFileSync(file,"utf8"),ev=m=>m?Function('"use strict";return ('+m[1]+")")():{};
+  return {t,FIX:ev(t.match(/const FIX=(\{[\s\S]*?\});/)),LIKE:ev(t.match(/const LIKE=(\{[\s\S]*?\n\});/))};
 }
 module.exports={ROOT,load,loadTrips};
