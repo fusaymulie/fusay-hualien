@@ -9,8 +9,10 @@ D.forEach((d,i)=>{const n=`第 ${i+1} 列（${d&&d[2]}）`;
   if(!d[2]||!d[7])errs.push(n+"缺店名或 Google 搜尋字");
   if(names.has(d[2]))errs.push(n+"店名重複");names.add(d[2]);
   if(!GEO[d[7]])warn.push(n+"沒有座標，地圖放大時會略過");});
-const tm=s.match(/const TOURS=(\[[\s\S]*?\])\.map/);
-if(tm)Function("return "+tm[1])().forEach(t=>{if(!names.has(t[0]))errs.push("遊程找不到店名："+t[0])});
+// 遊程推薦（TOURS）、三天兩夜怎麼玩（TRIP3）：店名都要在 D 裡
+for(const [k,label] of [["TOURS","遊程推薦"],["TRIP3","三天兩夜怎麼玩"]]){const tm=s.match(new RegExp(`const ${k}=(\\[[\\s\\S]*?\\])\\.map`));
+  if(!tm){errs.push(`找不到 ${k}（${label}）`);continue}
+  Function("return "+tm[1])().forEach(t=>{if(!names.has(t[0]))errs.push(label+"找不到店名："+t[0])})}
 // 花蓮怎麼玩（trip/index.html）：FIX、LIKE 裡的店名都要在 D 裡（店名改了要一起改）
 for(const n of Object.keys(FIX))if(!names.has(n))errs.push("行程規劃 FIX 找不到店名："+n);
 for(const [k,list] of Object.entries(LIKE))for(const n of list)if(!names.has(n))errs.push(`行程規劃 LIKE.${k} 找不到店名：`+n);

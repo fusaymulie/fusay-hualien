@@ -154,8 +154,6 @@ if(MAP_ID){const f=document.getElementById("mapframe");f.innerHTML=`<iframe titl
 .it{display:grid;grid-template-columns:3.2em minmax(0,1fr);grid-template-areas:"n t" "n b";gap:0 6px;padding:22px 0;border-bottom:1px solid var(--line)}
 .it>.n{grid-area:n}.it>h3{grid-area:t}.it>.bd{grid-area:b}.it>.reel{grid-area:r}
 .n{font-size:12px;letter-spacing:.04em;color:var(--acc);font-weight:700;padding-top:5px;font-variant-numeric:tabular-nums}
-/* 遊程推薦：前面的鄉鎮地名大一點（台11線的站號維持小字） */
-.n.place{font-size:16px;letter-spacing:.06em;padding-top:2px}
 .sp{margin:24px 0 0;font-size:14px;color:var(--acc);font-weight:700;letter-spacing:.08em}
 .rl{display:flex;gap:14px;flex-wrap:wrap}
 .it h3{margin:0;font-size:18px;font-weight:500;line-height:1.45}
@@ -340,13 +338,19 @@ const NS=a=>a.sort((x,y)=>(GEO[y[7]]||[0])[0]-(GEO[x[7]]||[0])[0]);
 const T11G=[["壽豐",NS(D.filter(d=>d[0]==="壽豐"&&(GEO[d[7]]||[0,0])[1]>121.58))],["豐濱",NS(D.filter(d=>d[0]==="豐濱"))],["長濱",NS(D.filter(d=>d[0]==="台東海線"&&/長濱/.test(d[5])))],["成功",NS(D.filter(d=>/成功鎮/.test(d[5])))]];
 const T11=T11G.flatMap(g=>g[1]);
 const routeLinks=(list,one)=>{const ch=[];for(let i=0;i<list.length;i+=10)ch.push(list.slice(i,i+10));return ch.map((c,i)=>`<a href="${route(c)}" target="_blank" rel="noopener">${ch.length>1?`Google 地圖 ${i*10+1}–${i*10+c.length} ↗`:one}</a>`).join("")};
-const TOURS=[["里艾廚房 LIAY Kitchen","豐濱","靜浦部落 月光餐桌"],["磯崎慢旅","豐濱","磯崎慢旅"],["大竹子走部落 燻食餐桌","新城","大竹子走部落 燻食餐桌"],["吉安黃豆之旅三部曲","吉安","吉安黃豆之旅三部曲"],["馬立雲部落 療癒草藥手作","瑞穗","馬立雲部落 療癒草藥手作"],["台東長濱三天兩夜","台東","台東長濱三天兩夜怎麼玩"],["蓋亞那工作坊 Kaiana","台東","台東崁頂部落 月光餐桌"],["重安部落","台東","台東重安部落 海派野溪玩家"],["你沒玩過的豐濱","豐濱","你沒玩過的豐濱"],["壽豐三天兩夜","壽豐","壽豐三天兩夜怎麼玩"]].map(([n,a,o])=>[D.find(d=>d[2]===n),a,o]);
-// 分頁：光復、花蓮市區、吉安、台11線、遊程推薦，其他照原本順序
+// 遊程推薦、三天兩夜怎麼玩：[店名, 地名, 顯示名稱]。同一個地名放在一起，地名由北到南；地名會變成大標題
+const TOURS=[["大竹子走部落 燻食餐桌","新城","大竹子走部落 燻食餐桌"],["吉安黃豆之旅三部曲","吉安","吉安黃豆之旅三部曲"],["里艾廚房 LIAY Kitchen","豐濱","靜浦部落 月光餐桌"],["磯崎慢旅","豐濱","磯崎慢旅"],["你沒玩過的豐濱","豐濱","你沒玩過的豐濱"],["馬立雲部落 療癒草藥手作","瑞穗","馬立雲部落 療癒草藥手作"],["蓋亞那工作坊 Kaiana","台東","台東崁頂部落 月光餐桌"],["重安部落","台東","台東重安部落 海派野溪玩家"]].map(([n,a,o])=>[D.find(d=>d[2]===n),a,o]);
+const TRIP3=[["壽豐三天兩夜","壽豐","壽豐三天兩夜怎麼玩"],["台東長濱三天兩夜","台東","台東長濱三天兩夜怎麼玩"]].map(([n,a,o])=>[D.find(d=>d[2]===n),a,o]);
+const THEME={"route-11":"台11線🌊","tours":"遊程推薦","3d2n":"三天兩夜怎麼玩"};
+// 依地名分組：地名當大標題，下面列這個地名的遊程
+const byPlace=list=>{const g=new Map();for(const x of list)g.set(x[1],[...(g.get(x[1])||[]),x]);
+  return [...g].map(([p,l])=>`<p class="sp grp">${esc(p)}</p>`+l.map(([d,,o])=>row(d,null,o)).join("")).join("")};
+// 分頁：光復、花蓮市區、吉安、台11線、遊程推薦、三天兩夜怎麼玩，其他照原本順序
 const FIRST=["光復","花蓮市","吉安"];
-const TABS=[...FIRST.map(a=>[slug[a],a]),["route-11",""],["tours",""],...AREAS.map(x=>x[0]).filter(a=>!FIRST.includes(a)).map(a=>[slug[a],a])];
+const TABS=[...FIRST.map(a=>[slug[a],a]),["route-11",""],["tours",""],["3d2n",""],...AREAS.map(x=>x[0]).filter(a=>!FIRST.includes(a)).map(a=>[slug[a],a])];
 const TK=TABS.map(x=>x[0]),ALIAS={"changbin":"taitung-coast"};
 let tab=TK[0];
-$("#idx").innerHTML=TABS.map(([k,a])=>`<a href="#${k}" data-tab="${k}">${a?`<i class="dot" style="background:${COL[a]}"></i>${dn(a)}`:(k==="route-11"?"台11線🌊":"遊程推薦")}</a>`).join("");
+$("#idx").innerHTML=TABS.map(([k,a])=>`<a href="#${k}" data-tab="${k}">${a?`<i class="dot" style="background:${COL[a]}"></i>${dn(a)}`:THEME[k]}</a>`).join("");
 // Fusay 給的特輯標題（店名前）
 const TT={"蓮香苡麵店":"Fusay小時候的回憶","小小兔子廚房":"森林系火鍋超多在地野菜","車頭虱目魚":"從小吃到大","阿邱食堂":"巷弄法式私廚","吉煲":"預約制港式火鍋","宅度假":"露營系餐酒館","Gaston & Gaby":"","settle down":"質感精釀啤酒吧","台南虱目魚":"解酒宵夜選這間","原住民族野菜學校":"美崙山原住民下午茶","花蓮美術館":"海邊的美術館","Radio Car":"隱藏版爵士咖啡廳","梅蘢鎮":"無菜單海陸燒烤","鮨璟":"無菜單板前","豆茶寮":"日式老宅甜點店","時光1939":"日式老宅蔬食早午餐","主優日式料理":"巷弄內的家庭日料","黎明紅茶":"Fusay小時候的回憶",
 "食山海":"在地食材老宅餐廳","一品醇醬油":"職人醬油導覽體驗","玩藝樹 Bark Art":"手敲樹皮","阿美煮":"隱藏版烤魚桶仔雞",
@@ -366,7 +370,7 @@ const sg=s=>{s=s.replace(BRK,"$1\u0001");const t=[];let c="",dp=0;const put=()=>
   put();return t.join("")};
 const row=(d,lab,over)=>{const v=fv(d);const t=over?"":(TT[d[2]]||""),nm=over||SHOW[d[2]]||d[2];
   const reel=(!EMBED||NOEMBED.has(d[6]))?`<a class="reel rl0" href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener"><span>觀看Fusay<br>影片介紹🎬</span></a>`:`<div class="reel"><iframe loading="lazy" title="${esc(nm)} Reels" src="https://www.instagram.com/reel/${d[6]}/embed/" scrolling="no" allowtransparency="true" tabindex="-1"></iframe><a class="reel-go" href="https://www.instagram.com/p/${d[6]}/" target="_blank" rel="noopener" aria-label="在 Instagram 觀看${esc(nm)}影片"></a></div>`;
-  return `<article class="it wr${lab==null?" nl":""}">${lab!=null?`<span class="n${/^\d+$/.test(lab)?"":" place"}">${lab}</span>`:""}
+  return `<article class="it wr${lab==null?" nl":""}">${lab!=null?`<span class="n">${lab}</span>`:""}
   <h3>${t?`<span class="tl">${esc(t)}</span> `:""}<span class="nm">${esc(nm)}</span></h3><div class="bd">
   ${d[8]?`<p class="h"><span>營業</span><span class="hv">${sg(d[8])}</span></p>`:""}
   <p class="h"><span>推薦</span><span class="hv">${sg(d[4])}</span></p>
@@ -379,14 +383,16 @@ function draw(){
   let html="";
   if(mode==="fav"){
     const favs=D.filter(fv),order=[...TABS.filter(t=>t[1]).map(t=>t[1]),...AREAS.map(x=>x[0])];
-    const grp=[...new Set(order)].map(a=>[dn(a),favs.filter(d=>d[0]===a)]).concat([["遊程推薦",favs.filter(d=>!order.includes(d[0]))]]).filter(x=>x[1].length);
+    // 三天兩夜的影片一律放「三天兩夜怎麼玩」；其他照分區，不屬於分區的放「遊程推薦」
+    const t3=new Set(TRIP3.map(x=>x[0])),fa=favs.filter(d=>!t3.has(d));
+    const grp=[...new Set(order)].map(a=>[dn(a),fa.filter(d=>d[0]===a)]).concat([["遊程推薦",fa.filter(d=>!order.includes(d[0]))],["三天兩夜怎麼玩",favs.filter(d=>t3.has(d))]]).filter(x=>x[1].length);
     if(favs.length)html=`<section class="area"><div class="ah"><h2>收藏名單<small>${favs.length} 間</small></h2><span class="rl">${routeLinks(favRows(),"在 Google 地圖開收藏名單 ↗")}</span></div>`+grp.map(([g,l])=>`<p class="sp grp">${esc(g)}</p>`+l.map(d=>row(d)).join("")).join("")+`</section>`;
   }else if(tab==="route-11"){
     let n=0;const parts=T11G.map(([g,list])=>{const it=list.map(d=>[d,++n]).filter(([d])=>keep(d));return it.length?`<p class="sp grp">${g}</p>`+it.map(([d,k])=>row(d,String(k).padStart(2,"0"))).join(""):""}).join("");
     if(parts)html=`<section class="area t11"><div class="ah"><h2>台11線🌊<small>沿海一路往南 ${T11.length} 站</small></h2><span class="rl">${routeLinks(T11,"在 Google 地圖開整條路線 ↗")}</span></div><p class="lead">依序從北到南：壽豐 → 豐濱 → 長濱 → 成功</p>`+parts+`</section>`;
-  }else if(tab==="tours"){
-    const tr=TOURS.filter(([d])=>keep(d));
-    if(tr.length)html=`<section class="area"><div class="ah"><h2>遊程推薦<small>${TOURS.length} 個部落與在地體驗</small></h2></div><p class="sp">多半需要預約，出發前先聯絡</p>`+tr.map(([d,a,o])=>row(d,a,o)).join("")+`</section>`;
+  }else if(tab==="tours"||tab==="3d2n"){
+    const L=tab==="tours"?TOURS:TRIP3,tr=L.filter(([d])=>keep(d));
+    if(tr.length)html=`<section class="area"><div class="ah"><h2>${THEME[tab]}<small>${L.length} ${tab==="tours"?"個部落與在地體驗":"個行程"}</small></h2></div>`+(tab==="tours"?`<p class="sp">多半需要預約，出發前先聯絡</p>`:"")+byPlace(tr)+`</section>`;
   }else{
     const [a,sp]=AREAS.find(([x])=>slug[x]===tab);
     const all=D.filter(d=>d[0]===a);
@@ -412,8 +418,8 @@ const showTab=k=>{const x=$("#idx"),el=x.querySelector(`a[data-tab="${k}"]`);if(
 const MAPF=document.getElementById("mapframe"),MAPID="1INpgEJyRtScU0J1-ZKse6Rs6JO_BvVI";
 // 收藏名單的路線：從北到南
 const favRows=()=>D.filter(fv).sort((x,y)=>(GEO[y[7]]||[0])[0]-(GEO[x[7]]||[0])[0]);
-const tabRows=k=>k==="fav"?favRows():k==="route-11"?T11:k==="tours"?TOURS.map(x=>x[0]):D.filter(d=>slug[d[0]]===k);
-const tabName=k=>k==="fav"?"收藏名單":k==="route-11"?"台11線🌊":k==="tours"?"遊程推薦":dn((AREAS.find(([x])=>slug[x]===k)||[""])[0]);
+const tabRows=k=>k==="fav"?favRows():k==="route-11"?T11:k==="tours"?TOURS.map(x=>x[0]):k==="3d2n"?TRIP3.map(x=>x[0]):D.filter(d=>slug[d[0]]===k);
+const tabName=k=>k==="fav"?"收藏名單":THEME[k]||dn((AREAS.find(([x])=>slug[x]===k)||[""])[0]);
 const fitView=rows=>{const p=rows.map(d=>GEO[d[7]]).filter(Boolean);if(!p.length)return null;
   const la=p.map(x=>x[0]),ln=p.map(x=>x[1]),s=Math.min(...la),n=Math.max(...la),w=Math.min(...ln),e=Math.max(...ln);
   const W=MAPF.clientWidth||360,H=MAPF.clientHeight||420,my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360)),P=2*Math.PI;
