@@ -14,4 +14,5 @@ https://fusaymulie.github.io/fusay-hualien/
 - 改完執行：
   - `node tools/validate.js`：檢查資料和程式
   - `node tools/places-csv.js`：更新 `places.csv`（Google 我的地圖透過試算表讀這個檔）
+- 「花蓮怎麼玩」行程在 `const TRIPS`（`"天數-情境"`：兩天一夜／三天兩夜 × couple 情侶／family 家人／kids 親子／pet 寵物友善）。每站 `[時段, 店名, 補充, "?"]`，`"?"` 是待確認。`TRIP_ON=false` 時正式網站不顯示；`node tools/preview.js` 會產生打開行程的預覽版 `preview.html`。
 - `tools/seen.json`：自動加入新影片時，已經看過的 IG 影片代碼。

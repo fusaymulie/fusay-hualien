@@ -11,6 +11,7 @@ function load(file=path.join(ROOT,"index.html")){
     SHOW:ev(get(/const SHOW=(\{[\s\S]*?\});/,"SHOW")),
     DISP:ev(get(/const DISP=(\{[^}]*\});/,"DISP")),
     GEO:ev(get(/const GEO=(\{.*?\});/,"GEO")),
-    AREAS:ev(get(/const AREAS=(\[.*?\]);/,"AREAS"))};
+    AREAS:ev(get(/const AREAS=(\[.*?\]);/,"AREAS")),
+    TRIPS:(m=>m?ev(m[1]):{})(s.match(/const TRIPS=(\{[\s\S]*?\n\});/))};
 }
 module.exports={ROOT,load};
