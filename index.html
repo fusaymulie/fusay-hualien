@@ -348,10 +348,10 @@ const THEME={"route-11":"台11線🌊","tours":"遊程推薦","3d2n":"三天兩�
 // 依地名分組：地名當大標題，下面列這個地名的遊程
 const byPlace=list=>{const g=new Map();for(const x of list)g.set(x[1],[...(g.get(x[1])||[]),x]);
   return [...g].map(([p,l])=>`<p class="sp grp">${esc(p)}</p>`+l.map(([d,,o])=>row(d,null,o)).join("")).join("")};
-// 分頁順序（Fusay 定的）：光復（最愛，永遠第一）→ 花蓮各鄉鎮（花蓮市區、吉安，其他照原本順序）→ 遊程推薦 → 三天兩夜怎麼玩 → 台11線 → 加碼台東 → 加碼宜蘭
+// 分頁順序（Fusay 定的）：光復（最愛，永遠第一）→ 花蓮各鄉鎮（花蓮市區、吉安，其他照原本順序，新城放最後）→ 遊程推薦 → 三天兩夜怎麼玩 → 台11線 → 加碼台東 → 加碼宜蘭
 // 遊程推薦、三天兩夜怎麼玩、台11線加藍框
-const FIRST=["光復","花蓮市","吉安"],EXTRA=["台東海線","宜蘭"],HL=new Set(["tours","3d2n","route-11"]);
-const TABS=[...FIRST.map(a=>[slug[a],a]),...AREAS.map(x=>x[0]).filter(a=>!FIRST.includes(a)&&!EXTRA.includes(a)).map(a=>[slug[a],a]),["tours",""],["3d2n",""],["route-11",""],...EXTRA.map(a=>[slug[a],a])];
+const FIRST=["光復","花蓮市","吉安"],LATE=["新城"],EXTRA=["台東海線","宜蘭"],HL=new Set(["tours","3d2n","route-11"]);
+const TABS=[...FIRST.map(a=>[slug[a],a]),...AREAS.map(x=>x[0]).filter(a=>![...FIRST,...LATE,...EXTRA].includes(a)).map(a=>[slug[a],a]),...LATE.map(a=>[slug[a],a]),["tours",""],["3d2n",""],["route-11",""],...EXTRA.map(a=>[slug[a],a])];
 const TK=TABS.map(x=>x[0]),ALIAS={"changbin":"taitung-coast"};
 let tab=TK[0];
 $("#idx").innerHTML=TABS.map(([k,a])=>`<a href="#${k}" data-tab="${k}"${HL.has(k)?' class="hl"':""}>${a?`<i class="dot" style="background:${COL[a]}"></i>${dn(a)}`:THEME[k]}</a>`).join("");
