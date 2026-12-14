@@ -213,6 +213,12 @@ details .pt{margin:0 0 12px;font-size:15px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) 180px;grid-template-areas:"t r" "b r" "x x";grid-template-rows:auto 1fr;gap:0 16px;padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:62px}
 .it[data-k=chiayi]{--c:var(--chiayi)}.it[data-k=fenqihu]{--c:var(--fenqihu)}.it[data-k=shizhuo]{--c:var(--shizhuo)}.it[data-k=alishan]{--c:var(--alishan)}
 .it.np{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "b"}
+/* 一站放三張照片 */
+.it.tri{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "b" "r" "x";grid-template-rows:auto}
+.pics{grid-area:r;display:grid;grid-template-columns:repeat(3,minmax(0,180px));gap:clamp(8px,2vw,16px);margin-top:14px}
+.pics figure{margin:0}
+.pics img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--soft)}
+.pics figcaption{margin-top:6px;font-size:14px;line-height:1.45;text-align:center}
 .it>h4{grid-area:t;margin:0;font-size:18px;font-weight:500;line-height:1.45}
 .it>.bd{grid-area:b}
 .it>.pic,.it>.reel{grid-area:r}
@@ -229,6 +235,8 @@ details .pt{margin:0 0 12px;font-size:15px}
 .acts a:hover{text-decoration:underline}
 .tip{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:14px}
 .tip p{margin:0;font-size:inherit}
+.tip p.gap{margin-top:8px}
+.tip .acts{margin-top:2px}
 .tip a{color:var(--acc);font-weight:500;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
 .pic{width:180px;height:320px;overflow:hidden;border-radius:12px;background:var(--soft)}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
@@ -265,6 +273,7 @@ details .pt{margin:0 0 12px;font-size:15px}
 .ride.two .rt{grid-area:1/2;margin:0;font-size:16px;font-weight:700;line-height:1.5}
 .ride.two .bk{grid-area:1/3}
 .ride.two .tms,.ride.two .rn,.ride.two .lk{grid-column:2/-1}
+.ride.two .rn.hi{margin-top:6px}
 @media(max-width:359px){.step .ride.two .tms,.step .ride.two .lk{grid-column:1/-1}}
 .tms{margin:6px 0 0;padding:0;list-style:none;font-size:15px}
 .tms li{display:flex;align-items:baseline;gap:0 10px;padding:3px 0;line-height:1.5}
@@ -460,7 +469,8 @@ details .pt{margin:0 0 12px;font-size:15px}
   <!-- 4 預定小火車 -->
   <article class="step" id="train">
     <h3><i class="no">4</i><span>預定小火車</span></h3>
-    <p class="tx">提早買票 自己選時間上車</p>
+    <p class="tx">建議提早在網路上訂票 自己選時間上車</p>
+    <p class="tx">趕快取實體票 看到時間排隊上車即可</p>
     <p class="tx">這兩段各訂一張 一趟100元</p>
     <div class="ride two">
       <span class="ic" aria-hidden="true">🚂</span>
@@ -658,7 +668,7 @@ details .pt{margin:0 0 12px;font-size:15px}
     </div>
     <p class="rn hi">兩個版本 下公車到小火車都只有20分鐘</p>
     <p class="rn">我們坐10:15 就沒趕上11:30的小火車</p>
-    <p class="rn">行李寄好 直接走去車站 大約6分鐘</p>
+    <p class="rn">要買門票、寄行李 走到車站大約6分鐘</p>
     <p class="rn">公車刷悠遊卡 石棹不能預約 早點去排隊</p>
     <a class="lk" href="https://www.taiwantrip.com.tw/Frontend/Bustime/TimeTable/R0008" target="_blank" rel="noopener">看時刻表 ↗</a>
   </div>
@@ -668,10 +678,19 @@ details .pt{margin:0 0 12px;font-size:15px}
     <div class="bd">
       <p class="d">先到一樓櫃子寄行李 記得看一下幾點關</p>
       <p class="d">樓上有間咖啡廳 森2488m☕️</p>
-      <p class="d">入園門票 坐公車上去一人150元 3到6歲10元 有票根先留著</p>
-      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=阿里山轉運站&amp;query_place_id=ChIJw81SUybcbjQRxBCOQEz4Dns" target="_blank" rel="noopener">Google 地圖</a><a href="https://recreation.forest.gov.tw/Forest/RA?typ=0&amp;typ_id=0500001" target="_blank" rel="noopener">園區官網</a></div>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=阿里山轉運站&amp;query_place_id=ChIJw81SUybcbjQRxBCOQEz4Dns" target="_blank" rel="noopener">Google 地圖</a></div>
     </div>
     <div class="pic"><img src="img/sen2488.jpg" width="540" height="960" loading="lazy" alt="咖啡廳窗邊的兩壺茶和蛋糕，窗外是山和藍天"></div>
+    <div class="tip">
+      <p class="d"><b>入園門票</b></p>
+      <p class="d">如果你是坐客運上去 下車前司機會給你一個黃色單子</p>
+      <p class="d">拿去園區售票口買票 就是150元</p>
+      <p class="d">其他票價看園區網站</p>
+      <p class="d gap"><b>山上的天氣</b></p>
+      <p class="d">出發前看一下氣象署 有三天內的預報</p>
+      <p class="d">提早準備衣服</p>
+      <div class="acts"><a href="https://recreation.forest.gov.tw/Forest/RA?typ=0&amp;typ_id=0500001" target="_blank" rel="noopener">其他票價 ↗</a><a href="https://www.cwa.gov.tw/V8/C/L/NatForest/NatForest.html?PID=E032" target="_blank" rel="noopener">園區天氣 ↗</a></div>
+    </div>
   </article>
 
   <article class="it" data-k="alishan" data-n="11" data-ll="23.510071,120.804258">
@@ -692,6 +711,7 @@ details .pt{margin:0 0 12px;font-size:15px}
       <li><i class="v a">A</i><b>11:30</b><span>早上最後一班</span></li>
       <li><i class="v b">B</i><b>13:00</b><span>下午第一班</span></li>
     </ul>
+    <p class="rn hi">建議網路上訂票 趕快取實體票 看到時間排隊上車即可</p>
     <p class="rn">沼平線 坐6分鐘 一趟100元</p>
     <p class="rn">我們坐13:00 下面的時間是照我們走的</p>
   </div>
@@ -705,36 +725,24 @@ details .pt{margin:0 0 12px;font-size:15px}
     <div class="pic"><img src="img/pond.jpg" width="540" height="960" loading="lazy" alt="森林裡的水池，樹影落在水面上"></div>
   </article>
 
-  <article class="it" data-k="alishan" data-n="13" data-ll="23.5179,120.8103" data-g="https://www.google.com/maps/search/?api=1&amp;query=阿里山受鎮宮&amp;query_place_id=ChIJ-0c8yaPebjQR2spWhYaLpJw">
-    <h4><i class="n">13</i><span class="tl">14:00</span><span class="nm">休息區（受鎮宮旁邊）</span></h4>
+  <article class="it tri" data-k="alishan" data-n="13" data-ll="23.5179,120.8103" data-g="https://www.google.com/maps/search/?api=1&amp;query=阿里山受鎮宮&amp;query_place_id=ChIJ-0c8yaPebjQR2spWhYaLpJw">
+    <h4><i class="n">13</i><span class="tl">14:00</span><span class="nm">受鎮宮</span></h4>
     <div class="bd">
-      <p class="d">激推20號攤的<wbr>豆乾控肉堡🔥</p>
-      <p class="d">好吃到我買了第二個</p>
+      <p class="d">休息一下 買吃的補給</p>
+      <p class="d">激推20號攤的<wbr>豆乾控肉堡🔥 好吃到我買了第二個</p>
+      <p class="d">隔壁老闆娘很有氣質 所以我又買了愛玉</p>
+      <p class="d">吃飽繼續走左邊 順便看神奇的三代木 再往神木站走</p>
     </div>
-    <div class="pic"><img src="img/burger.jpg" width="540" height="960" loading="lazy" alt="手上拿著豆乾控肉堡，後面是20號攤的招牌"></div>
-  </article>
-
-  <article class="it" data-k="alishan">
-    <h4><i class="n">13</i><span class="nm">19號攤的愛玉</span></h4>
-    <div class="bd">
-      <p class="d">隔壁老闆娘很有氣質</p>
-      <p class="d">所以我又買了愛玉</p>
+    <div class="pics">
+      <figure><img src="img/burger.jpg" width="540" height="960" loading="lazy" alt="手上拿著豆乾控肉堡，後面是20號攤的招牌"><figcaption>20號攤<br>豆乾控肉堡</figcaption></figure>
+      <figure><img src="img/aiyu.jpg" width="540" height="960" loading="lazy" alt="從大桶子裡舀出來的野生愛玉"><figcaption>19號攤<br>愛玉</figcaption></figure>
+      <figure><img src="img/sandaimu.jpg" width="540" height="960" loading="lazy" alt="三代木的樹根和第一代、三代木的牌子"><figcaption>三代木</figcaption></figure>
     </div>
-    <div class="pic"><img src="img/aiyu.jpg" width="540" height="960" loading="lazy" alt="從大桶子裡舀出來的野生愛玉"></div>
-  </article>
-
-  <article class="it" data-k="alishan" data-n="14" data-ll="23.5165107,120.8091955" data-g="https://www.google.com/maps/search/?api=1&amp;query=阿里山 三代木&amp;query_place_id=ChIJ43N2iqHebjQR5BP7BKvzB4w">
-    <h4><i class="n">14</i><span class="nm">三代木</span></h4>
-    <div class="bd">
-      <p class="d">吃飽繼續走左邊 順便看神奇的三代木</p>
-      <p class="d">再往神木站走</p>
-    </div>
-    <div class="pic"><img src="img/sandaimu.jpg" width="540" height="960" loading="lazy" alt="三代木的樹根和第一代、三代木的牌子"></div>
     <div class="tip"><p class="d">巨木群棧道(1)施工 封到2027年5月底</p><p class="d">官方說改走 慈雲寺下方步道、巨木群棧道(2)</p><a href="https://recreation.forest.gov.tw/News/News?id=20260112001" target="_blank" rel="noopener">封閉公告</a></div>
   </article>
 
-  <article class="it" data-k="alishan" data-n="15" data-ll="23.519174,120.80668">
-    <h4><i class="n">15</i><span class="tl">15:28</span><span class="nm">神木車站</span></h4>
+  <article class="it" data-k="alishan" data-n="14" data-ll="23.519174,120.80668">
+    <h4><i class="n">14</i><span class="tl">15:28</span><span class="nm">神木車站</span></h4>
     <div class="bd">
       <p class="d">巧遇全檜木的<wbr>賞楓列車🍁</p>
       <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=神木車站&amp;query_place_id=ChIJuSTkMKLebjQRPY4ptIrnmss" target="_blank" rel="noopener">Google 地圖</a></div>
@@ -751,6 +759,7 @@ details .pt{margin:0 0 12px;font-size:15px}
       <li><b>16:10</b><span>末班車</span></li>
     </ul>
     <p class="rn">不管A還是B 回程都看這兩班</p>
+    <p class="rn hi">建議網路上訂票 趕快取實體票 看到時間排隊上車即可</p>
     <p class="rn">神木線 坐7分鐘 一趟100元</p>
   </div>
 
