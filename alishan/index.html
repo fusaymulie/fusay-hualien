@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<!--
+  Fusay 不開車玩阿里山兩天一夜懶人包
+  © 2026 Fusay Mulie（@fusaymulie）版權所有
+
+  順序：行前功課（4 步）→ 兩天一夜行程（地圖、第一天、第二天）
+
+  要改的時候：
+  ・行前功課的每一步是一段 <article class="step">：id="stay" 住宿、"pass" 買 Taiwan PASS、"bus" 開通和公車、"train" 小火車。
+  ・寫了 data-until="2026-12-31" 的，過了那天會自己收起來；同時寫了 data-after 的，過了那天會換成那幾個字。優惠延長或提早賣完，改這個日期就好。
+  ・粉絲數在 class="ig" 那一段，變多了直接改數字（不會自己變）。
+  ・KKday 邀請碼在 id="invite" 那一段，要換或拿掉改那裡就好。
+  ・行程的每一站是一段 <article class="it">。data-n 是地圖上的號碼，data-k 是哪一區，data-ll 是座標（緯度,經度），地圖的圖釘會自動跟著這裡改。
+  ・同一個地方第二次出現（例如最後走回轉運站），號碼照寫，但不要再放 data-ll，圖釘才不會重複。
+  ・坐車的那幾段是 <div class="ride">。
+  ・照片在 img 資料夾，都是 Fusay 自己拍的影片截出來的。
+  ・改了班次、票價、優惠、營業時間，最下面的查詢日期要一起改。
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Fusay 不開車玩阿里山兩天一夜懶人包</title>
+<meta name="description" content="不開車、不早起、不看日出。先照 4 步做完行前功課（住宿、Taiwan PASS、台灣好行、小火車），再跟著 Fusay 的地圖玩兩天一夜。">
+<meta name="author" content="Fusay Mulie（@fusaymulie）">
+<meta name="copyright" content="© 2026 Fusay Mulie（@fusaymulie）版權所有">
+<meta property="og:title" content="Fusay 不開車玩阿里山兩天一夜懶人包">
+<meta property="og:description" content="行前功課 4 步做完就能出發。訂票連結、地圖、兩天的行程都整理好了。">
+<meta property="og:type" content="website">
+<!-- 這兩行要寫完整網址，換網址的時候記得改 -->
+<meta property="og:url" content="https://fusaymulie.github.io/fusay-hualien/alishan/">
+<meta property="og:image" content="https://fusaymulie.github.io/fusay-hualien/alishan/img/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚂%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
+<style>
+/* 跟花東好吃好玩懶人包同一套樣子：純白底，黑字為主、藍字為輔；Noto Sans TC */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--sub:#3a3a3a;--acc:#0a58ca;--line:#e3ebf7;--soft:#eef4fd;--hot:#b5470b;--warm:#fff4ec;--g:clamp(24px,6vw,32px);
+  --chiayi:#4a5668;--fenqihu:#b5470b;--shizhuo:#2e7d32;--alishan:#b3261e}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans TC",system-ui,sans-serif;font-weight:400;overflow-x:clip}
+a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.w{max-width:calc(760px + 2*var(--g));margin:auto;padding:0 var(--g)}
+.sg,.cta h2 span,.seg{display:inline-block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 開頭 */
+.hero{position:relative;padding-top:clamp(8px,3vw,32px);padding-bottom:clamp(30px,5vw,52px)}
+.views{position:absolute;top:clamp(8px,3vw,32px);right:var(--g);margin:0;line-height:44px;font-size:13px;color:var(--sub);letter-spacing:.04em}
+.views b{margin-left:6px;color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
+.back{margin:0 0 clamp(12px,4vw,48px);font-size:14px}
+.back a{color:var(--acc);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hero h1{margin:0;font-size:min(52px,max(26px,7vw),calc((100vw - 2*var(--g)) / 10.7));line-height:1.18;font-weight:300;letter-spacing:.02em}
+@media(max-width:600px){.hero h1{font-size:calc((100vw - 2*var(--g)) / 10.7)}}
+.hero h1 b{font-weight:700;color:var(--acc)}
+.ig{position:relative;display:flex;align-items:center;gap:16px;margin-top:26px;max-width:540px;padding:18px 44px 18px 18px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line);color:var(--ink);text-decoration:none;line-height:1.5}
+.ig:hover{box-shadow:0 0 0 1.5px var(--acc)}
+.ig-pic{flex:none;box-sizing:border-box;width:84px;height:84px;padding:3px;border-radius:50%;background:linear-gradient(45deg,#ffd521,#f9502b 30%,#d62976 60%,#8a3ac8)}
+.ig-pic img{box-sizing:border-box;width:100%;height:100%;border:3px solid #fff;border-radius:50%;object-fit:cover;display:block}
+.ig-t{display:grid;font-size:15px}
+.ig-t b{font-size:17px;font-weight:700}
+.ig-n{color:var(--sub);white-space:nowrap}
+.ig-n strong{font-size:20px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.ig-logo{position:absolute;right:16px;top:16px;width:26px;height:26px}
+.more{margin:22px 0 0;font-size:min(16px,calc((100vw - 2*var(--g)) / 17.6));color:var(--acc);font-weight:500}
+.follow{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:0 20px;border-radius:99px;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;font-size:16px}
+.follow:hover{background:#084aa8}
+.btn2{min-height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--acc);background:#fff;color:var(--acc);font-weight:500;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
+.btn2:hover{background:var(--soft)}
+.intro{margin:32px 0 0;font-size:17px;line-height:2;color:var(--ink);font-weight:300}
+.intro p{margin:0}
+.note{margin:18px 0 0;font-size:14px;color:var(--sub)}
+.gift{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 0;padding:14px 14px 14px 18px;border-radius:16px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:16px;font-weight:500;line-height:1.7}
+.gift:hover{background:#e2ecfb}
+.gift .see{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--acc);color:#fff;font-size:15px;font-weight:700;white-space:nowrap}
+
+/* 上面那一排：點了就跳過去，捲到哪裡就亮哪一格 */
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bar .w{padding-top:8px;padding-bottom:8px}
+.idx{display:flex;gap:4px}
+.idx a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;border-radius:99px;font-size:clamp(14px,4.2vw,16px);font-weight:500;text-decoration:none;white-space:nowrap}
+.idx a:hover,.idx a:focus-visible{color:var(--acc);background:var(--soft)}
+.idx a[aria-current],.idx a[aria-current]:hover,.idx a[aria-current]:focus-visible{color:#fff;background:var(--acc)}
+@media(min-width:600px){.idx a{flex:none;padding:0 22px}}
+
+/* 大標題 */
+.big{margin:0;font-size:clamp(28px,7.6vw,34px);font-weight:700;line-height:1.35;letter-spacing:.04em}
+.sub{margin:6px 0 0;font-size:16px;color:var(--sub)}
+
+/* 行前功課 */
+.prep{padding:clamp(32px,6vw,52px) 0 clamp(40px,7vw,64px);background:var(--soft);scroll-margin-top:60px}
+.step{position:relative;margin-top:20px;padding:20px 18px;border-radius:20px;background:#fff;scroll-margin-top:76px}
+.step+.step::before{content:"";position:absolute;left:36px;top:-20px;width:2px;height:20px;background:#b3ccf1}
+.step h3{display:flex;gap:12px;align-items:center;margin:0;font-size:20px;font-weight:700;line-height:1.4}
+.step h3 .no{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;font:700 20px/1 "Noto Sans TC",sans-serif}
+.step h4{margin:22px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:17px;font-weight:700;line-height:1.5}
+.step h4.first{margin-top:14px;padding-top:0;border-top:0}
+.tx{margin:10px 0 0;font-size:16px}
+.tx+.tx{margin-top:2px}
+h4+.tx{margin-top:4px}
+.go{display:flex;align-items:center;justify-content:center;min-height:54px;padding:8px 18px;border-radius:99px;background:var(--acc);color:#fff;font-size:clamp(15px,4.6vw,17px);font-weight:700;line-height:1.35;text-align:center;text-decoration:none}
+.go:hover{background:#084aa8}
+.go.alt{background:#fff;color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.go.alt:hover{background:var(--soft)}
+.btns{display:grid;gap:12px;margin-top:16px}
+.cap{margin:8px 0 0;font-size:14px;line-height:1.65;color:var(--sub);text-align:center}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t r" "b b";gap:0 14px;margin-top:6px}
+.duo>.t{grid-area:t}.duo>.reel{grid-area:r;margin-top:10px}.duo>.b{grid-area:b}
+.pt{margin:8px 0 0;padding:0;list-style:none;font-size:16px}
+.pt li{position:relative;padding:3px 0 3px 18px}
+.pt li::before{content:"";position:absolute;left:3px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.lk{display:inline-flex;align-items:center;min-height:44px;color:var(--acc);font-size:15px;font-weight:500;text-decoration:none}
+.lk:hover{text-decoration:underline}
+.lks{display:flex;flex-wrap:wrap;gap:0 20px}
+
+/* 要特別注意的：期限、取票 */
+.hot{margin-top:16px;padding:16px;border-radius:16px;background:var(--warm)}
+.hot .lab{display:inline-block;margin:0;padding:3px 12px;border-radius:99px;background:var(--hot);color:#fff;font-size:15px;font-weight:700;line-height:1.6}
+.hot .ttl{margin:0;font-size:19px;font-weight:700;line-height:1.5;color:var(--hot)}
+.hot .must{margin:10px 0 0;font-size:17px;font-weight:700}
+.hot .tx{margin-top:4px;font-size:15px}
+.hot .pt{margin-top:6px}
+.hot .pt li::before{background:var(--hot)}
+.hot .go{margin-top:14px}
+.price{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:0 10px;align-items:baseline;margin:10px 0 0}
+.price dt{font-size:16px}
+.price dd{margin:0}
+.price s{color:#666;font-size:15px}
+.price b{font-size:26px;line-height:1.5;color:var(--hot);font-variant-numeric:tabular-nums;white-space:nowrap}
+.psm{margin:2px 0 8px;font-size:14px;line-height:1.6;color:var(--sub)}
+@media(max-width:359px){.price{gap:0 8px}.price dt{font-size:15px}.price b{font-size:21px}}
+
+/* 兩班公車、兩班小火車 */
+.seat{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;margin:10px 0 0;min-height:64px;padding:10px 12px 10px 14px;border-radius:14px;background:var(--soft);text-decoration:none}
+.seat b{font-size:20px;color:var(--acc);font-variant-numeric:tabular-nums}
+.seat .r{font-size:15px;font-weight:500;line-height:1.5}
+.seat.two{grid-template-columns:minmax(0,1fr) auto}
+.seat.two .wh{grid-area:1/1;font-size:14px;color:var(--sub);line-height:1.5}
+.seat.two .wh b{margin-right:8px}
+.seat.two .r{grid-area:2/1}
+.seat.two .nb{grid-area:1/2/3/3;font-size:18px;font-weight:700;color:var(--acc);white-space:nowrap}
+@media(max-width:359px){.seat{gap:0 8px;padding:10px}}
+
+/* 收起來的細節 */
+details{margin-top:18px;border-top:1px solid var(--line)}
+details+details{margin-top:0}
+.step>details:last-child{margin-bottom:-12px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;cursor:pointer;color:var(--acc);font-size:15px;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary i{position:relative;flex:none;width:14px;height:14px}
+summary i::before,summary i::after{content:"";position:absolute;left:0;top:6px;width:14px;height:2px;border-radius:2px;background:currentColor}
+summary i::after{transform:rotate(90deg)}
+details[open] summary i::after{display:none}
+details .pt{margin:0 0 12px;font-size:15px}
+
+@media(min-width:600px){
+  .step{padding:26px 28px}
+  .step+.step::before{left:46px}
+  .btns{display:flex;flex-wrap:wrap;align-items:flex-start}
+  .btns>div{max-width:300px}
+  .go{display:inline-flex;padding:8px 26px}
+  .cap{text-align:left;padding-left:2px}
+  .duo{grid-template-areas:"t r" "b r";grid-template-rows:auto 1fr}
+  .duo>.reel{margin-top:-38px}
+  .seat{padding:10px 14px 10px 18px}
+}
+
+/* 兩天一夜行程：地圖 */
+.trip{padding-top:clamp(36px,7vw,60px);padding-bottom:40px;scroll-margin-top:60px}
+.chips{display:flex;gap:8px;margin:16px 0 12px}
+.chips[data-wait]{visibility:hidden}
+.chips button{flex:1 1 auto;min-height:44px;padding:0 6px;border:1.5px solid #c9d8ee;border-radius:99px;background:#fff;font-size:clamp(14px,4vw,15px);font-weight:500;white-space:nowrap}
+.chips button:hover{background:var(--soft)}
+.chips button[aria-pressed=true]{border-color:var(--c);background:var(--c);color:#fff}
+@media(min-width:600px){.chips button{flex:none;padding:0 20px}}
+.mapframe{position:relative;isolation:isolate;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft);height:min(64vh,520px)}
+#mapbox{position:absolute;inset:0;background:var(--soft);font:inherit}
+.mapwait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--acc);font-size:15px;padding:20px}
+.mhint{margin:8px 0 0;font-size:13px;color:var(--sub)}
+@media(hover:hover) and (pointer:fine){.mhint{display:none}}
+@media(max-width:600px){.mapframe{height:46vh;min-height:330px}.ov b{padding:4px 9px;font-size:13px}}
+.pin i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px #0006;color:#fff;font:700 13px/1 "Noto Sans TC",sans-serif}
+.ov{display:grid;justify-items:center;width:max-content!important;height:auto!important}
+.ov b{order:1;padding:5px 12px;border-radius:99px;border:2px solid #fff;box-shadow:0 1px 5px #0006;color:#fff;font:700 14px/1.3 "Noto Sans TC",sans-serif;white-space:nowrap}
+.ov i{order:2;width:12px;height:12px;margin:3px 0;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px #0006}
+.ov.dn b{order:3}
+.ov.l{justify-items:start}.ov.l i{margin-left:8px}
+.ov.r{justify-items:end}.ov.r i{margin-right:8px}
+/* 圖磚多蓋半個像素，手機上才不會有細白線 */
+.leaflet-container img.leaflet-tile{width:256.6px!important;height:256.6px!important;mix-blend-mode:normal}
+.leaflet-container a{color:var(--acc)}
+.leaflet-control-attribution{font-size:11px}
+.leaflet-popup-content{margin:12px 34px 12px 16px;font:14px/1.6 "Noto Sans TC",sans-serif}
+.leaflet-popup-content b{display:block;font-size:16px;font-weight:700}
+.leaflet-popup-content .tm{display:inline-block;color:var(--acc);margin-right:6px}
+.leaflet-popup-content .pl{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:4px}
+.leaflet-popup-content .pl a{min-height:36px;display:inline-flex;align-items:center;text-decoration:none;font-weight:500;white-space:nowrap}
+
+/* 兩天一夜行程：每一站 */
+.area{padding-top:44px;scroll-margin-top:30px}
+.ah{border-bottom:2px solid var(--acc);padding-bottom:10px}
+.ah h3{margin:0;font-size:26px;font-weight:500;letter-spacing:.04em;line-height:1.5}
+.ah h3 small{display:inline-block;margin-left:12px;font-size:15px;color:var(--acc);font-weight:400;letter-spacing:0}
+.it{display:grid;grid-template-columns:minmax(0,1fr) 180px;grid-template-areas:"t r" "b r" "x x";grid-template-rows:auto 1fr;gap:0 16px;padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:62px}
+.it[data-k=chiayi]{--c:var(--chiayi)}.it[data-k=fenqihu]{--c:var(--fenqihu)}.it[data-k=shizhuo]{--c:var(--shizhuo)}.it[data-k=alishan]{--c:var(--alishan)}
+.it.np{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "b"}
+.it>h4{grid-area:t;margin:0;font-size:18px;font-weight:500;line-height:1.45}
+.it>.bd{grid-area:b}
+.it>.pic{grid-area:r}
+.it>.tip{grid-area:x}
+.it h4 .n{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--c);color:#fff;font:700 13px/1 "Noto Sans TC",sans-serif;vertical-align:2px}
+.it h4 .tl{display:inline-block;margin-right:6px;color:var(--acc)}
+.it h4 .nm{display:inline-block}
+.d{margin:6px 0 0;font-size:15px}
+.d+.d{margin-top:2px}
+.h{margin:6px 0 0;font-size:14px;display:flex;gap:8px}
+.h>span:first-child{flex:none;width:2.4em;color:var(--acc);font-weight:500}
+.acts{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.acts a{min-height:36px;display:inline-flex;align-items:center;text-decoration:none;color:var(--acc);font-weight:500}
+.acts a:hover{text-decoration:underline}
+.tip{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:14px}
+.tip p{margin:0;font-size:inherit}
+.tip a{color:var(--acc);font-weight:500;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
+.pic{width:180px;height:320px;overflow:hidden;border-radius:12px;background:var(--soft)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+/* IG 影片：只露出中間直式的畫面，點了就到 IG 看。影片還沒載入之前，先用房間的照片墊著 */
+.reel{--k:.7895;width:calc(228px*var(--k));height:calc(405.4px*var(--k));overflow:hidden;border-radius:12px;background:#000 url(img/room.jpg) center/cover;position:relative}
+.reel::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-38%,-50%);border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;filter:drop-shadow(0 1px 4px #0008)}
+.reel iframe{width:326px;height:560px;border:0;transform:scale(var(--k));transform-origin:0 0;position:absolute;top:calc(-55px*var(--k));left:calc(-49.2px*var(--k))}
+.reel-go{position:absolute;inset:0;z-index:2;display:block}
+.reel-go:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:12px}
+@media(max-width:600px){
+  .it{grid-template-columns:minmax(0,1fr) 108px;grid-template-areas:"t t" "b r" "x x";gap:0 12px}
+  .pic{width:108px;height:192px;margin-top:8px}
+  .reel{--k:.55}
+  .h{font-size:clamp(12px,calc((100vw - 2*var(--g) - 128px) / 14.4),14px)}
+}
+@media(max-width:359px){.reel{--k:.47}}
+
+/* 坐車的那幾段 */
+.ride{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:0 10px;align-items:center;margin:16px 0;padding:14px 16px;border-radius:14px;background:var(--soft);font-size:15px}
+.ride .ic{grid-area:1/1/3/2;font-size:22px;line-height:1}
+.ride .t1,.ride .t2{grid-column:2;color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.ride .p1,.ride .p2{grid-column:3;font-weight:500}
+.ride .t1,.ride .p1{grid-row:1}.ride .t2,.ride .p2{grid-row:2}
+.ride .bk{grid-area:1/4/3/5;min-height:44px;padding:0 14px;border-radius:99px;background:var(--acc);color:#fff;font-size:15px;font-weight:500;display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+.ride .bk:hover{background:#084aa8}
+.ride .lk{grid-column:2/-1;justify-self:start;margin-bottom:-10px}
+.ride .rn{grid-column:2/-1;margin:6px 0 0;font-size:14px;color:var(--sub);line-height:1.6}
+.ride .rn.hi{margin-top:0;color:var(--ink);font-weight:500}
+.wide{margin:18px 0 0}
+.wide img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:16px;background:var(--soft)}
+.wide figcaption{margin-top:10px;font-size:15px;text-align:center}
+
+/* 追蹤、分享、頁尾 */
+.cta{margin:20px auto 0;padding:clamp(28px,5vw,44px) clamp(16px,5vw,44px);max-width:760px;border:1.5px solid var(--line);border-radius:20px;text-align:center}
+@media(max-width:840px){.cta{margin-left:var(--g);margin-right:var(--g)}}
+.cta h2{margin:0;font-size:22px;font-weight:500;line-height:1.6}
+@media(max-width:600px){.cta h2{font-size:19px;font-weight:700}}
+.cta .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.cta .shl{margin:30px 0 0;font-size:16px;font-weight:500;color:var(--ink)}
+.cta .shr{margin-top:12px}
+.cta .follow{margin-top:0}
+.cta #shared{margin:10px 0 0;min-height:1.5em;font-size:15px;color:var(--sub)}
+.foot{margin-top:clamp(36px,6vw,56px);padding-top:36px;padding-bottom:72px;font-size:min(13px,calc((100vw - 2*var(--g)) / 24));color:var(--sub);border-top:1px solid var(--line);line-height:1.8;text-align:center}
+.foot p{margin:0 0 8px}
+.foot a{color:var(--acc);text-decoration:none}
+.foot .copy{margin:24px auto 0;padding-top:20px;border-top:1px solid var(--line);max-width:440px}
+.foot .copy p{margin:0 0 2px;font-size:min(12px,calc((100vw - 2*var(--g)) / 26))}
+.foot .copy .c1{margin-bottom:8px;font-size:min(13px,calc((100vw - 2*var(--g)) / 23.5));font-weight:500;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="w hero">
+  <p class="views" id="views" hidden>總瀏覽<b></b></p>
+  <p class="back"><a href="https://fusaymulie.github.io/fusay-hualien/">← 花東好吃好玩懶人包</a></p>
+  <h1><b>Fusay</b> 不開車玩<br>阿里山兩天一夜懶人包</h1>
+  <!-- IG 名片：粉絲數變多了，改下面的「7.6萬」就好 -->
+  <a class="ig" href="https://www.instagram.com/fusaymulie/" target="_blank" rel="noopener">
+    <span class="ig-pic"><img src="img/me.jpg" alt="" width="180" height="180"></span>
+    <span class="ig-t"><b>fusaymulie</b><span>Fusay Mulie</span><span class="ig-n"><strong>7.6萬</strong>位粉絲</span></span>
+    <svg class="ig-logo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="24" x2="24" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd521"/><stop offset=".3" stop-color="#f9502b"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#8a3ac8"/></linearGradient></defs><g fill="none" stroke="url(#igg)" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.6"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.3" cy="6.7" r="1.3" fill="url(#igg)"/></svg>
+  </a>
+  <p class="more">追蹤Fusay帶你解鎖更多好吃好玩</p>
+  <a class="follow" href="https://www.instagram.com/fusaymulie/" target="_blank" rel="noopener">追蹤 @fusaymulie</a>
+  <div class="intro">
+    <p>我是平常在花東找好吃好玩的Fusay</p>
+    <p>臨時跑去阿里山</p>
+    <p>實在太喜歡</p>
+    <p>跟大家分享我的不開車玩阿里山行程</p>
+    <p>也附上相關網址提供大家訂票</p>
+  </div>
+  <p class="note"><span class="seg">不早起、不看日出，</span><span class="seg">帶五歲小男孩，</span><span class="seg">強度真的不高。</span></p>
+  <!-- 引導到花東懶人包 -->
+  <a class="gift" href="https://fusaymulie.github.io/fusay-hualien/" target="_blank" rel="noopener"><span><span class="seg">我前幾天剛整理好</span><span class="seg">花東好吃好玩懶人包</span><br><span class="seg">也可以免費領取</span></span><span class="see">去領取</span></a>
+</header>
+
+<nav class="bar" aria-label="跳到">
+  <div class="w"><div class="idx" id="idx">
+    <a href="#prep">行前功課</a>
+    <a href="#trip">地圖</a>
+    <a href="#day1">第一天</a>
+    <a href="#day2">第二天</a>
+  </div></div>
+</nav>
+
+<main>
+
+<!-- ==================== 行前功課 ==================== -->
+<section class="prep" id="prep">
+<div class="w">
+  <h2 class="big">行前功課</h2>
+  <p class="sub">照1、2、3、4做完 就可以出發了</p>
+
+  <!-- 1 確認住宿 -->
+  <article class="step" id="stay">
+    <h3><i class="no">1</i><span>確認住宿</span></h3>
+    <div class="duo">
+      <div class="t">
+        <p class="tx">我們住石棹8號</p>
+        <p class="tx">雲景雙人房 含早餐</p>
+        <p class="tx">4800元 加床800元</p>
+        <p class="tx">2026.12.7 平日價</p>
+      </div>
+      <div class="reel"><iframe loading="lazy" title="石棹8號住宿影片" src="https://www.instagram.com/reel/Dg2HxyesggI/embed/" scrolling="no" tabindex="-1"></iframe><a class="reel-go" href="https://www.instagram.com/p/Dg2HxyesggI/" target="_blank" rel="noopener" aria-label="在 Instagram 看石棹8號住宿影片"></a></div>
+      <div class="b">
+        <div class="btns">
+          <a class="go" href="https://www.instagram.com/p/Dg2HxyesggI/" target="_blank" rel="noopener">看我的住宿影片</a>
+          <div><a class="go alt" href="https://www.instagram.com/shihjhuo_no.8/" target="_blank" rel="noopener">找石棹8號訂房</a>
+          <p class="cap">點進IG 用官方LINE訂 順便約老闆來車站接</p></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 2 KKday 買 Taiwan PASS 台鐵版 -->
+  <article class="step" id="pass">
+    <h3><i class="no">2</i><span><span class="sg">KKday買</span><span class="sg">Taiwan&nbsp;PASS台鐵版</span></span></h3>
+    <p class="tx">台鐵連續坐3天 台灣好行來回阿里山 買這一張就有</p>
+    <div class="hot" data-until="2026-12-31">
+      <p class="lab">年底前半價</p>
+      <dl class="price">
+        <dt>大人</dt><dd><s aria-label="原價2500元">2500</s></dd><dd><b>1184元</b></dd>
+        <dt>小孩、敬老</dt><dd><s aria-label="原價1700元">1700</s></dd><dd><b>805元</b></dd>
+      </dl>
+      <p class="psm">12/14查到的KKday會員日價 平常半價是1250、850元</p>
+      <p class="must"><span class="sg">12/31前要買好</span> <span class="sg">也要開通好</span></p>
+      <p class="tx">有中華民國身分證才能買 數量有限</p>
+    </div>
+    <div class="btns">
+      <!-- KKday 邀請碼，要換或拿掉改這個 div -->
+      <div id="invite"><a class="go alt" href="https://m.kkday.com/zh-tw/i/TZHS9S?cid=10106&amp;p=olink&amp;ud1=ios" target="_blank" rel="noopener sponsored">這邊先領100元折扣碼</a>
+      <p class="cap">沒用過KKday的才有<br>你用這連結拿100元 我也拿約100元的點數</p></div>
+      <a class="go" href="https://www.kkday.com/zh-tw/product/284326?cid=4904&amp;ud1=detail-share&amp;ud2=app-ios" target="_blank" rel="noopener" data-until="2026-12-31" data-after="買Taiwan PASS台鐵版">買半價Taiwan&nbsp;PASS台鐵版</a>
+    </div>
+    <details>
+      <summary><span>條件、小孩票、能不能退</span><i></i></summary>
+      <ul class="pt">
+        <li>要用自己的身分證字號開通 開通後只有本人能用</li>
+        <li data-until="2026-12-31">12/31前沒開通就作廢</li>
+        <li>開通前可以退 開通後就不能退了</li>
+        <li>開通後365天內用完就好 明年再去也可以</li>
+        <li>小孩坐台鐵 未滿115公分免費 未滿6歲帶證件也免費</li>
+        <li data-until="2026-12-31">另一個方案是原價買 送1500元平日住宿券 跟半價只能選一個</li>
+        <li>100元折扣碼能折哪些 看KKday領取時的說明</li>
+      </ul>
+      <a class="lk" href="https://twpass.pages.fontrip.com/TR_FAQ.html" target="_blank" rel="noopener">官方常見問題 ↗</a>
+    </details>
+    <details>
+      <summary><span>台鐵三日券怎麼用</span><i></i></summary>
+      <ul class="pt">
+        <li>搭車前 拿APP的QR&nbsp;Code跟身分證件 到台鐵窗口換紙本票 全台66個車站可以換</li>
+        <li>從你選的那天開始 連續3天都能坐 選了不能改</li>
+        <li>普悠瑪、太魯閣、EMU3000 要先在窗口劃位</li>
+        <li>台鐵跟公車 要排在同一個7天內</li>
+      </ul>
+    </details>
+  </article>
+
+  <!-- 3 開通 Taiwan PASS、預約台灣好行 -->
+  <article class="step" id="bus">
+    <h3><i class="no">3</i><span><span class="sg">開通Taiwan&nbsp;PASS</span> <span class="sg">預約台灣好行</span></span></h3>
+
+    <h4 class="first">先開通</h4>
+    <p class="tx">下載APP 輸入訂單憑證裡 85開頭的序號 再填自己的身分證字號</p>
+    <div class="btns"><a class="go" href="https://tw.piliapp.com/lnk/dl/tw.com.fontrip.citypass.taiwan.production-740tn3" target="_blank" rel="noopener">下載Taiwan&nbsp;PASS&nbsp;APP</a></div>
+    <a class="lk" href="https://www.youtube.com/watch?v=OysEeLES8qQ" target="_blank" rel="noopener">不會用？看官方教學影片 ↗</a>
+
+    <h4>再預約來回公車</h4>
+    <p class="tx">直接在APP裡面預約 這兩班很快額滿</p>
+    <p class="seat two"><span class="wh"><b>9:40</b>去程</span><span class="r">嘉義火車站&nbsp;→ 奮起湖</span><span class="nb">7322D</span></p>
+    <p class="seat two"><span class="wh"><b>17:10</b>回程末班</span><span class="r">阿里山&nbsp;→ 嘉義火車站</span><span class="nb">7322</span></p>
+    <div class="btns"><a class="go alt" href="https://www.taiwantrip.com.tw/Frontend/Bustime/TimeTable/R0008" target="_blank" rel="noopener">看公車時刻表</a></div>
+    <ul class="pt">
+      <li>選「7322阿里山線(台鐵)」 去程選9:40 回程選17:10</li>
+      <li>按了「取得票券」就不能取消 日期確定再按</li>
+      <li>最晚前一天約好 當天不能約</li>
+    </ul>
+
+    <details>
+      <summary><span>沒有Taiwan&nbsp;PASS也可以坐</span><i></i></summary>
+      <ul class="pt">
+        <li>刷悠遊卡、投現都可以</li>
+        <li>怕沒位子 先上網買預約票 一趟244元</li>
+      </ul>
+      <a class="lk" href="https://cyhg.fontour.com/" target="_blank" rel="noopener">去買預約票 ↗</a>
+    </details>
+    <details>
+      <summary><span>開通失敗、約不到怎麼辦</span><i></i></summary>
+      <ul class="pt">
+        <li>名字要填護照上的英文 全部大寫 中間不要空格</li>
+        <li>APP是Taiwan&nbsp;PASS 不是Taiwan&nbsp;FUNPASS</li>
+        <li>選不到日期 按卡片右上角的鉛筆 把計畫旅遊日改成要去的日期</li>
+        <li>約不到9:40 就刷悠遊卡現場排隊 或改坐12:10 去程只有這兩班會停奮起湖</li>
+        <li>約不到17:10 就改早一點的班次 或刷悠遊卡現場排隊</li>
+        <li>奮起湖、石棹是中途站 不能預約 早點去等</li>
+        <li>去程回程各只能搭一趟 中間多搭的刷悠遊卡</li>
+      </ul>
+    </details>
+  </article>
+
+  <!-- 4 預定小火車 -->
+  <article class="step" id="train">
+    <h3><i class="no">4</i><span>預定小火車</span></h3>
+    <p class="tx">訂這兩張就好 一趟100元</p>
+    <p class="seat"><b>13:00</b><span class="r">阿里山&nbsp;→ 沼平</span></p>
+    <p class="seat"><b>16:10</b><span class="r">神木&nbsp;→ 阿里山（末班）</span></p>
+    <p class="tx">搭車前14天到前1天可以訂</p>
+    <div class="btns"><a class="go" href="https://afrts.forest.gov.tw" target="_blank" rel="noopener">小火車訂票</a></div>
+    <div class="hot">
+      <p class="ttl">訂完 先去7-11&nbsp;ibon取票</p>
+      <ul class="pt">
+        <li>輸入預約號 付款跟取票一次搞定</li>
+        <li>一張手續費10元</li>
+        <li>過了付款期限會自動取消</li>
+        <li>先拿到實體票 就能排最前面 搶最後一節車廂😆</li>
+      </ul>
+      <a class="go alt" href="https://afrts.forest.gov.tw/OT08_1.aspx" target="_blank" rel="noopener">ibon怎麼取票</a>
+    </div>
+    <details>
+      <summary><span>其他取票的地方、小孩票</span><i></i></summary>
+      <ul class="pt">
+        <li>這兩段沒有電子票 一定要換實體票</li>
+        <li>嘉義火車站的林鐵窗口 8:00到17:00 帶訂票用的證件正本跟預約號</li>
+        <li>奮起湖站、阿里山站的窗口也可以換</li>
+        <li>小孩未滿115公分免費 未滿6歲帶證件也免費</li>
+        <li>Taiwan&nbsp;PASS已經選了公車 小火車要另外買票</li>
+        <li>連假開放訂票的時間不一樣 看官網公告</li>
+      </ul>
+      <div class="lks"><a class="lk" href="https://afrch.forest.gov.tw/0000300" target="_blank" rel="noopener">小火車時刻表 ↗</a><a class="lk" href="https://afrch.forest.gov.tw/0000270" target="_blank" rel="noopener">官方售票說明 ↗</a></div>
+    </details>
+  </article>
+</div>
+</section>
+
+<!-- ==================== 兩天一夜行程 ==================== -->
+<section class="w trip" id="trip">
+  <h2 class="big">兩天一夜行程</h2>
+  <p class="sub">先點地名 再點號碼 就能打開Google地圖</p>
+
+  <div class="chips" id="chips" data-wait role="group" aria-label="地圖要看哪裡">
+    <button type="button" data-fit="all" aria-pressed="true" style="--c:var(--acc)">整條路線</button>
+    <button type="button" data-fit="fenqihu" aria-pressed="false" style="--c:var(--fenqihu)">奮起湖</button>
+    <button type="button" data-fit="shizhuo" aria-pressed="false" style="--c:var(--shizhuo)">石棹</button>
+    <button type="button" data-fit="alishan" aria-pressed="false" style="--c:var(--alishan)">阿里山</button>
+  </div>
+  <div class="mapframe" id="map"><div class="mapwait" id="mapwait">地圖準備中</div><div id="mapbox"></div></div>
+  <p class="mhint">兩根手指可以放大、移動地圖</p>
+
+<!-- ========== 第一天 ========== -->
+<section class="area" id="day1">
+  <div class="ah"><h3>第一天<small>嘉義 → 奮起湖 → 石棹</small></h3></div>
+
+  <article class="it np" data-k="chiayi" data-n="1" data-ll="23.479075,120.441209">
+    <h4><i class="n">1</i><span class="nm">嘉義火車站</span></h4>
+    <div class="bd">
+      <p class="d">前一天先到嘉義 睡到自然醒</p>
+      <p class="d">在火車站前搭車 提早10分鐘到比較保險</p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=嘉義火車站(前站)&amp;query_place_id=ChIJ-wf60yiUbjQRZwAVNn6qjU0" target="_blank" rel="noopener">Google 地圖</a></div>
+    </div>
+  </article>
+
+  <div class="ride">
+    <span class="ic" aria-hidden="true">🚌</span>
+    <span class="t1">9:40</span><span class="p1">嘉義火車站</span>
+    <span class="t2">11:30</span><span class="p2">奮起湖</span>
+    <a class="bk" href="#bus">先預約</a>
+    <p class="rn">台灣好行7322D 這班會經過奮起湖</p>
+    <a class="lk" href="https://www.taiwantrip.com.tw/Frontend/Bustime/TimeTable/R0008" target="_blank" rel="noopener">看時刻表 ↗</a>
+  </div>
+
+  <article class="it np" data-k="fenqihu" data-n="2" data-ll="23.5046432,120.6977075">
+    <h4><i class="n">2</i><span class="tl">11:30</span><span class="nm">奮起湖第一停車場</span></h4>
+    <div class="bd">
+      <p class="d">在停車場下車 自己走下去</p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=Parc!Here 奮起湖第一停車場&amp;query_place_id=ChIJyRDdmMTCbjQRdAx-Qi5Q4z0" target="_blank" rel="noopener">Google 地圖</a></div>
+    </div>
+  </article>
+
+  <article class="it" data-k="fenqihu" data-n="3" data-ll="23.5046252,120.6965743">
+    <h4><i class="n">3</i><span class="tl">中午</span><span class="nm">鐵道山城🍱</span></h4>
+    <div class="bd">
+      <p class="d">第一站先吃奮起湖便當 我們吃這間</p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=鐵道山城懷舊鐵路便當&amp;query_place_id=ChIJK-Q9Ci7DbjQRcsb9zp_I2mc" target="_blank" rel="noopener">Google 地圖</a></div>
+    </div>
+    <div class="pic"><img src="img/bento.jpg" width="540" height="960" loading="lazy" alt="兩個木盒便當和兩碗湯，放在紅格子桌布上"></div>
+  </article>
+
+  <article class="it" data-k="fenqihu" data-n="4" data-ll="23.503067,120.6947584">
+    <h4><i class="n">4</i><span class="tl">13:00</span><span class="nm">杉墨日禾</span></h4>
+    <div class="bd">
+      <p class="d">吃下午茶 坐著休息一下</p>
+      <p class="h"><span>營業</span><span class="hv">每天 9:30–17:00</span></p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=杉墨日禾 604嘉義縣竹崎鄉中和村49-2&amp;query_place_id=ChIJJZHvGWTDbjQR_7TlLDCI4so" target="_blank" rel="noopener">Google 地圖</a><a href="https://www.instagram.com/sunmoziho_/" target="_blank" rel="noopener">店家IG</a></div>
+    </div>
+    <div class="pic"><img src="img/shanmo.jpg" width="540" height="960" loading="lazy" alt="窗邊的千層蛋糕和霜淇淋，窗外是山"></div>
+  </article>
+
+  <article class="it np" data-k="fenqihu" data-n="5" data-ll="23.505324,120.695108">
+    <h4><i class="n">5</i><span class="nm">奮起湖車站</span></h4>
+    <div class="bd">
+      <p class="d">慢慢走上去看車站 再走回停車場</p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=奮起湖車站&amp;query_place_id=ChIJD9_1g8TCbjQRnaeZjjR7LnE" target="_blank" rel="noopener">Google 地圖</a></div>
+    </div>
+  </article>
+
+  <div class="ride">
+    <span class="ic" aria-hidden="true">🚌</span>
+    <span class="t1">15:10</span><span class="p1">奮起湖第一停車場</span>
+    <span class="t2">15:20</span><span class="p2">石棹</span>
+    <p class="rn">台灣好行7322D 這班刷悠遊卡</p>
+    <p class="rn hi">記得提早過去排隊 沒提早就要站著</p>
+  </div>
+
+  <article class="it np" data-k="shizhuo" data-n="6" data-ll="23.473086,120.6972995">
+    <h4><i class="n">6</i><span class="tl">15:20</span><span class="nm">石棹站牌</span></h4>
+    <div class="bd">
+      <p class="d">提早約民宿老闆來車站接</p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=石棹&amp;query_place_id=ChIJ3yMMph3objQRgBxgNzAvT_g" target="_blank" rel="noopener">Google 地圖</a></div>
+    </div>
+  </article>
+
+  <article class="it" data-k="shizhuo" data-n="7" data-ll="23.477891,120.6989389">
+    <h4><i class="n">7</i><span class="tl">住宿</span><span class="nm">石棹8號</span></h4>
+    <div class="bd">
+      <p class="d">為了不要錯過雲海 我們開著窗簾睡</p>
+      <p class="d">結果早上沒有雲海 但這山景也值得了</p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=石棹八號民宿｜阿里山民宿 604嘉義縣竹崎鄉中和村19鄰號8號&amp;query_place_id=ChIJxU0aNHDDbjQRBUEYaujfm9w" target="_blank" rel="noopener">Google 地圖</a><a href="#stay">住宿影片、訂房</a></div>
+    </div>
+    <div class="pic"><img src="img/room.jpg" width="540" height="960" loading="lazy" alt="房間的大窗戶和窗邊的茶桌，窗外是早上的山景"></div>
+  </article>
+
+  <article class="it" data-k="shizhuo" data-n="8" data-ll="23.4787729,120.7006063">
+    <h4><i class="n">8</i><span class="tl">傍晚</span><span class="nm">霞之道南口</span></h4>
+    <div class="bd">
+      <p class="d">Check in完直接往上走</p>
+      <p class="d">夠幸運的話 雲海跟夕陽一次擁有🌅</p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=霞之道 南口&amp;query_place_id=ChIJYfnkc2DDbjQRaUP0x7mnYxw" target="_blank" rel="noopener">Google 地圖</a></div>
+    </div>
+    <div class="pic"><img src="img/sunset.jpg" width="540" height="960" loading="lazy" alt="茶園前面的雲海和橘色夕陽"></div>
+  </article>
+
+  <article class="it np" data-k="shizhuo" data-n="9" data-ll="23.4714559,120.7049511">
+    <h4><i class="n">9</i><span class="tl">晚餐</span><span class="nm">佐一茶屋</span></h4>
+    <div class="bd">
+      <p class="d">吃火鍋</p>
+      <p class="h"><span>營業</span><span class="hv">8:30–21:00，週四只到 17:00</span></p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=佐一茶屋 605嘉義縣阿里山鄉樂野村2號之9號&amp;query_place_id=ChIJmdG5RubpbjQRTP09bk7xmwE" target="_blank" rel="noopener">Google 地圖</a></div>
+    </div>
+  </article>
+</section>
+
+<!-- ========== 第二天 ========== -->
+<section class="area" id="day2">
+  <div class="ah"><h3>第二天<small>石棹 → 阿里山 → 嘉義</small></h3></div>
+
+  <article class="it" data-k="shizhuo">
+    <h4><i class="n">6</i><span class="tl">8:30</span><span class="nm">回到石棹站牌</span></h4>
+    <div class="bd">
+      <p class="d">吃完早餐 請民宿送你到站牌</p>
+      <p class="d">我們那天沒趕上 11:30的小火車</p>
+      <p class="d">所以小火車訂13:00 那班比較剛好</p>
+    </div>
+    <div class="pic"><img src="img/bus.jpg" width="540" height="960" loading="lazy" alt="橘色的台灣好行公車停在石棹"></div>
+  </article>
+
+  <div class="ride">
+    <span class="ic" aria-hidden="true">🚌</span>
+    <span class="t1">10:15</span><span class="p1">石棹</span>
+    <span class="t2">11:10</span><span class="p2">阿里山轉運站</span>
+    <p class="rn">台灣好行 我們刷悠遊卡</p>
+  </div>
+
+  <article class="it" data-k="alishan" data-n="10" data-ll="23.5083347,120.8015244">
+    <h4><i class="n">10</i><span class="tl">11:10</span><span class="nm">阿里山轉運站</span></h4>
+    <div class="bd">
+      <p class="d">先到一樓櫃子寄行李 記得看一下幾點關</p>
+      <p class="d">樓上有間咖啡廳 森2488m☕️</p>
+      <p class="d">入園門票 坐公車上去一人150元 3到6歲10元 有票根先留著</p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=阿里山轉運站&amp;query_place_id=ChIJw81SUybcbjQRxBCOQEz4Dns" target="_blank" rel="noopener">Google 地圖</a><a href="https://recreation.forest.gov.tw/Forest/RA?typ=0&amp;typ_id=0500001" target="_blank" rel="noopener">園區官網</a></div>
+    </div>
+    <div class="pic"><img src="img/sen2488.jpg" width="540" height="960" loading="lazy" alt="咖啡廳窗邊的兩壺茶和蛋糕，窗外是山和藍天"></div>
+  </article>
+
+  <article class="it" data-k="alishan" data-n="11" data-ll="23.510071,120.804258">
+    <h4><i class="n">11</i><span class="nm">阿里山車站</span></h4>
+    <div class="bd">
+      <p class="d">慢慢走上去 也是挺舒服的</p>
+      <p class="d">小火車先換好實體票 就能排最前面 搶最後一節車廂😆</p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=阿里山火車站&amp;query_place_id=ChIJDSNj-Z3ebjQRhkZFHbkVaM0" target="_blank" rel="noopener">Google 地圖</a></div>
+    </div>
+    <div class="pic"><img src="img/train.jpg" width="540" height="960" loading="lazy" alt="森林旁的紅色小火車車廂"></div>
+  </article>
+
+  <div class="ride">
+    <span class="ic" aria-hidden="true">🚂</span>
+    <span class="t1">13:00</span><span class="p1">阿里山車站</span>
+    <span class="t2">13:06</span><span class="p2">沼平車站</span>
+    <a class="bk" href="#train">先訂票</a>
+    <p class="rn">沼平線 一趟100元</p>
+  </div>
+
+  <article class="it" data-k="alishan" data-n="12" data-ll="23.51441,120.813853" data-g="https://www.google.com/maps/search/?api=1&amp;query=沼平車站&amp;query_place_id=ChIJiesxmKLebjQR5vvGcr7ji4U">
+    <h4><i class="n">12</i><span class="nm">沼平車站</span></h4>
+    <div class="bd">
+      <p class="d">下車後一路下坡</p>
+      <p class="d">兩大一小走走停停 狂拍猛拍</p>
+    </div>
+    <div class="pic"><img src="img/pond.jpg" width="540" height="960" loading="lazy" alt="森林裡的水池，樹影落在水面上"></div>
+  </article>
+
+  <article class="it" data-k="alishan" data-n="13" data-ll="23.5179,120.8103" data-g="https://www.google.com/maps/search/?api=1&amp;query=阿里山受鎮宮&amp;query_place_id=ChIJ-0c8yaPebjQR2spWhYaLpJw">
+    <h4><i class="n">13</i><span class="tl">14:00</span><span class="nm">休息區（受鎮宮旁邊）</span></h4>
+    <div class="bd">
+      <p class="d">激推20號攤的<wbr>豆乾控肉堡🔥</p>
+      <p class="d">好吃到我買了第二個</p>
+    </div>
+    <div class="pic"><img src="img/burger.jpg" width="540" height="960" loading="lazy" alt="手上拿著豆乾控肉堡，後面是20號攤的招牌"></div>
+  </article>
+
+  <article class="it" data-k="alishan">
+    <h4><i class="n">13</i><span class="nm">19號攤的愛玉</span></h4>
+    <div class="bd">
+      <p class="d">隔壁老闆娘很有氣質</p>
+      <p class="d">所以我又買了愛玉</p>
+    </div>
+    <div class="pic"><img src="img/aiyu.jpg" width="540" height="960" loading="lazy" alt="從大桶子裡舀出來的野生愛玉"></div>
+  </article>
+
+  <article class="it" data-k="alishan" data-n="14" data-ll="23.5165107,120.8091955" data-g="https://www.google.com/maps/search/?api=1&amp;query=阿里山 三代木&amp;query_place_id=ChIJ43N2iqHebjQR5BP7BKvzB4w">
+    <h4><i class="n">14</i><span class="nm">三代木</span></h4>
+    <div class="bd">
+      <p class="d">吃飽繼續走左邊 順便看神奇的三代木</p>
+      <p class="d">再往神木站走</p>
+    </div>
+    <div class="pic"><img src="img/sandaimu.jpg" width="540" height="960" loading="lazy" alt="三代木的樹根和第一代、三代木的牌子"></div>
+    <div class="tip"><p class="d">巨木群棧道(1)施工 封到2027年5月底</p><p class="d">官方說改走 慈雲寺下方步道、巨木群棧道(2)</p><a href="https://recreation.forest.gov.tw/News/News?id=20260112001" target="_blank" rel="noopener">封閉公告</a></div>
+  </article>
+
+  <article class="it" data-k="alishan" data-n="15" data-ll="23.519174,120.80668">
+    <h4><i class="n">15</i><span class="tl">15:28</span><span class="nm">神木車站</span></h4>
+    <div class="bd">
+      <p class="d">巧遇全檜木的<wbr>賞楓列車🍁</p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=神木車站&amp;query_place_id=ChIJuSTkMKLebjQRPY4ptIrnmss" target="_blank" rel="noopener">Google 地圖</a></div>
+    </div>
+    <div class="pic"><img src="img/steam.jpg" width="540" height="960" loading="lazy" alt="冒著白煙的蒸汽火車拉著檜木車廂"></div>
+  </article>
+
+  <div class="ride">
+    <span class="ic" aria-hidden="true">🚂</span>
+    <span class="t1">16:10</span><span class="p1">神木車站</span>
+    <span class="t2">16:17</span><span class="p2">阿里山車站</span>
+    <a class="bk" href="#train">先訂票</a>
+    <p class="rn">神木線 一趟100元 這是末班 不要錯過</p>
+  </div>
+
+  <article class="it" data-k="alishan">
+    <h4><i class="n">10</i><span class="nm">走回阿里山轉運站</span></h4>
+    <div class="bd">
+      <p class="d">路上還遇到超美的楓樹</p>
+      <p class="d">走回轉運站拿行李 我們那時候還有開</p>
+    </div>
+    <div class="pic"><img src="img/maple.jpg" width="540" height="960" loading="lazy" alt="藍天下整棵金黃色的楓樹"></div>
+  </article>
+
+  <div class="ride">
+    <span class="ic" aria-hidden="true">🚌</span>
+    <span class="t1">17:10</span><span class="p1">阿里山轉運站</span>
+    <span class="t2">約19:40</span><span class="p2">嘉義火車站</span>
+    <a class="bk" href="#bus">先預約</a>
+    <p class="rn">末班公車7322 不要錯過</p>
+  </div>
+
+  <figure class="wide"><img src="img/cloudsea.jpg" width="1520" height="855" loading="lazy" alt="傍晚的阿里山雲海，天邊是橘黃色"><figcaption>早上沒看到的雲海 原來在這裡等我們</figcaption></figure>
+</section>
+</section>
+</main>
+
+<section class="cta" aria-label="追蹤與分享">
+  <h2><span>看完阿里山，</span><span>也歡迎你來花蓮☀️</span></h2>
+  <div class="row">
+    <a class="follow" href="https://www.instagram.com/fusaymulie/" target="_blank" rel="noopener">追蹤 @fusaymulie</a>
+    <a class="btn2" href="https://fusaymulie.github.io/fusay-hualien/">花東好吃好玩懶人包</a>
+  </div>
+  <p class="shl">分享給想去阿里山的朋友</p>
+  <div class="row shr">
+    <button class="btn2" type="button" data-share="copy">複製網址</button>
+    <button class="btn2" type="button" data-share="ig">傳給 IG 好友</button>
+  </div>
+  <p id="shared" role="status"></p>
+</section>
+
+<footer class="w foot">
+  <p>行程是 <a href="https://www.instagram.com/fusaymulie/" target="_blank" rel="noopener">@fusaymulie</a> 2026 年 12 月 7、8 日自己走的</p>
+  <p><span class="seg">班次、票價、優惠依官方網站，</span><span class="seg">營業時間依 Google 地圖</span><br><span class="seg">2026 年 12 月 14 日查詢，</span><span class="seg">可能臨時調整，</span><span class="seg">出發前請再確認</span></p>
+  <div class="copy">
+    <p class="c1">© 2026 Fusay Mulie（@fusaymulie）版權所有</p>
+    <p><span class="seg">標題、文字介紹、</span><span class="seg">行程編排、</span><span class="seg">照片皆為原創內容</span></p>
+    <p><span class="seg">未經同意請勿轉載、重製或商業使用，</span><span class="seg">歡迎直接分享網址</span></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+// 優惠過期自己收起來：data-until 是最後一天（台灣時間）；有 data-after 的不收，改成那幾個字
+for(const el of $$("[data-until]"))if(Date.now()>Date.parse(el.dataset.until+"T23:59:59+08:00")){if(el.dataset.after)el.textContent=el.dataset.after;else el.hidden=true}
+
+// 斷句：照空格和標點分段，手機上換行時不會把詞拆開（不想被拆開的地方用 &nbsp;）
+const seg=s=>{const f=document.createDocumentFragment();let c="",dp=0;
+  const put=()=>{if(c){const e=document.createElement("span");e.className="sg";e.textContent=c;f.append(e)}c=""};
+  for(const ch of s.replace(/[ \t\n]+/g," ")){
+    if(!dp&&"（「".includes(ch))put();
+    if(ch==="（")dp++;else if(ch==="）"&&dp)dp--;
+    if(ch===" "&&!dp){put();f.append(" ");continue}
+    c+=ch;if(!dp&&"、，；｜：".includes(ch))put()}
+  put();return f};
+for(const el of $$(".sub,.tx,.cap,.psm,.ttl,.pt li,.seat .r,.d,.rn,.hv,.wide figcaption"))for(const n of [...el.childNodes])if(n.nodeType===3&&n.data.trim())n.replaceWith(seg(n.data));
+
+// 上面那一排：捲到哪一段就亮哪一格
+{const TABS=$$("#idx a"),SECS=TABS.map(a=>$(a.getAttribute("href"))),bar=$(".bar");let wait=false;
+  const spy=()=>{wait=false;const y=bar.getBoundingClientRect().bottom+60;let on=-1;SECS.forEach((s,i)=>{if(s.getBoundingClientRect().top<=y)on=i});
+    TABS.forEach((a,i)=>{if(i===on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")})};
+  const ask=()=>{if(!wait){wait=true;requestAnimationFrame(spy)}};
+  addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);spy()}
+
+// 地圖：Leaflet ＋ 內政部國土測繪中心的臺灣通用電子地圖（免費、不用申請）。圖釘直接讀上面每一站的 data-n、data-ll
+const STOPS=$$(".it[data-ll]").map(el=>({el,n:el.dataset.n,k:el.dataset.k,ll:el.dataset.ll.split(",").map(Number),c:getComputedStyle(el).getPropertyValue("--c").trim(),
+  t:($(".tl",el)||{textContent:""}).textContent,name:$(".nm",el).textContent,g:el.dataset.g||$(".acts a",el).href}));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue("--"+v).trim();
+const AREA=[["chiayi","嘉義火車站",[23.479075,120.441209],"up l"],["fenqihu","奮起湖",[23.5045,120.6962],"up r"],["shizhuo","石棹",[23.4757,120.7002],"dn"],["alishan","阿里山",[23.5140,120.8080],"up r"]];
+const NEAR=14,CHIPS=$$("#chips button");let map=null;
+const press=k=>{for(const b of CHIPS)b.setAttribute("aria-pressed",String(b.dataset.fit===k))};
+function fit(k){if(!map)return;map.closePopup();
+  const W=$("#mapbox").clientWidth,on=STOPS.filter(p=>p.k===k);
+  map.options.zoomSnap=W>=600||(!on.length&&W>=304)?1:.25;
+  if(on.length)map.fitBounds(on.map(p=>p.ll),{paddingTopLeft:[22,26],paddingBottomRight:[22,30],maxZoom:17,animate:false});
+  else map.fitBounds(AREA.map(a=>a[2]),{paddingTopLeft:[16,52],paddingBottomRight:[16,52],animate:false});
+  press(k)}
+function initMap(){
+  const coarse=matchMedia("(pointer:coarse)").matches;
+  map=L.map("mapbox",{zoomControl:false,scrollWheelZoom:false,dragging:!coarse,minZoom:8,maxZoom:18});
+  $("#mapwait").remove();$("#chips").removeAttribute("data-wait");
+  map.attributionControl.setPrefix(false);
+  L.control.zoom({position:"topright",zoomInTitle:"放大",zoomOutTitle:"縮小"}).addTo(map);
+  L.tileLayer("https://wmts.nlsc.gov.tw/wmts/EMAP16/default/GoogleMapsCompatible/{z}/{y}/{x}",{maxZoom:18,attribution:'地圖：<a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener">內政部國土測繪中心</a>'}).addTo(map);
+  const pins=L.layerGroup(),over=L.layerGroup();
+  for(const p of STOPS){
+    const m=L.marker(p.ll,{title:`${p.n} ${p.name}`,riseOnHover:true,icon:L.divIcon({className:"pin",html:`<i style="background:${p.c}">${p.n}</i>`,iconSize:[30,30],popupAnchor:[0,-12]})}).addTo(pins);
+    m.bindPopup(()=>{const d=document.createElement("div"),b=document.createElement("b"),t=document.createElement("span"),l=document.createElement("div"),g=document.createElement("a"),s=document.createElement("a");
+      t.className="tm";t.textContent=p.t;if(p.t)b.append(t);b.append(seg(p.name));l.className="pl";
+      g.href=p.g;g.target="_blank";g.rel="noopener";g.textContent="Google 地圖 ↗";
+      s.href="#";s.textContent="看這一站 ↓";s.onclick=e=>{e.preventDefault();e.stopPropagation();p.el.scrollIntoView()};
+      l.append(g,s);d.append(b,l);return d},{maxWidth:Math.min(260,$("#mapbox").clientWidth-110),minWidth:150,autoPanPaddingTopLeft:[8,8],autoPanPaddingBottomRight:[52,8]});
+  }
+  L.polyline(AREA.map(a=>a[2]),{color:css("acc"),weight:3,opacity:.75,dashArray:"1 8",interactive:false}).addTo(over);
+  for(const [k,name,ll,dir] of AREA){
+    const i=L.divIcon({className:"ov "+dir,html:`<b style="background:${css(k)}">${name}</b><i style="background:${css(k)}"></i>`,iconSize:null});
+    const m=L.marker(ll,{icon:i,title:name,riseOnHover:true}).addTo(over);
+    m.on("click",()=>k==="chiayi"?map.setView(ll,16,{animate:false}):fit(k));
+  }
+  // 標籤的小圓點對準位置
+  const place=()=>{for(const el of $$(".ov",$("#mapbox"))){const dot=$("i",el);el.style.marginLeft=-(dot.offsetLeft+dot.offsetWidth/2)+"px";el.style.marginTop=-(dot.offsetTop+dot.offsetHeight/2)+"px"}};
+  const swap=()=>{if(map.getZoom()>=NEAR){map.removeLayer(over);map.addLayer(pins);if(CHIPS[0].getAttribute("aria-pressed")==="true")press("")}
+    else{map.removeLayer(pins);map.addLayer(over);place();press("all")}};
+  map.on("zoomend",swap);fit("all");swap();
+  for(const b of CHIPS)b.addEventListener("click",()=>fit(b.dataset.fit));
+  document.fonts&&document.fonts.ready.then(()=>{if(map.hasLayer(over))place()});
+}
+{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";s.integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO";s.crossOrigin="anonymous";
+ s.onload=initMap;s.onerror=()=>{$("#mapwait").textContent="地圖載入不了，下面的行程有 Google 地圖可以點"};document.head.append(s)}
+
+// 分享：複製網址、傳給 IG 好友
+{const U=location.href.split("#")[0],o=$("#shared"),mob=matchMedia("(pointer:coarse)").matches;
+  const copy=async()=>{try{await navigator.clipboard.writeText(U);return true}catch(e){const t=document.createElement("textarea");t.value=U;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.append(t);t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();return ok}};
+  document.addEventListener("click",async e=>{const b=e.target.closest("[data-share]");if(!b)return;const k=b.dataset.share;
+    if(k==="ig"&&mob&&navigator.share){try{await navigator.share({title:document.title,url:U});o.textContent="";return}catch(err){if(err&&err.name==="AbortError")return}}
+    const ok=await copy();
+    if(k==="ig"){o.textContent=ok?"網址已複製，到 IG 私訊貼給朋友就好":"網址："+U;if(!mob)window.open("https://www.instagram.com/direct/inbox/","_blank","noopener")}
+    else o.textContent=ok?"網址已複製，貼給朋友吧":"網址："+U})}
+
+
+// 網站總瀏覽量：跟花東懶人包同一個計數服務，阿里山自己算一份；只算正式網址，連不上就不顯示
+{const v=$("#views");if(location.hostname==="fusaymulie.github.io")fetch("https://abacus.jasoncameron.dev/hit/fusaymulie-hualien/alishan").then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j.value==="number"){v.lastElementChild.textContent=j.value.toLocaleString("en-US");v.hidden=false}}).catch(()=>{})}
+})();
+</script>
+</body>
+</html>
