@@ -13,7 +13,9 @@
   ・KKday 邀請碼在 id="invite" 那一段，要換或拿掉改那裡就好。
   ・行程的每一站是一段 <article class="it">。data-n 是地圖上的號碼，data-k 是哪一區，data-ll 是座標（緯度,經度），地圖的圖釘會自動跟著這裡改。
   ・同一個地方第二次出現（例如最後走回轉運站），號碼照寫，但不要再放 data-ll，圖釘才不會重複。
-  ・坐車的那幾段是 <div class="ride">。
+  ・坐車的那幾段是 <div class="ride">；列兩個班次的是 <div class="ride two">。
+  ・第二天的 A、B 兩個版本在 id="ab"。改班次的時候，這幾個地方要一起改：id="ab"、它下面的「往沼平」「神木回阿里山」「回嘉義火車站」、行前功課的 id="bus" 和 id="train"。
+  ・石棹8號的住宿影片放了兩個地方（行前功課 id="stay"、第一天第 7 站），要換影片兩個一起換。
   ・照片在 img 資料夾，都是 Fusay 自己拍的影片截出來的。
   ・改了班次、票價、優惠、營業時間，最下面的查詢日期要一起改。
 -->
@@ -22,7 +24,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Fusay 不開車玩阿里山兩天一夜懶人包</title>
-<meta name="description" content="不開車、不早起、不看日出。先照 4 步做完行前功課（住宿、Taiwan PASS、台灣好行、小火車），再跟著 Fusay 的地圖玩兩天一夜。">
+<meta name="description" content="不開車、不看日出。先照 4 步做完行前功課（住宿、Taiwan PASS、台灣好行、小火車），再跟著 Fusay 的地圖玩兩天一夜。">
 <meta name="author" content="Fusay Mulie（@fusaymulie）">
 <meta name="copyright" content="© 2026 Fusay Mulie（@fusaymulie）版權所有">
 <meta property="og:title" content="Fusay 不開車玩阿里山兩天一夜懶人包">
@@ -213,7 +215,7 @@ details .pt{margin:0 0 12px;font-size:15px}
 .it.np{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "b"}
 .it>h4{grid-area:t;margin:0;font-size:18px;font-weight:500;line-height:1.45}
 .it>.bd{grid-area:b}
-.it>.pic{grid-area:r}
+.it>.pic,.it>.reel{grid-area:r}
 .it>.tip{grid-area:x}
 .it h4 .n{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;background:var(--c);color:#fff;font:700 13px/1 "Noto Sans TC",sans-serif;vertical-align:2px}
 .it h4 .tl{display:inline-block;margin-right:6px;color:var(--acc)}
@@ -240,6 +242,8 @@ details .pt{margin:0 0 12px;font-size:15px}
   .it{grid-template-columns:minmax(0,1fr) 108px;grid-template-areas:"t t" "b r" "x x";gap:0 12px}
   .pic{width:108px;height:192px;margin-top:8px}
   .reel{--k:.55}
+  .it.vid{grid-template-columns:minmax(0,1fr) auto}
+  .it>.reel{margin-top:8px}
   .h{font-size:clamp(12px,calc((100vw - 2*var(--g) - 128px) / 14.4),14px)}
 }
 @media(max-width:359px){.reel{--k:.47}}
@@ -255,6 +259,33 @@ details .pt{margin:0 0 12px;font-size:15px}
 .ride .lk{grid-column:2/-1;justify-self:start;margin-bottom:-10px}
 .ride .rn{grid-column:2/-1;margin:6px 0 0;font-size:14px;color:var(--sub);line-height:1.6}
 .ride .rn.hi{margin-top:0;color:var(--ink);font-weight:500}
+/* 列兩個班次的 */
+.ride.two{grid-template-columns:auto minmax(0,1fr) auto}
+.ride.two .ic{grid-area:1/1}
+.ride.two .rt{grid-area:1/2;margin:0;font-size:16px;font-weight:700;line-height:1.5}
+.ride.two .bk{grid-area:1/3}
+.ride.two .tms,.ride.two .rn,.ride.two .lk{grid-column:2/-1}
+@media(max-width:359px){.step .ride.two .tms,.step .ride.two .lk{grid-column:1/-1}}
+.tms{margin:6px 0 0;padding:0;list-style:none;font-size:15px}
+.tms li{display:flex;align-items:baseline;gap:0 10px;padding:3px 0;line-height:1.5}
+.tms b{flex:none;color:var(--acc);font-size:16px;font-variant-numeric:tabular-nums}
+.tms span{font-weight:500}
+.tms span b{margin-right:3px}
+.tms .fr{flex-wrap:wrap;gap:0 16px}
+.tms small{margin-left:4px;font-size:14px;font-weight:400;color:var(--sub);white-space:nowrap}
+/* A、B 兩個版本 */
+.v{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--acc);color:#fff;font:700 14px/1 "Noto Sans TC",sans-serif}
+.v.b{background:var(--shizhuo)}
+.ab{margin:16px 0;padding:14px;border-radius:16px;background:var(--soft);scroll-margin-top:76px}
+.vs{display:grid;gap:10px}
+.ver{padding:14px 16px 12px;border-radius:12px;background:#fff}
+.ver h4{display:flex;align-items:center;gap:10px;margin:0;font-size:17px;font-weight:700;line-height:1.45}
+.ver .v{width:28px;height:28px;border-radius:8px;font-size:17px}
+.ver.b .tms b,.tms .v.b+b{color:var(--shizhuo)}
+.ab .rn{margin:2px 2px 0;font-size:14px;line-height:1.6;color:var(--sub)}
+.ab .rn.hi{margin-top:12px;font-size:15px;font-weight:700;color:var(--ink)}
+.ab .lk{margin:0 2px -8px}
+@media(min-width:600px){.ab{padding:16px}.vs{grid-template-columns:1fr 1fr;gap:12px}}
 .wide{margin:18px 0 0}
 .wide img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:16px;background:var(--soft)}
 .wide figcaption{margin-top:10px;font-size:15px;text-align:center}
@@ -325,16 +356,14 @@ details .pt{margin:0 0 12px;font-size:15px}
     <h3><i class="no">1</i><span>確認住宿</span></h3>
     <div class="duo">
       <div class="t">
-        <p class="tx">我們住石棹8號</p>
-        <p class="tx">雲景雙人房 含早餐</p>
-        <p class="tx">4800元 加床800元</p>
-        <p class="tx">2026.12.7 平日價</p>
+        <p class="tx"><span class="sg">我們2026.12.7平日</span><span class="sg">住石棹8號</span></p>
+        <p class="tx">雲景雙人房含早餐</p>
+        <p class="tx"><span class="sg">4800元</span><span class="sg">+加床800元</span></p>
       </div>
       <div class="reel"><iframe loading="lazy" title="石棹8號住宿影片" src="https://www.instagram.com/reel/Dg2HxyesggI/embed/" scrolling="no" tabindex="-1"></iframe><a class="reel-go" href="https://www.instagram.com/p/Dg2HxyesggI/" target="_blank" rel="noopener" aria-label="在 Instagram 看石棹8號住宿影片"></a></div>
       <div class="b">
         <div class="btns">
-          <a class="go" href="https://www.instagram.com/p/Dg2HxyesggI/" target="_blank" rel="noopener">看我的住宿影片</a>
-          <div><a class="go alt" href="https://www.instagram.com/shihjhuo_no.8/" target="_blank" rel="noopener">找石棹8號訂房</a>
+          <div><a class="go" href="https://www.instagram.com/shihjhuo_no.8/" target="_blank" rel="noopener">找石棹8號訂房</a>
           <p class="cap">點進IG 用官方LINE訂 順便約老闆來車站接</p></div>
         </div>
       </div>
@@ -395,12 +424,13 @@ details .pt{margin:0 0 12px;font-size:15px}
     <a class="lk" href="https://www.youtube.com/watch?v=OysEeLES8qQ" target="_blank" rel="noopener">不會用？看官方教學影片 ↗</a>
 
     <h4>再預約來回公車</h4>
-    <p class="tx">直接在APP裡面預約 這兩班很快額滿</p>
+    <p class="tx">直接在APP裡面預約 很快額滿 早點約</p>
     <p class="seat two"><span class="wh"><b>9:40</b>去程</span><span class="r">嘉義火車站&nbsp;→ 奮起湖</span><span class="nb">7322D</span></p>
+    <p class="seat two"><span class="wh"><b>16:10</b>回程</span><span class="r">阿里山&nbsp;→ 嘉義火車站</span><span class="nb">7322</span></p>
     <p class="seat two"><span class="wh"><b>17:10</b>回程末班</span><span class="r">阿里山&nbsp;→ 嘉義火車站</span><span class="nb">7322</span></p>
     <div class="btns"><a class="go alt" href="https://www.taiwantrip.com.tw/Frontend/Bustime/TimeTable/R0008" target="_blank" rel="noopener">看公車時刻表</a></div>
     <ul class="pt">
-      <li>選「7322阿里山線(台鐵)」 去程選9:40 回程選17:10</li>
+      <li>選「7322阿里山線(台鐵)」 去程選9:40 回程選16:10或17:10</li>
       <li>按了「取得票券」就不能取消 日期確定再按</li>
       <li>最晚前一天約好 當天不能約</li>
     </ul>
@@ -420,7 +450,7 @@ details .pt{margin:0 0 12px;font-size:15px}
         <li>APP是Taiwan&nbsp;PASS 不是Taiwan&nbsp;FUNPASS</li>
         <li>選不到日期 按卡片右上角的鉛筆 把計畫旅遊日改成要去的日期</li>
         <li>約不到9:40 就刷悠遊卡現場排隊 或改坐12:10 去程只有這兩班會停奮起湖</li>
-        <li>約不到17:10 就改早一點的班次 或刷悠遊卡現場排隊</li>
+        <li>約不到17:10 就改16:10 或刷悠遊卡現場排隊</li>
         <li>奮起湖、石棹是中途站 不能預約 早點去等</li>
         <li>去程回程各只能搭一趟 中間多搭的刷悠遊卡</li>
       </ul>
@@ -430,9 +460,25 @@ details .pt{margin:0 0 12px;font-size:15px}
   <!-- 4 預定小火車 -->
   <article class="step" id="train">
     <h3><i class="no">4</i><span>預定小火車</span></h3>
-    <p class="tx">訂這兩張就好 一趟100元</p>
-    <p class="seat"><b>13:00</b><span class="r">阿里山&nbsp;→ 沼平</span></p>
-    <p class="seat"><b>16:10</b><span class="r">神木&nbsp;→ 阿里山（末班）</span></p>
+    <p class="tx">提早買票 自己選時間上車</p>
+    <p class="tx">這兩段各訂一張 一趟100元</p>
+    <div class="ride two">
+      <span class="ic" aria-hidden="true">🚂</span>
+      <p class="rt">阿里山往沼平</p>
+      <ul class="tms">
+        <li><i class="v a">A</i><b>11:30</b><span>早上最後一班</span></li>
+        <li><i class="v b">B</i><b>13:00</b><span>下午第一班</span></li>
+      </ul>
+      <a class="lk" href="#ab">看第二天的A、B兩個版本 ↓</a>
+    </div>
+    <div class="ride two">
+      <span class="ic" aria-hidden="true">🚂</span>
+      <p class="rt">神木回阿里山</p>
+      <ul class="tms">
+        <li><b>15:40</b><span>倒數第二班</span></li>
+        <li><b>16:10</b><span>末班車</span></li>
+      </ul>
+    </div>
     <p class="tx">搭車前14天到前1天可以訂</p>
     <div class="btns"><a class="go" href="https://afrts.forest.gov.tw" target="_blank" rel="noopener">小火車訂票</a></div>
     <div class="hot">
@@ -548,14 +594,14 @@ details .pt{margin:0 0 12px;font-size:15px}
     </div>
   </article>
 
-  <article class="it" data-k="shizhuo" data-n="7" data-ll="23.477891,120.6989389">
+  <article class="it vid" data-k="shizhuo" data-n="7" data-ll="23.477891,120.6989389">
     <h4><i class="n">7</i><span class="tl">住宿</span><span class="nm">石棹8號</span></h4>
     <div class="bd">
       <p class="d">為了不要錯過雲海 我們開著窗簾睡</p>
       <p class="d">結果早上沒有雲海 但這山景也值得了</p>
-      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=石棹八號民宿｜阿里山民宿 604嘉義縣竹崎鄉中和村19鄰號8號&amp;query_place_id=ChIJxU0aNHDDbjQRBUEYaujfm9w" target="_blank" rel="noopener">Google 地圖</a><a href="#stay">住宿影片、訂房</a></div>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=石棹八號民宿｜阿里山民宿 604嘉義縣竹崎鄉中和村19鄰號8號&amp;query_place_id=ChIJxU0aNHDDbjQRBUEYaujfm9w" target="_blank" rel="noopener">Google 地圖</a><a href="https://www.instagram.com/shihjhuo_no.8/" target="_blank" rel="noopener">訂房</a></div>
     </div>
-    <div class="pic"><img src="img/room.jpg" width="540" height="960" loading="lazy" alt="房間的大窗戶和窗邊的茶桌，窗外是早上的山景"></div>
+    <div class="reel"><iframe loading="lazy" title="石棹8號住宿影片" src="https://www.instagram.com/reel/Dg2HxyesggI/embed/" scrolling="no" tabindex="-1"></iframe><a class="reel-go" href="https://www.instagram.com/p/Dg2HxyesggI/" target="_blank" rel="noopener" aria-label="在 Instagram 看石棹8號住宿影片"></a></div>
   </article>
 
   <article class="it" data-k="shizhuo" data-n="8" data-ll="23.4787729,120.7006063">
@@ -583,24 +629,42 @@ details .pt{margin:0 0 12px;font-size:15px}
   <div class="ah"><h3>第二天<small>石棹 → 阿里山 → 嘉義</small></h3></div>
 
   <article class="it" data-k="shizhuo">
-    <h4><i class="n">6</i><span class="tl">8:30</span><span class="nm">回到石棹站牌</span></h4>
+    <h4><i class="n">6</i><span class="nm">回到石棹站牌</span></h4>
     <div class="bd">
       <p class="d">吃完早餐 請民宿送你到站牌</p>
-      <p class="d">我們那天沒趕上 11:30的小火車</p>
-      <p class="d">所以小火車訂13:00 那班比較剛好</p>
+      <p class="d">這天有兩個版本 選一個就好</p>
     </div>
     <div class="pic"><img src="img/bus.jpg" width="540" height="960" loading="lazy" alt="橘色的台灣好行公車停在石棹"></div>
   </article>
 
-  <div class="ride">
-    <span class="ic" aria-hidden="true">🚌</span>
-    <span class="t1">10:15</span><span class="p1">石棹</span>
-    <span class="t2">11:10</span><span class="p2">阿里山轉運站</span>
-    <p class="rn">台灣好行 我們刷悠遊卡</p>
+  <div class="ab" id="ab">
+    <div class="vs">
+      <section class="ver a">
+        <h4><i class="v a">A</i><span>早起早回家</span></h4>
+        <ul class="tms">
+          <li><b>10:15</b><span>石棹🚌<small>7322C</small></span></li>
+          <li><b>11:10</b><span>到轉運站</span></li>
+          <li><b>11:30</b><span>阿里山車站🚂沼平</span></li>
+        </ul>
+      </section>
+      <section class="ver b">
+        <h4><i class="v b">B</i><span>我要睡飽再去吸芬多精</span></h4>
+        <ul class="tms">
+          <li><b>11:45</b><span>石棹🚌<small>7322</small></span></li>
+          <li><b>12:40</b><span>到轉運站</span></li>
+          <li><b>13:00</b><span>阿里山車站🚂沼平</span></li>
+        </ul>
+      </section>
+    </div>
+    <p class="rn hi">兩個版本 下公車到小火車都只有20分鐘</p>
+    <p class="rn">我們坐10:15 就沒趕上11:30的小火車</p>
+    <p class="rn">行李寄好 直接走去車站 大約6分鐘</p>
+    <p class="rn">公車刷悠遊卡 石棹不能預約 早點去排隊</p>
+    <a class="lk" href="https://www.taiwantrip.com.tw/Frontend/Bustime/TimeTable/R0008" target="_blank" rel="noopener">看時刻表 ↗</a>
   </div>
 
   <article class="it" data-k="alishan" data-n="10" data-ll="23.5083347,120.8015244">
-    <h4><i class="n">10</i><span class="tl">11:10</span><span class="nm">阿里山轉運站</span></h4>
+    <h4><i class="n">10</i><span class="nm">阿里山轉運站</span></h4>
     <div class="bd">
       <p class="d">先到一樓櫃子寄行李 記得看一下幾點關</p>
       <p class="d">樓上有間咖啡廳 森2488m☕️</p>
@@ -620,12 +684,16 @@ details .pt{margin:0 0 12px;font-size:15px}
     <div class="pic"><img src="img/train.jpg" width="540" height="960" loading="lazy" alt="森林旁的紅色小火車車廂"></div>
   </article>
 
-  <div class="ride">
+  <div class="ride two">
     <span class="ic" aria-hidden="true">🚂</span>
-    <span class="t1">13:00</span><span class="p1">阿里山車站</span>
-    <span class="t2">13:06</span><span class="p2">沼平車站</span>
+    <p class="rt">往沼平</p>
     <a class="bk" href="#train">先訂票</a>
-    <p class="rn">沼平線 一趟100元</p>
+    <ul class="tms">
+      <li><i class="v a">A</i><b>11:30</b><span>早上最後一班</span></li>
+      <li><i class="v b">B</i><b>13:00</b><span>下午第一班</span></li>
+    </ul>
+    <p class="rn">沼平線 坐6分鐘 一趟100元</p>
+    <p class="rn">我們坐13:00 下面的時間是照我們走的</p>
   </div>
 
   <article class="it" data-k="alishan" data-n="12" data-ll="23.51441,120.813853" data-g="https://www.google.com/maps/search/?api=1&amp;query=沼平車站&amp;query_place_id=ChIJiesxmKLebjQR5vvGcr7ji4U">
@@ -674,12 +742,16 @@ details .pt{margin:0 0 12px;font-size:15px}
     <div class="pic"><img src="img/steam.jpg" width="540" height="960" loading="lazy" alt="冒著白煙的蒸汽火車拉著檜木車廂"></div>
   </article>
 
-  <div class="ride">
+  <div class="ride two">
     <span class="ic" aria-hidden="true">🚂</span>
-    <span class="t1">16:10</span><span class="p1">神木車站</span>
-    <span class="t2">16:17</span><span class="p2">阿里山車站</span>
+    <p class="rt">神木回阿里山</p>
     <a class="bk" href="#train">先訂票</a>
-    <p class="rn">神木線 一趟100元 這是末班 不要錯過</p>
+    <ul class="tms">
+      <li><b>15:40</b><span>倒數第二班</span></li>
+      <li><b>16:10</b><span>末班車</span></li>
+    </ul>
+    <p class="rn">不管A還是B 回程都看這兩班</p>
+    <p class="rn">神木線 坐7分鐘 一趟100元</p>
   </div>
 
   <article class="it" data-k="alishan">
@@ -691,12 +763,15 @@ details .pt{margin:0 0 12px;font-size:15px}
     <div class="pic"><img src="img/maple.jpg" width="540" height="960" loading="lazy" alt="藍天下整棵金黃色的楓樹"></div>
   </article>
 
-  <div class="ride">
+  <div class="ride two">
     <span class="ic" aria-hidden="true">🚌</span>
-    <span class="t1">17:10</span><span class="p1">阿里山轉運站</span>
-    <span class="t2">約19:40</span><span class="p2">嘉義火車站</span>
+    <p class="rt"><span class="sg">阿里山轉運站</span><span class="sg">回嘉義火車站</span></p>
     <a class="bk" href="#bus">先預約</a>
-    <p class="rn">末班公車7322 不要錯過</p>
+    <ul class="tms">
+      <li class="fr"><span><b>16:10</b>出發</span><span><b>18:40</b>到</span></li>
+      <li class="fr"><span><b>17:10</b>出發</span><span><b>19:40</b>到</span></li>
+    </ul>
+    <p class="rn">公車7322 17:10是末班 不要錯過</p>
   </div>
 
   <figure class="wide"><img src="img/cloudsea.jpg" width="1520" height="855" loading="lazy" alt="傍晚的阿里山雲海，天邊是橘黃色"><figcaption>早上沒看到的雲海 原來在這裡等我們</figcaption></figure>
