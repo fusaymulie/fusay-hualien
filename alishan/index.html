@@ -4,10 +4,10 @@
   Fusay 不開車玩阿里山兩天一夜懶人包
   © 2026 Fusay Mulie（@fusaymulie）版權所有
 
-  順序：行前功課（4 步）→ 兩天一夜行程（地圖、第一天、第二天）
+  順序：行前功課（5 步）→ 兩天一夜行程（地圖、第一天、第二天）
 
   要改的時候：
-  ・行前功課的每一步是一段 <article class="step">：id="stay" 住宿、"pass" 買 Taiwan PASS、"bus" 開通和公車、"train" 小火車。
+  ・行前功課的每一步是一段 <article class="step">：id="stay" 住宿、"pass" 買 Taiwan PASS、"bus" 開通和公車、"train" 小火車、"weather" 天氣。
   ・寫了 data-until="2026-12-31" 的，過了那天會自己收起來；同時寫了 data-after 的，過了那天會換成那幾個字。優惠延長或提早賣完，改這個日期就好。
   ・粉絲數在 class="ig" 那一段，變多了直接改數字（不會自己變）。
   ・KKday 邀請碼在 id="invite" 那一段，要換或拿掉改那裡就好。
@@ -24,11 +24,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
 <title>Fusay 不開車玩阿里山兩天一夜懶人包</title>
-<meta name="description" content="不開車、不看日出。先照 4 步做完行前功課（住宿、Taiwan PASS、台灣好行、小火車），再跟著 Fusay 的地圖玩兩天一夜。">
+<meta name="description" content="不開車、不看日出。先照 5 步做完行前功課（住宿、Taiwan PASS、台灣好行、小火車、天氣），再跟著 Fusay 的地圖玩兩天一夜。">
 <meta name="author" content="Fusay Mulie（@fusaymulie）">
 <meta name="copyright" content="© 2026 Fusay Mulie（@fusaymulie）版權所有">
 <meta property="og:title" content="Fusay 不開車玩阿里山兩天一夜懶人包">
-<meta property="og:description" content="行前功課 4 步做完就能出發。訂票連結、地圖、兩天的行程都整理好了。">
+<meta property="og:description" content="行前功課 5 步做完就能出發。訂票連結、地圖、兩天的行程都整理好了。">
 <meta property="og:type" content="website">
 <!-- 這兩行要寫完整網址，換網址的時候記得改 -->
 <meta property="og:url" content="https://fusaymulie.github.io/fusay-hualien/alishan/">
@@ -235,8 +235,6 @@ details .pt{margin:0 0 12px;font-size:15px}
 .acts a:hover{text-decoration:underline}
 .tip{margin:12px 0 0;padding:10px 14px;border-radius:12px;background:var(--soft);font-size:14px}
 .tip p{margin:0;font-size:inherit}
-.tip p.gap{margin-top:8px}
-.tip .acts{margin-top:2px}
 .tip a{color:var(--acc);font-weight:500;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
 .pic{width:180px;height:320px;overflow:hidden;border-radius:12px;background:var(--soft)}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
@@ -358,7 +356,7 @@ details .pt{margin:0 0 12px;font-size:15px}
 <section class="prep" id="prep">
 <div class="w">
   <h2 class="big">行前功課</h2>
-  <p class="sub">照1、2、3、4做完 就可以出發了</p>
+  <p class="sub">照1到5做完 就可以出發了</p>
 
   <!-- 1 確認住宿 -->
   <article class="step" id="stay">
@@ -513,6 +511,18 @@ details .pt{margin:0 0 12px;font-size:15px}
       </ul>
       <div class="lks"><a class="lk" href="https://afrch.forest.gov.tw/0000300" target="_blank" rel="noopener">小火車時刻表 ↗</a><a class="lk" href="https://afrch.forest.gov.tw/0000270" target="_blank" rel="noopener">官方售票說明 ↗</a></div>
     </details>
+  </article>
+
+  <!-- 5 看天氣、準備衣服。連氣象署的阿里山園區頁：園區網站自己的一週天氣，2026-12-14 看的時候還停在 10/15 那週 -->
+  <article class="step" id="weather">
+    <h3><i class="no">5</i><span>看天氣 準備衣服</span></h3>
+    <p class="tx">出發前先看阿里山的一週天氣</p>
+    <p class="tx">山上比較冷 提早準備衣服</p>
+    <div class="btns">
+      <div><a class="go" href="https://www.cwa.gov.tw/V8/C/L/NatForest/NatForest.html?PID=E032" target="_blank" rel="noopener">看阿里山一週天氣</a>
+      <p class="cap">打開往下滑 點「一週預報」</p></div>
+    </div>
+    <a class="lk" href="https://recreation.forest.gov.tw/Forest/RA?typ=0&amp;typ_id=0500001" target="_blank" rel="noopener">園區網站 看票價、有沒有休園 ↗</a>
   </article>
 </div>
 </section>
@@ -685,11 +695,7 @@ details .pt{margin:0 0 12px;font-size:15px}
       <p class="d"><b>入園門票</b></p>
       <p class="d">如果你是坐客運上去 下車前司機會給你一個黃色單子</p>
       <p class="d">拿去園區售票口買票 就是150元</p>
-      <p class="d">其他票價看園區網站</p>
-      <p class="d gap"><b>山上的天氣</b></p>
-      <p class="d">出發前看一下氣象署 有三天內的預報</p>
-      <p class="d">提早準備衣服</p>
-      <div class="acts"><a href="https://recreation.forest.gov.tw/Forest/RA?typ=0&amp;typ_id=0500001" target="_blank" rel="noopener">其他票價 ↗</a><a href="https://www.cwa.gov.tw/V8/C/L/NatForest/NatForest.html?PID=E032" target="_blank" rel="noopener">園區天氣 ↗</a></div>
+      <a href="https://recreation.forest.gov.tw/Forest/RA?typ=0&amp;typ_id=0500001" target="_blank" rel="noopener">其他票價看園區網站 ↗</a>
     </div>
   </article>
 
