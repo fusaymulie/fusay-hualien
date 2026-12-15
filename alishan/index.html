@@ -32,9 +32,11 @@
 <meta property="og:type" content="website">
 <!-- 這兩行要寫完整網址，換網址的時候記得改 -->
 <meta property="og:url" content="https://fusaymulie.github.io/fusay-hualien/alishan/">
-<meta property="og:image" content="https://fusaymulie.github.io/fusay-hualien/alishan/img/cover.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<!-- 分享縮圖：Fusay 2026-12-15 指定用影片封面（直的）。要換圖就換新檔名，LINE、FB 才會抓新的 -->
+<meta property="og:image" content="https://fusaymulie.github.io/fusay-hualien/alishan/img/share.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1903">
+<meta property="og:image:alt" content="不開車玩阿里山兩天一夜">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚂%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -78,6 +80,16 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .btn2:hover{background:var(--soft)}
 .intro{margin:32px 0 0;font-size:17px;line-height:2;color:var(--ink);font-weight:300}
 .intro p{margin:0}
+/* 自我介紹右邊放影片。手機上那句「不早起」換到下面整行 */
+.me{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t r" "n n";gap:0 16px;margin-top:32px}
+.me>.intro{grid-area:t;margin:0}
+.me>.reel{grid-area:r;margin-top:8px}
+.me>.note{grid-area:n}
+.reel.me-v{background-image:url(img/reel.jpg)}
+.reel.wait::before{content:none}
+.reel.wait:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:359px){.me>.intro{font-size:16px}}
+@media(min-width:600px){.me{grid-template-areas:"t r" "n r";grid-template-rows:auto 1fr}}
 .note{margin:18px 0 0;font-size:14px;color:var(--sub)}
 .gift{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 0;padding:14px 14px 14px 18px;border-radius:16px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:16px;font-weight:500;line-height:1.7}
 .gift:hover{background:#e2ecfb}
@@ -342,14 +354,19 @@ details .pt{margin:0 0 12px;font-size:15px}
   </a>
   <p class="more">追蹤Fusay帶你解鎖更多好吃好玩</p>
   <a class="follow" href="https://www.instagram.com/fusaymulie/" target="_blank" rel="noopener">追蹤 @fusaymulie</a>
-  <div class="intro">
-    <p>我是平常在花東找好吃好玩的Fusay</p>
-    <p>臨時跑去阿里山</p>
-    <p>實在太喜歡</p>
-    <p>跟大家分享我的不開車玩阿里山行程</p>
-    <p>也附上相關網址提供大家訂票</p>
+  <!-- 自我介紹＋這次的阿里山影片。上片前先放封面，點了到 IG 的 Reels。
+       拿到影片連結以後：拿掉 wait，<a> 換成第 1 步住宿影片那種 <div class="reel me-v"><iframe…><a class="reel-go"…></div> -->
+  <div class="me">
+    <div class="intro">
+      <p><span class="seg">我是平常在花東</span><span class="seg">找好吃好玩的Fusay</span></p>
+      <p>臨時跑去阿里山</p>
+      <p>實在太喜歡</p>
+      <p><span class="seg">跟大家分享</span><span class="seg">我的</span><span class="seg">不開車玩阿里山行程</span></p>
+      <p><span class="seg">也附上相關網址</span><span class="seg">提供大家訂票</span></p>
+    </div>
+    <a class="reel me-v wait" href="https://www.instagram.com/fusaymulie/reels/" target="_blank" rel="noopener" aria-label="到 Fusay 的 Instagram 看影片"></a>
+    <p class="note"><span class="seg">不早起、不看日出，</span><span class="seg">帶五歲小男孩，</span><span class="seg">強度真的不高。</span></p>
   </div>
-  <p class="note"><span class="seg">不早起、不看日出，</span><span class="seg">帶五歲小男孩，</span><span class="seg">強度真的不高。</span></p>
   <!-- 引導到花東懶人包 -->
   <a class="gift" href="https://fusaymulie.github.io/fusay-hualien/" target="_blank" rel="noopener"><span><span class="seg">我前幾天剛整理好</span><span class="seg">花東好吃好玩懶人包</span><br><span class="seg">也可以免費領取</span></span><span class="see">去領取</span></a>
 </header>
@@ -751,6 +768,7 @@ details .pt{margin:0 0 12px;font-size:15px}
     <div class="bd">
       <p class="d">下車後一路下坡</p>
       <p class="d">兩大一小走走停停 狂拍猛拍</p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=沼平車站&amp;query_place_id=ChIJiesxmKLebjQR5vvGcr7ji4U" target="_blank" rel="noopener">Google 地圖</a></div>
     </div>
     <div class="pic"><img src="img/pond.jpg" width="540" height="960" loading="lazy" alt="森林裡的水池，樹影落在水面上"></div>
   </article>
@@ -762,6 +780,7 @@ details .pt{margin:0 0 12px;font-size:15px}
       <p class="d">激推20號攤的<wbr>豆乾控肉堡🔥 好吃到我買了第二個</p>
       <p class="d">隔壁老闆娘很有氣質 所以我又買了愛玉</p>
       <p class="d">吃飽繼續走左邊 順便看神奇的三代木 再往神木站走</p>
+      <div class="acts"><a href="https://www.google.com/maps/search/?api=1&amp;query=阿里山受鎮宮&amp;query_place_id=ChIJ-0c8yaPebjQR2spWhYaLpJw" target="_blank" rel="noopener">Google 地圖</a></div>
     </div>
     <div class="pics">
       <figure><img src="img/burger.jpg" width="540" height="960" loading="lazy" alt="手上拿著豆乾控肉堡，後面是20號攤的招牌"><figcaption>20號攤<br>豆乾控肉堡</figcaption></figure>
