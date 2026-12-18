@@ -83,19 +83,6 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 </header>
 
 <style>
-.mapsec{padding-bottom:clamp(28px,5vw,48px)}
-.mapsec .mh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.mapsec h2{margin:0;font-size:22px;font-weight:500;letter-spacing:.04em}
-.mapsec h2 small{font-size:14px;color:var(--acc);font-weight:400;margin-left:10px;letter-spacing:0;display:inline-block;white-space:nowrap}
-.mapsec .mh a{font-size:14px;color:var(--acc);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
-.mapframe{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft);height:min(70vh,560px)}
-.mapframe iframe{position:absolute;left:0;right:0;top:-62px;width:100%;height:calc(100% + 62px);border:0}
-.mapwait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--acc);font-size:15px;padding:20px}
-.mapsec .mact{display:flex;gap:16px;align-items:center}
-.mapsec .mh button{border:0;background:none;padding:0;font:inherit;font-size:14px;color:var(--acc);min-height:40px;cursor:pointer}
-@media(max-width:600px){.mapframe{height:52vh}}
-</style>
-<style>
 /* 依類別找：下拉選單，在簡介後面、地圖上面 */
 .pick{padding-bottom:22px}
 .dd{position:relative;max-width:540px}
@@ -123,6 +110,20 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
     <ul class="ddl" id="ddl" role="listbox" aria-label="類別" hidden></ul>
   </div>
 </section>
+
+<style>
+.mapsec{padding-bottom:clamp(28px,5vw,48px)}
+.mapsec .mh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.mapsec h2{margin:0;font-size:22px;font-weight:500;letter-spacing:.04em}
+.mapsec h2 small{font-size:14px;color:var(--acc);font-weight:400;margin-left:10px;letter-spacing:0;display:inline-block;white-space:nowrap}
+.mapsec .mh a{font-size:14px;color:var(--acc);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.mapframe{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft);height:min(70vh,560px)}
+.mapframe iframe{position:absolute;left:0;right:0;top:-62px;width:100%;height:calc(100% + 62px);border:0}
+.mapwait{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--acc);font-size:15px;padding:20px}
+.mapsec .mact{display:flex;gap:16px;align-items:center}
+.mapsec .mh button{border:0;background:none;padding:0;font:inherit;font-size:14px;color:var(--acc);min-height:40px;cursor:pointer}
+@media(max-width:600px){.mapframe{height:52vh}}
+</style>
 <section class="w mapsec" id="map" aria-label="Fusay 地圖">
   <div class="mh"><h2>Fusay 地圖<small>顏色對應下方分區</small></h2><span class="mact"><button id="mapall" type="button" hidden>看全部地點</button><a id="mapopen" href="#" target="_blank" rel="noopener" hidden>在 Google 地圖開啟 ↗</a></span></div>
   <div class="mapframe" id="mapframe"><div class="mapwait">地圖準備中</div></div>
