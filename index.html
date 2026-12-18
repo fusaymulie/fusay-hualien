@@ -86,7 +86,7 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .mapsec{padding-bottom:clamp(28px,5vw,48px)}
 .mapsec .mh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .mapsec h2{margin:0;font-size:22px;font-weight:500;letter-spacing:.04em}
-.mapsec h2 small{font-size:14px;color:var(--acc);font-weight:400;margin-left:10px;letter-spacing:0}
+.mapsec h2 small{font-size:14px;color:var(--acc);font-weight:400;margin-left:10px;letter-spacing:0;display:inline-block;white-space:nowrap}
 .mapsec .mh a{font-size:14px;color:var(--acc);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
 .mapframe{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--soft);height:min(70vh,560px)}
 .mapframe iframe{position:absolute;left:0;right:0;top:-62px;width:100%;height:calc(100% + 62px);border:0}
@@ -95,6 +95,34 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .mapsec .mh button{border:0;background:none;padding:0;font:inherit;font-size:14px;color:var(--acc);min-height:40px;cursor:pointer}
 @media(max-width:600px){.mapframe{height:52vh}}
 </style>
+<style>
+/* 依類別找：下拉選單，在簡介後面、地圖上面 */
+.pick{padding-bottom:22px}
+.dd{position:relative;max-width:540px}
+.ddb{width:100%;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 18px;border:0;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--acc);color:var(--acc);font-size:17px;font-weight:500;text-align:left}
+.ddb .t{flex:1;min-width:0}
+.ddb .t small{margin-left:8px;font-size:14px;font-weight:400}
+.ddb svg{width:18px;height:18px;flex:none;transition:transform .2s}
+.ddb[aria-expanded=true] svg{transform:rotate(180deg)}
+.ddb.on{background:var(--acc);color:#fff}
+.ddl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:6;margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 14px 34px #0a58ca29;max-height:min(72vh,600px);overflow:auto}
+.ddl li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:0 14px;border-radius:10px;font-size:16px;color:var(--ink);cursor:pointer}
+.ddl li small{font-size:14px;color:var(--acc)}
+.ddl li:hover,.ddl li:focus-visible,.ddl li[aria-selected=true]{background:var(--soft)}
+.ddl li[aria-selected=true]{color:var(--acc);font-weight:500}
+.ddl li.all{color:var(--sub);font-size:15px}
+.ddl li.hd{min-height:40px;font-size:14px;color:var(--acc);font-weight:500}
+.ddl li .go{font-size:18px;line-height:1}
+.ddl li[hidden]{display:none}
+.ah .cclr{border:0;background:none;padding:0;min-height:40px;font-size:14px;color:var(--acc)}
+</style>
+<!-- 依類別找：分類在下面的 CAT（一間店可以放好幾類） -->
+<section class="w pick" aria-label="依類別找">
+  <div class="dd" id="dd">
+    <button type="button" class="ddb" id="ddb" aria-haspopup="listbox" aria-expanded="false" aria-controls="ddl"><span class="t" id="ddt">想找什麼？先選花蓮或台東</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <ul class="ddl" id="ddl" role="listbox" aria-label="類別" hidden></ul>
+  </div>
+</section>
 <section class="w mapsec" id="map" aria-label="Fusay 地圖">
   <div class="mh"><h2>Fusay 地圖<small>顏色對應下方分區</small></h2><span class="mact"><button id="mapall" type="button" hidden>看全部地點</button><a id="mapopen" href="#" target="_blank" rel="noopener" hidden>在 Google 地圖開啟 ↗</a></span></div>
   <div class="mapframe" id="mapframe"><div class="mapwait">地圖準備中</div></div>
@@ -393,14 +421,28 @@ const row=(d,lab,over)=>{const v=fv(d);const t=over?"":(TT[d[2]]||""),nm=over||S
   ${d[9]?`<p class="h"><span>IG</span><a href="https://www.instagram.com/${encodeURIComponent(d[9])}/" target="_blank" rel="noopener" class="ig" style="--n:${d[9].length+1}">@${esc(d[9])}</a></p>`:""}
   <div class="acts"><a href="${G(d[7])}" target="_blank" rel="noopener">Google 地圖</a><button type="button" data-fav="${D.indexOf(d)}" aria-pressed="${v}">${HEART}<span>${v?"已收藏":"收藏"}</span></button></div>
   </div>${reel}</article>`};
+// 分組：跟分頁同一個順序；三天兩夜的影片一律放「三天兩夜怎麼玩」，不屬於分區的放「遊程推薦」，其他照分區（收藏名單、類別共用）
+const groupRows=list=>{const areas=new Set(AREAS.map(x=>x[0])),t3=new Set(TRIP3.map(x=>x[0])),fa=list.filter(d=>!t3.has(d));
+  return TABS.map(([k,a])=>a?[dn(a),fa.filter(d=>d[0]===a)]:k==="tours"?["遊程推薦",fa.filter(d=>!areas.has(d[0]))]:k==="3d2n"?["三天兩夜怎麼玩",list.filter(d=>t3.has(d))]:null).filter(x=>x&&x[1].length)};
+// 類別（下拉選單）：[類別]: [店名…]，店名要跟 D 一樣；一間店可以放好幾類
+const CAT={"咖啡廳":["浮室咖啡","Radio Car","穎！咖啡 In cafe","老樹舍咖啡","啄木鳥森林","萍泊咖啡","我的咖啡館","光復糖廠 × 迷路咖啡","原菓子","耕香園 × SERA 咖啡","部落皇后藝術咖啡","星龍花園","懶人院咖啡","MARGIN"],"早午餐":["啄木鳥森林","時光1939","黎明紅茶","小和山谷"],"甜點・冰品":["豆茶寮","原來有點甜","圓滿冰店","花樣冰城","心地日常","mini Gelato 迷你義式冰淇淋","原菓子","星龍花園","漫漫享","原住民族野菜學校","Gaston & Gaby","小和好點","小藍點香草麵包"],"餐廳":["小小兔子廚房","阿邱食堂","吉煲","宅度假","梅蘢鎮","鮨璟","主優日式料理","食山海","阿美煮","屋銤海鮮","一枝春燒鳥","鳳義161異國料理","我的咖啡館","開心火鍋","耕香園 × SERA 咖啡","彎進來","海邊小巫"],"小吃":["蓮香苡麵店","車頭虱目魚","台南虱目魚","宵夜人家","大陸餃子館","六六菇菇麵","酒釀地瓜球","好運牛湯麵"],"宵夜・酒吧":["settle down","台南虱目魚","宵夜人家","花樣冰城","宅度假","Radio Car","新林洞","嘴秋串燒","烤茶地 mi epah"],"部落餐桌":["阿樂樂代","河上餐桌・部落流水席","大竹子走部落 燻食餐桌","里艾廚房 LIAY Kitchen","織羅部落 稻田餐桌","蓋亞那工作坊 Kaiana","阿美煮","我的咖啡館","原住民族野菜學校"],"體驗":["玩藝樹 Bark Art","一品醇醬油","吉安黃豆之旅三部曲","山角工作室","河上餐桌・部落流水席","螢饗・螢火蟲婚禮","松蘿野店","貓公部落釀酒體驗","Dipit 部落","磯崎慢旅","你沒玩過的豐濱","馬立雲部落 療癒草藥手作","海鹽爺爺","吳神父足部健康驛站","A-WOS 農場","重安部落"],"景點・戶外":["花蓮美術館","光復糖廠 × 迷路咖啡","野地","野猴子探索森林","樹湖豐慶果園","花蓮考古博物館","貿易風書旅","竹湖山居","混水摸魚客棧 SUP","書粥"],"住宿":["壽豐三天兩夜","MARGIN","水立方"]};
+// 先選花蓮或台東，再選類別；只列那個縣市的店（加碼宜蘭不在這裡，看分頁）
+const TTW=/台東|臺東|長濱|成功鎮|海端|東河|池上|關山|鹿野|卑南|太麻里|延平|達仁|大武|金峰/;
+const REGION=d=>d[0]==="宜蘭"?"宜蘭":(d[0]==="台東海線"||TTW.test(d[5]+" "+d[7]))?"台東":"花蓮";
+let cat="",reg="",pr="";
+const catRows=(c,r)=>D.filter(d=>(CAT[c]||[]).includes(d[2])&&REGION(d)===r);
+// 結果分組：花蓮照分區（跟分頁同順序），台東照長濱、成功、台東市區
+const catGroups=rows=>{if(reg!=="台東")return TABS.filter(([,a])=>a).map(([,a])=>[dn(a),rows.filter(d=>d[0]===a)]).filter(x=>x[1].length);
+  const sub=SUBTOWN["台東海線"],g=new Map();for(const d of rows){const m=sub.find(([,re])=>re.test(d[5]));const k=m?m[0]:((d[5].match(/([\u4e00-\u9fff]{2})[鄉鎮市]/)||[])[1]||"台東");g.set(k,[...(g.get(k)||[]),d])}
+  const o=sub.map(x=>x[0]);return [...g].sort((a,b)=>(o.includes(a[0])?o.indexOf(a[0]):9)-(o.includes(b[0])?o.indexOf(b[0]):9))};
 function draw(){
   const keep=d=>mode==="all"||fv(d);
   let html="";
-  if(mode==="fav"){
-    const favs=D.filter(fv),areas=new Set(AREAS.map(x=>x[0]));
-    // 跟分頁同一個順序；三天兩夜的影片一律放「三天兩夜怎麼玩」，不屬於分區的放「遊程推薦」，其他照分區
-    const t3=new Set(TRIP3.map(x=>x[0])),fa=favs.filter(d=>!t3.has(d));
-    const grp=TABS.map(([k,a])=>a?[dn(a),fa.filter(d=>d[0]===a)]:k==="tours"?["遊程推薦",fa.filter(d=>!areas.has(d[0]))]:k==="3d2n"?["三天兩夜怎麼玩",favs.filter(d=>t3.has(d))]:null).filter(x=>x&&x[1].length);
+  if(cat){
+    const r=catRows(cat,reg);
+    html=`<section class="area"><div class="ah"><h2>${esc(reg)}・${esc(cat)}<small>${r.length} 間</small></h2><button type="button" class="cclr" data-cclr>✕ 看全部分區</button></div>`+catGroups(r).map(([g,l])=>`<p class="sp grp">${esc(g)}</p>`+l.map(d=>row(d)).join("")).join("")+`</section>`;
+  }else if(mode==="fav"){
+    const favs=D.filter(fv),grp=groupRows(favs);
     if(favs.length)html=`<section class="area"><div class="ah"><h2>收藏名單<small>${favs.length} 間</small></h2><span class="rl">${routeLinks(favRows(),"在 Google 地圖開收藏名單 ↗")}</span></div>`+grp.map(([g,l])=>`<p class="sp grp">${esc(g)}</p>`+l.map(d=>row(d)).join("")).join("")+`</section>`;
   }else if(tab==="route-11"){
     let n=0;const parts=T11G.map(([g,list])=>{const it=list.map(d=>[d,++n]).filter(([d])=>keep(d));return it.length?`<p class="sp grp">${g}</p>`+it.map(([d,k])=>row(d,String(k).padStart(2,"0"))).join(""):""}).join("");
@@ -421,7 +463,8 @@ function draw(){
   }
   $("#list").innerHTML=html||`<p class="empty"><span class="ph">還沒有收藏的店，</span><span class="ph">按每間店下面的「收藏」就會加進來</span></p>`;
   $("#pc").textContent=D.filter(fv).length;
-  for(const el of document.querySelectorAll("#idx a"))el.toggleAttribute("aria-current",mode==="all"&&el.dataset.tab===tab);
+  for(const el of document.querySelectorAll("#idx a"))el.toggleAttribute("aria-current",!cat&&mode==="all"&&el.dataset.tab===tab);
+  $("#ddt").innerHTML=cat?`${esc(reg)}・${esc(cat)}<small>${catRows(cat,reg).length} 間</small>`:"想找什麼？先選花蓮或台東";$("#ddb").classList.toggle("on",!!cat);
 }
 // 換分頁時，把地圖拉回最上面，清單接在地圖下方
 const toMap=()=>{const m=document.getElementById("map");let y;
@@ -435,8 +478,8 @@ const showTab=k=>{const x=$("#idx"),el=x.querySelector(`a[data-tab="${k}"]`);if(
 const MAPF=document.getElementById("mapframe"),MAPID="1INpgEJyRtScU0J1-ZKse6Rs6JO_BvVI";
 // 收藏名單的路線：從北到南
 const favRows=()=>D.filter(fv).sort((x,y)=>(GEO[y[7]]||[0])[0]-(GEO[x[7]]||[0])[0]);
-const tabRows=k=>k==="fav"?favRows():k==="route-11"?T11:k==="tours"?TOURS.map(x=>x[0]):k==="3d2n"?TRIP3.map(x=>x[0]):D.filter(d=>slug[d[0]]===k);
-const tabName=k=>k==="fav"?"收藏名單":THEME[k]||dn((AREAS.find(([x])=>slug[x]===k)||[""])[0]);
+const tabRows=k=>k==="cat"?catRows(cat,reg):k==="fav"?favRows():k==="route-11"?T11:k==="tours"?TOURS.map(x=>x[0]):k==="3d2n"?TRIP3.map(x=>x[0]):D.filter(d=>slug[d[0]]===k);
+const tabName=k=>k==="cat"?`${reg}・${cat}`:k==="fav"?"收藏名單":THEME[k]||dn((AREAS.find(([x])=>slug[x]===k)||[""])[0]);
 const fitView=rows=>{const p=rows.map(d=>GEO[d[7]]).filter(Boolean);if(!p.length)return null;
   const la=p.map(x=>x[0]),ln=p.map(x=>x[1]),s=Math.min(...la),n=Math.max(...la),w=Math.min(...ln),e=Math.max(...ln);
   const W=MAPF.clientWidth||360,H=MAPF.clientHeight||420,my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360)),P=2*Math.PI;
@@ -457,10 +500,29 @@ const IW=document.getElementById("idxw");const edge=()=>{const x=$("#idx");if(!I
 $("#idx").addEventListener("scroll",edge,{passive:true});addEventListener("resize",edge);
 const setMode=m=>{mode=m;for(const b of document.querySelectorAll("#seg button"))b.setAttribute("aria-pressed",b.dataset.v===m)};
 const setTab=k=>{tab=k;try{history.replaceState(null,"","#"+k)}catch(e){}draw();showTab(k);edge();setMap(k);toMap()};
+// 類別：選了以後清單換成這一類（依分區分組）、地圖跟著標出來，畫面捲到清單；網址變成 #c=類別，可以直接分享
+// 下拉選單兩步：先花蓮／台東，再列這個縣市有的類別（沒有店的類別不列）
+const ddRender=step=>{const L=step==="reg"
+  ?["花蓮","台東"].map(r=>`<li role="option" tabindex="-1" data-r="${r}" aria-selected="${r===reg}"><span>${r}</span><span class="go" aria-hidden="true">›</span></li>`)
+  :[`<li role="option" tabindex="-1" class="hd" data-back><span>‹ ${esc(pr)}</span><span>換地區</span></li>`,...Object.keys(CAT).map(c=>[c,catRows(c,pr).length]).filter(x=>x[1]).map(([c,n])=>`<li role="option" tabindex="-1" data-c="${esc(c)}" aria-selected="${pr===reg&&c===cat}"><span>${esc(c)}</span><small>${n} 間</small></li>`),...(cat?[`<li role="option" tabindex="-1" class="all" data-call>看全部分區</li>`]:[])];
+  $("#ddl").innerHTML=L.join("");const f=$("#ddl li[aria-selected=true]")||$("#ddl li[data-c]")||$("#ddl li");f&&f.focus({preventScroll:true})};
+const ddOpen=o=>{$("#ddl").hidden=!o;$("#ddb").setAttribute("aria-expanded",o);if(o){pr=reg;ddRender(reg?"cat":"reg")}};
+const toList=()=>{const l=$("#list"),bar=document.querySelector(".bar");window.scrollTo(0,Math.max(0,Math.round(l.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:0)-8)))};
+const pickCat=(r,c,go)=>{const ok=CAT[c]&&catRows(c,r).length;reg=ok?r:"";cat=ok?c:"";ddOpen(false);setMode("all");
+  try{history.replaceState(null,"",cat?"#c="+encodeURIComponent(reg+"/"+cat):"#"+tab)}catch(e){}
+  draw();setMap(cat?"cat":tab);if(go&&cat)toList()};
+const fromC=()=>{if(!location.hash.startsWith("#c="))return null;const [r,c]=decodeURIComponent(location.hash.slice(3)).split("/");return {r,c}};
+$("#dd").addEventListener("keydown",e=>{if($("#ddl").hidden)return;const L=[...document.querySelectorAll("#ddl li")],i=L.indexOf(document.activeElement);
+  if(e.key==="Escape"){ddOpen(false);$("#ddb").focus()}else if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();L[(i+(e.key==="ArrowDown"?1:-1)+L.length)%L.length].focus()}
+  else if((e.key==="Enter"||e.key===" ")&&i>=0){e.preventDefault();L[i].click()}});
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));const k=ALIAS[h]||h;return TK.includes(k)?k:null};
 document.addEventListener("click",e=>{
-  const tb=e.target.closest("#idx a[data-tab]");if(tb){e.preventDefault();setMode("all");setTab(tb.dataset.tab);return}
-  const s=e.target.closest("#seg button");if(s){setMode(s.dataset.v);draw();setMap(mode==="fav"?(D.some(fv)?"fav":null):tab);toMap();return}
+  if(e.target.closest("#ddb")){ddOpen($("#ddl").hidden);return}
+  const li=e.target.closest("#ddl li");if(li){if(li.dataset.r){pr=li.dataset.r;ddRender("cat")}else if(li.hasAttribute("data-back"))ddRender("reg");else if(li.dataset.c)pickCat(pr,li.dataset.c,true);else pickCat("","",false);return}
+  if(!e.target.closest("#dd")&&!$("#ddl").hidden)ddOpen(false);
+  if(e.target.closest("[data-cclr]")){pickCat("","",false);document.getElementById("dd").scrollIntoView({block:"center"});return}
+  const tb=e.target.closest("#idx a[data-tab]");if(tb){e.preventDefault();cat=reg="";setMode("all");setTab(tb.dataset.tab);return}
+  const s=e.target.closest("#seg button");if(s){cat=reg="";setMode(s.dataset.v);draw();setMap(mode==="fav"?(D.some(fv)?"fav":null):tab);toMap();return}
   const g=e.target.closest("[data-fav]");if(g){const k=id(D[+g.dataset.fav]);if(V[k])delete V[k];else V[k]=Date.now();save();
     if(mode==="fav"){draw();setMap(D.some(fv)?"fav":null)}
     else{const on=!!V[k];for(const b of document.querySelectorAll(`[data-fav="${g.dataset.fav}"]`)){b.setAttribute("aria-pressed",on);b.lastElementChild.textContent=on?"已收藏":"收藏"}$("#pc").textContent=D.filter(fv).length}}
@@ -474,8 +536,8 @@ document.addEventListener("click",e=>{
     if(k==="ig"){o.textContent=ok?"網址已複製，到 IG 私訊貼給朋友就好":"網址："+U;if(!mob)window.open("https://www.instagram.com/direct/inbox/","_blank","noopener")}
     else o.textContent=ok?"網址已複製，貼給朋友吧":"網址："+U;});}
 draw();
-{const k=fromHash();if(k){tab=k;draw();showTab(k);const y=toMap();addEventListener("load",()=>{if(Math.abs(scrollY-y)<4)toMap()},{once:true})}setMap(tab);edge()}
-addEventListener("hashchange",()=>{const k=fromHash();if(k&&(k!==tab||mode!=="all")){setMode("all");setTab(k)}});
+{const k=fromHash(),c=fromC();if(c&&CAT[c.c]&&catRows(c.c,c.r).length){pickCat(c.r,c.c,true);addEventListener("load",()=>toList(),{once:true})}else{if(k){tab=k;draw();showTab(k);const y=toMap();addEventListener("load",()=>{if(Math.abs(scrollY-y)<4)toMap()},{once:true})}setMap(tab)}edge()}
+addEventListener("hashchange",()=>{const c=fromC();if(c){if(c.r!==reg||c.c!==cat)pickCat(c.r,c.c,true);return}const k=fromHash();if(k&&(k!==tab||mode!=="all"||cat)){cat=reg="";setMode("all");setTab(k)}});
 }
 </script>
 <script>

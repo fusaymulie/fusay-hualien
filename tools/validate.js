@@ -9,6 +9,9 @@ D.forEach((d,i)=>{const n=`第 ${i+1} 列（${d&&d[2]}）`;
   if(!d[2]||!d[7])errs.push(n+"缺店名或 Google 搜尋字");
   if(names.has(d[2]))errs.push(n+"店名重複");names.add(d[2]);
   if(!GEO[d[7]])warn.push(n+"沒有座標，地圖放大時會略過");});
+// 下拉選單的類別（CAT）：店名都要在 D 裡
+{const cm=s.match(/const CAT=(\{.*?\});/);if(!cm)errs.push("找不到 CAT（下拉選單類別）");
+  else for(const [c,l] of Object.entries(Function("return "+cm[1])()))for(const n of l)if(!names.has(n))errs.push(`類別「${c}」找不到店名：`+n)}
 // 遊程推薦（TOURS）、三天兩夜怎麼玩（TRIP3）：店名都要在 D 裡
 for(const [k,label] of [["TOURS","遊程推薦"],["TRIP3","三天兩夜怎麼玩"]]){const tm=s.match(new RegExp(`const ${k}=(\\[[\\s\\S]*?\\])\\.map`));
   if(!tm){errs.push(`找不到 ${k}（${label}）`);continue}
