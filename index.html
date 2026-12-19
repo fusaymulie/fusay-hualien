@@ -102,6 +102,8 @@ a{color:inherit}button{font:inherit;cursor:pointer;color:inherit}
 .ddl li .go{font-size:18px;line-height:1}
 .ddl li[hidden]{display:none}
 .ah .cclr{border:0;background:none;padding:0;min-height:40px;font-size:14px;color:var(--acc)}
+/* 類別結果的標題（例如「花蓮・親子體驗・室內」）在小手機縮小一點，保持一行 */
+.ah h2.ch{font-size:min(26px,calc((100vw - 2*var(--g)) / 13))}
 </style>
 <!-- 依類別找：分類在下面的 CAT（一間店可以放好幾類） -->
 <section class="w pick" aria-label="依類別找">
@@ -427,7 +429,7 @@ const row=(d,lab,over)=>{const v=fv(d);const t=over?"":(TT[d[2]]||""),nm=over||S
 const groupRows=list=>{const areas=new Set(AREAS.map(x=>x[0])),t3=new Set(TRIP3.map(x=>x[0])),fa=list.filter(d=>!t3.has(d));
   return TABS.map(([k,a])=>a?[dn(a),fa.filter(d=>d[0]===a)]:k==="tours"?["遊程推薦",fa.filter(d=>!areas.has(d[0]))]:k==="3d2n"?["三天兩夜怎麼玩",list.filter(d=>t3.has(d))]:null).filter(x=>x&&x[1].length)};
 // 類別（下拉選單）：[類別]: [店名…]，店名要跟 D 一樣；一間店可以放好幾類
-const CAT={"早午餐":["啄木鳥森林","時光1939","黎明紅茶","小和山谷"],"午餐":["小小兔子廚房","阿邱食堂","吉煲","主優日式料理","食山海","阿美煮","屋銤海鮮","鳳義161異國料理","我的咖啡館","耕香園 × SERA 咖啡","彎進來","海邊小巫"],"晚餐":["小小兔子廚房","阿邱食堂","吉煲","宅度假","梅蘢鎮","鮨璟","食山海","阿美煮","屋銤海鮮","一枝春燒鳥","鳳義161異國料理","我的咖啡館","開心火鍋","彎進來","海邊小巫"],"咖啡甜點":["浮室咖啡","Radio Car","穎！咖啡 In cafe","老樹舍咖啡","啄木鳥森林","萍泊咖啡","我的咖啡館","光復糖廠 × 迷路咖啡","原菓子","耕香園 × SERA 咖啡","部落皇后藝術咖啡","星龍花園","懶人院咖啡","MARGIN","豆茶寮","原來有點甜","圓滿冰店","花樣冰城","心地日常","mini Gelato 迷你義式冰淇淋","漫漫享","原住民族野菜學校","Gaston & Gaby","小和好點","小藍點香草麵包"],"小吃":["蓮香苡麵店","車頭虱目魚","台南虱目魚","宵夜人家","大陸餃子館","六六菇菇麵","酒釀地瓜球","好運牛湯麵"],"宵夜酒吧":["settle down","台南虱目魚","宵夜人家","花樣冰城","宅度假","Radio Car","新林洞","嘴秋串燒","烤茶地 mi epah"],"部落餐桌":["阿樂樂代","河上餐桌・部落流水席","大竹子走部落 燻食餐桌","里艾廚房 LIAY Kitchen","織羅部落 稻田餐桌","蓋亞那工作坊 Kaiana","阿美煮","我的咖啡館","原住民族野菜學校"],"手作體驗":["玩藝樹 Bark Art","一品醇醬油","吉安黃豆之旅三部曲","山角工作室","河上餐桌・部落流水席","螢饗・螢火蟲婚禮","松蘿野店","貓公部落釀酒體驗","Dipit 部落","磯崎慢旅","你沒玩過的豐濱","馬立雲部落 療癒草藥手作","海鹽爺爺","吳神父足部健康驛站","A-WOS 農場","重安部落"],"景點戶外":["花蓮美術館","光復糖廠 × 迷路咖啡","野地","野猴子探索森林","樹湖豐慶果園","花蓮考古博物館","貿易風書旅","竹湖山居","混水摸魚客棧 SUP","書粥"]};
+const CAT={"早午餐":["啄木鳥森林","時光1939","黎明紅茶","小和山谷"],"午餐":["小小兔子廚房","阿邱食堂","吉煲","主優日式料理","食山海","阿美煮","屋銤海鮮","鳳義161異國料理","我的咖啡館","耕香園 × SERA 咖啡","彎進來","海邊小巫"],"晚餐":["小小兔子廚房","阿邱食堂","吉煲","宅度假","梅蘢鎮","鮨璟","食山海","阿美煮","屋銤海鮮","一枝春燒鳥","鳳義161異國料理","我的咖啡館","開心火鍋","彎進來","海邊小巫"],"咖啡甜點":["浮室咖啡","Radio Car","穎！咖啡 In cafe","老樹舍咖啡","啄木鳥森林","萍泊咖啡","我的咖啡館","光復糖廠 × 迷路咖啡","原菓子","耕香園 × SERA 咖啡","部落皇后藝術咖啡","星龍花園","懶人院咖啡","MARGIN","豆茶寮","原來有點甜","圓滿冰店","花樣冰城","心地日常","mini Gelato 迷你義式冰淇淋","漫漫享","原住民族野菜學校","Gaston & Gaby","小和好點","小藍點香草麵包"],"小吃":["蓮香苡麵店","車頭虱目魚","台南虱目魚","宵夜人家","大陸餃子館","六六菇菇麵","酒釀地瓜球","好運牛湯麵"],"宵夜酒吧":["settle down","台南虱目魚","宵夜人家","花樣冰城","宅度假","Radio Car","新林洞","嘴秋串燒","烤茶地 mi epah"],"部落餐桌":["阿樂樂代","河上餐桌・部落流水席","大竹子走部落 燻食餐桌","里艾廚房 LIAY Kitchen","織羅部落 稻田餐桌","蓋亞那工作坊 Kaiana","阿美煮","我的咖啡館","原住民族野菜學校"],"手作體驗":["玩藝樹 Bark Art","一品醇醬油","吉安黃豆之旅三部曲","山角工作室","河上餐桌・部落流水席","松蘿野店","貓公部落釀酒體驗","Dipit 部落","磯崎慢旅","你沒玩過的豐濱","馬立雲部落 療癒草藥手作","海鹽爺爺","吳神父足部健康驛站","A-WOS 農場","重安部落"],"親子體驗・室內":["貿易風書旅","書粥","花蓮考古博物館","花蓮美術館","玩藝樹 Bark Art","山角工作室","一品醇醬油"],"親子體驗・戶外":["樹湖豐慶果園","螢饗・螢火蟲婚禮","野猴子探索森林","竹湖山居","混水摸魚客棧 SUP"]};
 // 先選花蓮或台東，再選類別；只列那個縣市的店（加碼宜蘭不在這裡，看分頁）
 const TTW=/台東|臺東|長濱|成功鎮|海端|東河|池上|關山|鹿野|卑南|太麻里|延平|達仁|大武|金峰/;
 const REGION=d=>d[0]==="宜蘭"?"宜蘭":(d[0]==="台東海線"||TTW.test(d[5]+" "+d[7]))?"台東":"花蓮";
@@ -442,7 +444,7 @@ function draw(){
   let html="";
   if(cat){
     const r=catRows(cat,reg);
-    html=`<section class="area"><div class="ah"><h2>${esc(reg)}・${esc(cat)}<small>${r.length} 間</small></h2><button type="button" class="cclr" data-cclr>✕ 看全部分區</button></div>`+catGroups(r).map(([g,l])=>`<p class="sp grp">${esc(g)}</p>`+l.map(d=>row(d)).join("")).join("")+`</section>`;
+    html=`<section class="area"><div class="ah"><h2 class="ch">${esc(reg)}・${esc(cat)}<small>${r.length} 間</small></h2><button type="button" class="cclr" data-cclr>✕ 看全部分區</button></div>`+catGroups(r).map(([g,l])=>`<p class="sp grp">${esc(g)}</p>`+l.map(d=>row(d)).join("")).join("")+`</section>`;
   }else if(mode==="fav"){
     const favs=D.filter(fv),grp=groupRows(favs);
     if(favs.length)html=`<section class="area"><div class="ah"><h2>收藏名單<small>${favs.length} 間</small></h2><span class="rl">${routeLinks(favRows(),"在 Google 地圖開收藏名單 ↗")}</span></div>`+grp.map(([g,l])=>`<p class="sp grp">${esc(g)}</p>`+l.map(d=>row(d)).join("")).join("")+`</section>`;
